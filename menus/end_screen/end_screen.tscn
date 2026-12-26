@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bo4lg3xqawtoh"]
 
+[ext_resource type="Script" uid="uid://hww5eau5qpc0" path="res://menus/end_screen/end_screen.gd" id="1_vpxfm"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_klosm"]
 font_size = 128
 
@@ -10,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vpxfm")
 
 [node name="Panel" type="Panel" parent="." unique_id=1294520134]
 layout_mode = 1

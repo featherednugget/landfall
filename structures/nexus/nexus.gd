@@ -6,7 +6,7 @@ func _structure_ready():
 	health_component.destroyed.connect(_on_destroy)
 
 func _on_destroy(attack:Attack):
-	Global.update_view_mode(Global.ViewMode.EXTERNAL_UI)
+	Global.update_view_mode(Global.ViewModes.EXTERNAL_UI)
 	Global.player_base_destroyed.emit()
 	print("Player killed by a %s attack from %s" % [attack.DAMAGE_TYPES.keys()[attack.damage_type], attack.origin])
 	$GPUParticles3D.emitting = true

@@ -36,14 +36,15 @@ func _ready() -> void:
 		if holo_free:
 			holo_free.queue_free()
 	else:
-		if prebuilt:
-			set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
-		else:
-			set_all_mesh_som(0,load("res://assets/materials/structure_build.tres").duplicate())
-			set_all_som_sp(0,'dissolve_value',0.0)
 		add_to_group('savable_structures')
 		health_component.connect('damaged', _damaged)
 		input_event.connect(_on_input_event)
+		if prebuilt:
+			set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
+			_structure_ready()
+		else:
+			set_all_mesh_som(0,load("res://assets/materials/structure_build.tres").duplicate())
+			set_all_som_sp(0,'dissolve_value',0.0)
 
 func load_data(structure_data: StructureData)->void:
 	build_time = structure_data.time_to_build

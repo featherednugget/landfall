@@ -26,7 +26,9 @@ func _on_directors_loaded():
 	g.setup()
 
 func _on_player_base_destroyed():
-	pass
+	var es = preload("res://menus/end_screen/end_screen.tscn").instantiate()
+	self.add_child(es)
+	
 
 func _exit_tree() -> void:
 	Global.directors_loaded.disconnect(_on_directors_loaded)
