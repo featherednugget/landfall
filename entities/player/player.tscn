@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b0724d80bp67i"]
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
-[ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="2_26q78"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
 [ext_resource type="Shader" uid="uid://di4j10pgl6125" path="res://assets/shaders/scanner_pulse.gdshader" id="4_a1qjk"]
@@ -137,8 +136,6 @@ cast_shadow = 0
 ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("PrismMesh_klosm")
-
-[node name="GUI" parent="." unique_id=1317640193 instance=ExtResource("2_26q78")]
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")

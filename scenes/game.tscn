@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dseuh3vcegphn" path="res://menus/loading_screen/world_loading_screen.tscn" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://4fycix41ahni" path="res://directors/enemy_waves.gd" id="11_kvpfn"]
 [ext_resource type="Script" uid="uid://ctvvkfivomr8n" path="res://scripts/world_void.gd" id="12_dinhu"]
+[ext_resource type="PackedScene" uid="uid://fikw80l0q6x5" path="res://entities/player/ui.tscn" id="13_kvuet"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_kvpfn"]
 geometry_parsed_geometry_type = 1
@@ -92,3 +93,5 @@ script = ExtResource("12_dinhu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1502272624]
 shape = SubResource("WorldBoundaryShape3D_klosm")
+
+[node name="GUI" parent="." unique_id=1317640193 instance=ExtResource("13_kvuet")]

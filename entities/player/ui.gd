@@ -68,7 +68,8 @@ func setup() -> void:
 
 func _process(_delta: float) -> void:
 	cursor.position = get_window().get_mouse_position()
-	_coordinates_display.text = str(round(Global.player.node.global_position))
+	if Global.player.node:
+		_coordinates_display.text = str(round(Global.player.node.global_position))
 	_wave_label.text = "Wave spawns in %s" % int(Global.enemy_wave_director.wave_timer.time_left)
 	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
 
