@@ -31,16 +31,24 @@ func _ready() -> void:
 
 func _on_view_mode_updated(mode:Global.ViewModes)->void:
 	match mode:
+		Global.ViewModes.DISABLED:
+			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+			hide_cursor.emit()
 		Global.ViewModes.NORMAL:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			show_cursor.emit()
 		Global.ViewModes.BUILD:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			show_cursor.emit()
 		Global.ViewModes.GUI:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			hide_cursor.emit()
 		Global.ViewModes.MAP:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			hide_cursor.emit()
 		Global.ViewModes.EXTERNAL_UI:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			hide_cursor.emit()
 
 func _process(_delta:float)->void:
 	if !Global.is_in_game:
@@ -90,7 +98,6 @@ func _process(_delta:float)->void:
 		if Input.is_action_just_pressed("toggle_inventory"):
 			toggle_player_inventory.emit(true)
 			Global.update_view_mode(Global.ViewModes.GUI)
-			show_cursor.emit()
 
 	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
@@ -111,7 +118,6 @@ func _process(_delta:float)->void:
 			if Global.player.ui._player_inventory_panel.visible:
 				toggle_player_inventory.emit(false)
 				Global.update_view_mode(Global.ViewModes.NORMAL)
-				show_cursor.emit()
 
 	## World Map
 	elif Global.view_mode == Global.ViewModes.MAP:

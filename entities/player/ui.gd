@@ -61,10 +61,13 @@ func setup() -> void:
 	Global.player.health_component.damaged.connect(_on_damage)
 	_health_bar.max_value = Global.player.health_component.max_health
 	_health_bar.value = Global.player.health_component.health
+	
+	GlobalInput.show_cursor.connect(cursor.show)
+	GlobalInput.hide_cursor.connect(cursor.hide)
+	
 
 func _process(_delta: float) -> void:
-	if GlobalInput.show_cursor:
-		cursor.position = get_window().get_mouse_position()
+	cursor.position = get_window().get_mouse_position()
 	_coordinates_display.text = str(round(Global.player.node.global_position))
 	_wave_label.text = "Wave spawns in %s" % int(Global.enemy_wave_director.wave_timer.time_left)
 	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')

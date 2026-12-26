@@ -37,6 +37,7 @@ func _ready() -> void:
 	_health_component.destroyed.connect(_player_killed)
 
 func _player_killed(attack:Attack):
+	Global.update_view_mode(Global.ViewModes.DISABLED)
 	print("Player killed by a %s attack from %s" % [attack.damage_type, attack.origin])
 	self.queue_free()
 	await get_tree().create_timer(1).timeout

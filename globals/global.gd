@@ -21,6 +21,7 @@ var environment_director: EnvironmentDirector
 var enemy_wave_director:EnemyWavesDirector
 
 enum ViewModes {
+	DISABLED,
 	NORMAL,
 	BUILD,
 	GUI,
