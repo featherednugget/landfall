@@ -34,6 +34,14 @@ func _ready() -> void:
 	$GUI.setup()
 	Global.update_view_mode(Global.ViewModes.NORMAL)
 
+	_health_component.destroyed.connect(_player_killed)
+
+func _player_killed(attack:Attack):
+	print("Player killed by a %s attack from %s" % [attack.damage_type, attack.origin])
+	self.queue_free()
+	await get_tree().create_timer(1).timeout
+	Global.spawn_player.emit()
+
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:
 		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 30.0)
