@@ -117,7 +117,7 @@ func _update_objectives(title:String, desc: String):
 
 func _toggle_pause_menu():
 	if pause_menu.is_visible_in_tree():
-		Global.update_view_mode(Global.previous_view_mode)
+		Global.update_view_mode(Global.ViewModes.NORMAL)
 		pause_menu.hide()
 	else:
 		Global.update_view_mode(Global.ViewModes.GUI)
