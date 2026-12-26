@@ -43,9 +43,30 @@ func _ready() -> void:
 	LimboConsole.add_argument_autocomplete_source("spawn", 0,
 		func(): return entity_list.map(func(entity):return entity.id)
 	)
+	
+	LimboConsole.register_command(_damage_entity, "damage")
+	LimboConsole.add_argument_autocomplete_source("damage", 0,
+		func(): return ['player']
+	)
+	var damage_types = Attack.DAMAGE_TYPES.keys().map(func(t:String): return t.to_upper())
+	LimboConsole.add_argument_autocomplete_source("damage", 2,
+		func(): return damage_types
+	)
+
 
 func _on_directors_loaded():
 	Global.spawn_player.emit()
+
+func _damage_entity(entity, damage, type):
+	match entity:
+		'player':
+			var a = Attack.new()
+			a.damage_type = a.DAMAGE_TYPES.get(type)
+			a.attack_damage = damage
+			Global.player.health_component.damage(a)
+			LimboConsole.print_line("[console] applied %s %s damage to player" % [damage, type])
+		_:
+			LimboConsole.error("[damage] %s is not a valid entity. are you sure it's still alive?" % entity)
 
 func _give_player_item(resource_id:String, amount:int):
 	if Global.player.node:
@@ -126,3 +147,4 @@ func _exit_tree() -> void:
 	LimboConsole.unregister_command("cheats fog_of_war")
 	LimboConsole.unregister_command("debug toggle_chunk_boundaries")
 	LimboConsole.unregister_command("spawn")
+	LimboConsole.unregister_command("damage")
