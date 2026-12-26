@@ -59,6 +59,7 @@ signal spawn_player
 signal player_loaded
 var player:PlayerData
 var player_base_position : Vector3 = Vector3.ZERO
+signal player_base_destroyed
 
 ## World Vars
 var terrain_seed :int = randi()

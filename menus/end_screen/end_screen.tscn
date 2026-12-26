@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bo4lg3xqawtoh"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_klosm"]
+font_size = 128
+
+[node name="EndScreen" type="Control" unique_id=987419792]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1294520134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=2042986463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=931990730]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=759707466]
+layout_mode = 2
+text = "BASE DESTROYED"
+label_settings = SubResource("LabelSettings_klosm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1288377970]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/CenterContainer" unique_id=256340025]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 320)
+offset_transform_visual_only = false
+
+[node name="MainMenu" type="Button" parent="Panel/MarginContainer/VBoxContainer/CenterContainer/VBoxContainer" unique_id=1304610520]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Exit to Main Menu"
+
+[node name="Desktop" type="Button" parent="Panel/MarginContainer/VBoxContainer/CenterContainer/VBoxContainer" unique_id=1062497883]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "Exit to Desktop"

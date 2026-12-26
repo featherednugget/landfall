@@ -6,6 +6,7 @@ class_name GameRoot
 
 func _ready() -> void:
 	Global.game_root = self
+	Global.player_base_destroyed.connect(_on_player_base_destroyed)
 	Global.directors_loaded.connect(_on_directors_loaded)
 	print('initialising Directors')
 	
@@ -23,6 +24,9 @@ func _on_directors_loaded():
 	self.add_child(g)
 	Global.spawn_player.emit()
 	g.setup()
+
+func _on_player_base_destroyed():
+	pass
 
 func _exit_tree() -> void:
 	Global.directors_loaded.disconnect(_on_directors_loaded)
