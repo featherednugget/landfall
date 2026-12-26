@@ -32,7 +32,7 @@ func _ready() -> void:
 func _on_view_mode_updated(mode:Global.ViewModes)->void:
 	match mode:
 		Global.ViewModes.DISABLED:
-			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 			hide_cursor.emit()
 		Global.ViewModes.NORMAL:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN

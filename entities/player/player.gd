@@ -38,10 +38,17 @@ func _ready() -> void:
 
 func _player_killed(attack:Attack):
 	Global.update_view_mode(Global.ViewModes.DISABLED)
-	print("Player killed by a %s attack from %s" % [attack.damage_type, attack.origin])
-	self.queue_free()
-	await get_tree().create_timer(1).timeout
+	print("Player killed by a %s attack from %s" % [attack.DAMAGE_TYPES.keys()[attack.damage_type], attack.origin])
+	$GPUParticles3D.emitting = true
+	$CollisionShape3D.set_deferred("disabled", true)
+	self.set_physics_process(false)
+	$Model.hide()
+	$Interact.queue_free()
+	
+	await $GPUParticles3D.finished
 	Global.spawn_player.emit()
+	self.queue_free()
+
 
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:

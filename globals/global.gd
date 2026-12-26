@@ -47,6 +47,11 @@ func exit_game():
 	game_root.queue_free()
 	game_root = null
 
+func respawn_player(wait_time:float=1.0):
+	if wait_time>0.0:
+		await get_tree().create_timer(wait_time).timeout
+	spawn_player.emit()
+
 ## Player vars
 @warning_ignore("unused_signal")
 signal spawn_player
