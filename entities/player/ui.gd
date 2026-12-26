@@ -58,13 +58,17 @@ func setup() -> void:
 	
 	GlobalInput.open_map.connect(_open_world_map)
 	
-	Global.player.health_component.damaged.connect(_on_damage)
-	_health_bar.max_value = Global.player.health_component.max_health
-	_health_bar.value = Global.player.health_component.health
 	
 	GlobalInput.show_cursor.connect(cursor.show)
 	GlobalInput.hide_cursor.connect(cursor.hide)
 	
+func _ready() -> void:
+	Global.player_loaded.connect(player_setup)
+
+func player_setup():
+	Global.player.health_component.damaged.connect(_on_damage)
+	_health_bar.max_value = Global.player.health_component.max_health
+	_health_bar.value = Global.player.health_component.health
 
 func _process(_delta: float) -> void:
 	cursor.position = get_window().get_mouse_position()

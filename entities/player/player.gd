@@ -25,16 +25,15 @@ var mouse_sensitivity = 0.5
 
 func _ready() -> void:
 	add_to_group('savable_player')
-	Global.player_loaded.emit()
 	Global.player.health_component = _health_component
 	Global.player.hitbox_component = _hitbox_component
 
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	GlobalInput.connect("camera_zoom", _change_camera_zoom)
-	$GUI.setup()
 	Global.update_view_mode(Global.ViewModes.NORMAL)
 
 	_health_component.destroyed.connect(_player_killed)
+	Global.player_loaded.emit()
 
 func _player_killed(attack:Attack):
 	Global.update_view_mode(Global.ViewModes.DISABLED)

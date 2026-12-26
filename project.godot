@@ -36,6 +36,7 @@ EnemyRegistry="*uid://4436jh3qmta7"
 SaveLoad="*uid://cwne1llr8678o"
 AudioManager="*uid://die6cn7o1wp4d"
 LimboConsole="*uid://dyxornv8vwibg"
+Commands="*uid://c1hqxpaoyp6mq"
 
 [display]
 
