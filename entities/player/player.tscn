@@ -12,7 +12,6 @@
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
-radius = 0.7271378
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
 
@@ -42,7 +41,7 @@ material = SubResource("StandardMaterial3D_bls4j")
 size = Vector3(2, 2.7, 0.09)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(1, 0.6269531, 1)
+size = Vector3(1.1, 1.1, 1.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.19, 0.17, 0.685)
@@ -98,7 +97,7 @@ _health_component = NodePath("HealthComponent")
 _hitbox_component = NodePath("HitboxComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6862491, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_bectd")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1862250237]
@@ -143,14 +142,14 @@ free_on_kill = false
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=810687925 node_paths=PackedStringArray("health_component")]
-collision_layer = 2
-collision_mask = 4
+collision_layer = 131072
+collision_mask = 0
 script = ExtResource("3_bls4j")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://b7pv018jrri6x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=526475364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20926821, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay", "scanner_pulse")]
@@ -168,6 +167,7 @@ script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
 burst = 3
 cooldown = 1.0
+collision_mask = 29
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack" unique_id=1398235363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
@@ -180,6 +180,7 @@ bullet = ExtResource("7_26q78")
 burst = 3
 cooldown = 1.0
 audio_stream = ExtResource("10_7thud")
+collision_mask = 29
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)

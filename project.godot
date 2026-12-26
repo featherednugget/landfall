@@ -187,6 +187,7 @@ map={
 3d_physics/layer_10="Ally Structure"
 3d_physics/layer_11="Enemy Structure"
 3d_physics/layer_13="Scannable"
+3d_physics/layer_18="Player Hitbox"
 
 [physics]
 
