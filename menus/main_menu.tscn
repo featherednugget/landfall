@@ -234,7 +234,7 @@ transform = Transform3D(0.6791608, 0.44848615, 0.58103424, -0.5510476, 0.8344738
 mesh = SubResource("BoxMesh_rqbgu")
 
 [node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport/Node3D" unique_id=1265798819]
-transform = Transform3D(0.90307564, 0.06545264, 0.42446482, 3.5595575e-09, 0.98831904, -0.15239918, -0.42948157, 0.13762799, 0.89252687, 0.8942698, 0.52760005, 3.0926893)
+transform = Transform3D(0.86689675, 0.076261565, 0.49261972, 0, 0.9882284, -0.15298584, -0.49848774, 0.13262293, 0.85669196, 0.8942698, 0.52760005, 3.0926893)
 
 [node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D/Node3D" unique_id=396574336]
 

@@ -157,6 +157,15 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Wave Spawning in -"
 
+[node name="EnemyLabel" type="Label" parent="MarginContainer" unique_id=972575077]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 26)
+offset_transform_visual_only = false
+text = "0 Enemies Remaining"
+
 [node name="PauseMenu" type="ColorRect" parent="." unique_id=1045629281]
 visible = false
 layout_mode = 1
