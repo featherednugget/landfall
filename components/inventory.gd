@@ -21,9 +21,9 @@ signal fluid_inventory_full
 
 
 func _init(slot_count=-1, max_slot_size=-1) -> void:
-	if slot_count > 0:
+	if slot_count >= 0:
 		max_slots = slot_count
-	if max_slot_size > 0:
+	if max_slot_size >= 0:
 		max_stack_size = max_slot_size
 	build_inventory()
 	
