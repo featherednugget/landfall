@@ -39,7 +39,7 @@ func _generate_objective(type:ObjectiveTypes):
 			ta_c.shape = ta_c_s
 			ta.add_child(ta_c)
 			ta.collision_mask = 2
-			Global.world_root.add_child(ta)
+			Global.game.world_root.add_child(ta)
 			objective_updated.emit('Investigate ' + str(target_location), 'There might be more information about the crash.')
 			ta.global_position = target_location
 			ta.connect('body_entered', _body_entered_objective_area)

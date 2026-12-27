@@ -71,7 +71,7 @@ func _spawn_entity(enemy_id:String, x:int, y:int, z:int):
 	if !enemy_data:
 		LimboConsole.error("[spawn] %s is not a valid enemy id" % enemy_id)
 	var e:Enemy=enemy_data.scene.instantiate()
-	Global.world_root.add_child(e)
+	Global.game.world_root.add_child(e)
 	e.global_position = Vector3(x,y,z)
 	LimboConsole.print_line("[spawn] spawned %s at (%s,%s,%s)" % [enemy_id,x,y,z])
 
@@ -102,24 +102,24 @@ func _change_build_reqs(option:String):
 	LimboConsole.print_line("[cheats no_build_requirements] set to %s" % Settings.no_build_reqs)
 
 func _fog_of_war(option:String):
-	if !Global.environment_director:
+	if !Global.game.environment_director:
 		LimboConsole.print_line("[cheats fog_of_war] not in game")
 		
 	match option:
 		'toggle':
-			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  !Global.environment_director.wenvironment.environment.volumetric_fog_enabled
+			Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled =  !Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled
 		'on':
-			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
+			Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled =  true
 		'off':
-			Global.environment_director.wenvironment.environment.volumetric_fog_enabled =  false
+			Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled =  false
 		_:
 			LimboConsole.error("[cheats fog_of_war] %s is not a valid option" % option)
 			return
-	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.environment_director.wenvironment.environment.volumetric_fog_enabled)
+	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled)
 
 func _chunk_boundaries():
 	# chunk_director
-	Global.world_director._toggle_chunk_boundaries()
+	Global.game.world_director._toggle_chunk_boundaries()
 	LimboConsole.print_line("[debug toggle_chunk_boundaries] toggled")
 
 func unregister_game_commands():

@@ -6,10 +6,10 @@ class_name EntitySpawner
 
 
 func _ready() -> void:
-	Global.world_director.connect('finished',_world_loading_finished)
+	Global.game.world_director.connect('finished',_world_loading_finished)
 	
 func _world_loading_finished():
 	if entity:
 		var e = entity.instantiate()
-		Global.world_root.add_child(e)
+		Global.game.world_root.add_child(e)
 		

@@ -11,10 +11,10 @@ func setup():
 	dpbar.max_value = Global.game.directors.director_list.size()
 	dpbar.value = 0
 	Global.game.directors.loading_director.connect(_on_director_load)
-	Global.world_director.rendering_chunks.connect(_start_chunk_render)
-	Global.world_director.rendered_chunk.connect(_on_chunk_render)
-	Global.world_director.baking_nav_mesh.connect(_on_baking_nav_mesh)
-	Global.spawn_player.connect(_on_player_spawn)
+	Global.game.world_director.rendering_chunks.connect(_start_chunk_render)
+	Global.game.world_director.rendered_chunk.connect(_on_chunk_render)
+	Global.game.world_director.baking_nav_mesh.connect(_on_baking_nav_mesh)
+	Global.game.spawn_player.connect(_on_player_spawn)
 
 func _on_director_load(director:Director):
 	dlabel.text = "Loading %s" % director.name
@@ -28,7 +28,7 @@ func _start_chunk_render(amount:int):
 	pbar.max_value = amount
 
 func _on_chunk_render():
-	var chunks = _chunk_target - Global.world_director._chunks_to_generate
+	var chunks = _chunk_target - Global.game.world_director._chunks_to_generate
 	plabel.text = "Generating Chunk %s/%s" % [chunks+1, _chunk_target]
 	pbar.value = chunks
 

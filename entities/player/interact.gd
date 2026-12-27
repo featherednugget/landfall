@@ -52,13 +52,13 @@ func _ready() -> void:
 	GlobalInput.connect("scanner_pulse", _scanner_pulse)
 
 func _interaction_check():
-	var coords = Global.get_selected_coords()
+	var coords = Global.game.get_selected_coords()
 	if not coords:
 		return
 
 func _process(delta: float) -> void:
 	if build:
-		var coords = Global.get_selected_coords()
+		var coords = Global.game.get_selected_coords()
 		if coords:
 			marker.global_position=coords
 		if _current_structure:
@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 				_current_structure = null
 	
 		if stb:
-			collider = Global.get_selected_collider([stb.get_rid()])
+			collider = Global.game.get_selected_collider([stb.get_rid()])
 			if collider:
 				stb.cant_build_material()
 			elif _enough_resources(_selected_structure):
@@ -75,7 +75,7 @@ func _process(delta: float) -> void:
 			else:
 				stb.no_resource_material()
 		else:
-			collider = Global.get_selected_collider()
+			collider = Global.game.get_selected_collider()
 
 		#grid_overlay.mesh.material.set_shader_parameter('offset', Vector3(player.global_position.x, 0.5, player.global_position.z))
 
@@ -83,7 +83,7 @@ func _interact_left_click():
 	return
 	
 func _interact_hold_left_click():
-	var _collider:Node3D = Global.get_selected_collider()
+	var _collider:Node3D = Global.game.get_selected_collider()
 	if !_collider:
 		attack.emit()
 	elif !_collider.is_in_group("player_structures"):
@@ -102,7 +102,7 @@ func _build_left_click():
 	if _selected_structure and can_build:
 		if marker.global_position.distance_squared_to(Global.game.player.node.global_position) <= max_build_range and _enough_resources(_selected_structure):
 			var structure:Structure = _selected_structure.scene.duplicate_deep().instantiate()
-			Global.world_director.nav_region.add_child(structure)
+			Global.game.world_director.nav_region.add_child(structure)
 			structure.add_to_group("player_structures")
 			structure.global_transform = marker.global_transform
 			if !Settings.no_build_reqs:

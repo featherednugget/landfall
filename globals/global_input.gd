@@ -58,9 +58,9 @@ func _process(_delta:float)->void:
 	
 	## Universal actions
 	if Input.is_action_just_pressed("escape") and Global.view_mode != Global.ViewModes.EXTERNAL_UI:
-		if Global.is_menu_open:
+		if Global.game.is_menu_open:
 			close_menu.emit()
-			if !Global.is_menu_open:
+			if !Global.game.is_menu_open:
 				Global.update_view_mode(Global.previous_view_mode)
 		else:
 			toggle_pause_menu.emit()

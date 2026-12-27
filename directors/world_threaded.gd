@@ -87,7 +87,7 @@ func _ready() -> void:
 
 func run()->void:
 	print('Running terrain generator')
-	height_noise.seed = Global.terrain_seed
+	height_noise.seed = Global.game.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
 	_chunk_bounds = MeshInstance3D.new()
@@ -106,7 +106,7 @@ func run()->void:
 	ground_shape.position.y = -5
 	ground_plane.add_child(ground_shape)
 	nav_region.add_child(ground_plane)
-	Global.world_ground_rid = ground_plane.get_rid()
+	Global.game.world_ground_rid = ground_plane.get_rid()
 	
 	await finished_rendering_chunks
 
@@ -118,7 +118,7 @@ func _process(_delta:float)->void:
 		if thread.is_started():
 			thread.wait_to_finish()
 		var chunk = chunk_queue.pop_front()
-		var idx = Global.chunk_coord_to_chunk_idx(chunk)
+		var idx = Global.game.chunk_coord_to_chunk_idx(chunk)
 		thread.start(_thread_generate_chunk.bind(chunk,idx))
 
 	if Global.game.player.node:
@@ -166,27 +166,27 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	
 	# generate chunk features
 	for i in range(feature_count):
-		seed(Global.terrain_seed + (idx+1) * i)
+		seed(Global.game.terrain_seed + (idx+1) * i)
 		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
 		chunk.call_deferred("add_child",feature)
-		seed(Global.terrain_seed + (idx+1) * i)
+		seed(Global.game.terrain_seed + (idx+1) * i)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.terrain_seed - (idx+1) * i)
+		seed(Global.game.terrain_seed - (idx+1) * i)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
-		seed(Global.terrain_seed - i**2)
+		seed(Global.game.terrain_seed - i**2)
 		feature.rotation.y = PI/2 * randi_range(-3,3)
 
 	for i in range(resource_count):
-		seed(Global.terrain_seed * (idx-1) * i)
+		seed(Global.game.terrain_seed * (idx-1) * i)
 		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
 		chunk.call_deferred("add_child", resource)
-		seed(Global.terrain_seed * (idx-2) * i + feature_count)
+		seed(Global.game.terrain_seed * (idx-2) * i + feature_count)
 		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.terrain_seed * (idx-i) * i - feature_count)
+		seed(Global.game.terrain_seed * (idx-i) * i - feature_count)
 		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
 		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
-		seed(Global.terrain_seed * i**2)
+		seed(Global.game.terrain_seed * i**2)
 		resource.rotation.y = PI/2 * randi_range(-3,3)
 	
 	call_deferred('chunk_generation_finished', chunk)
@@ -214,7 +214,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	print('Generating %s chunks' % _chunks_to_generate)
 	rendering_chunks.emit(_chunks_to_generate)
 	for i in range(loaded_chunk_count):
-		var chunk = Global.chunk_idx_to_chunk_coord(i) + chunk_coord
+		var chunk = Global.game.chunk_idx_to_chunk_coord(i) + chunk_coord
 		if chunk not in primed_chunks and chunk not in loaded_chunks:
 			queue_generate_chunk(chunk)
 		new_loaded_chunks.append(chunk)

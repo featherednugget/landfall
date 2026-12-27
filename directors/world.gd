@@ -38,7 +38,7 @@ var coords_to_generate : Vector2i
 
 func _ready() -> void:
 	priority = 11
-	#Global.world_director = self
+	#Global.game.world_director = self
 	
 	chunk_count = world_chunk_size.x * world_chunk_size.y
 	chunk_size = Vector2i(chunk_side_length, chunk_side_length)
@@ -60,7 +60,7 @@ func _generate_terrain()->void:
 	#world_mesh.mesh = await generate_terrain_mesh()
 	print("Generating terrain")
 	for i in range(chunk_count):
-		var coords = Global.chunk_idx_to_chunk_coord(i)
+		var coords = Global.game.chunk_idx_to_chunk_coord(i)
 		queue_generate_chunk(coords)
 		
 	print('Finished')
@@ -166,17 +166,17 @@ func get_generated_chunk():
 func generate_chunk(coords:Vector2i = Vector2i.ZERO, i:int=-1)->Chunk:
 	print('Generating chunk at ', coords)
 	if i < 0:
-		i = Global.chunk_coord_to_chunk_idx(coords)
+		i = Global.game.chunk_coord_to_chunk_idx(coords)
 	semaphore.post()
 	var chunk = thread.wait_to_finish()
-	Global.world_root.add_child(chunk)
+	Global.game.world_root.add_child(chunk)
 	return chunk
 	
 func _on_chunk_generated():
 	var gc = get_generated_chunk()
 	if gc:
 		print('Generate ', gc)
-		Global.world_root.add_child(gc)
+		Global.game.world_root.add_child(gc)
 		generated_chunk = null
 
 func _threaded_generate_chunk(coords:Vector2i, i:int)->Chunk:

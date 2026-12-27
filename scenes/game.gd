@@ -3,7 +3,7 @@ class_name GameRoot
 
 @export var loading_screen:PackedScene
 @export var directors : Directors
-@export var world: Node3D
+@export var world_root: Node3D
 
 var open_menus = []
 var is_menu_open:
@@ -22,7 +22,6 @@ signal player_base_destroyed
 ## World Vars
 var terrain_seed :int = randi()
 var structure_seed = 0
-var world_root: Node3D
 var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
 var world_ground_rid:RID
@@ -49,7 +48,6 @@ func _ready() -> void:
 	add_child(ls)
 	ls.setup()
 	directors.initialise()
-	world_root = world
 
 	AudioManager.play_music(load("res://assets/audio/bgm/Sacred.mp3"))
 
@@ -58,7 +56,7 @@ func _ready() -> void:
 func _on_directors_loaded():
 	var g:PlayerUI = preload("res://entities/player/ui.tscn").instantiate()
 	self.add_child(g)
-	Global.spawn_player.emit()
+	Global.game.spawn_player.emit()
 	g.setup()
 
 func _on_player_base_destroyed():
@@ -128,8 +126,8 @@ func chunk_coord_to_chunk_idx(coord:Vector2i):
 	return max_idx - offset
 
 func global_to_chunk_coord(coord:Vector3)->Vector2i:
-	var cx = int(coord.x / Global.world_director.chunk_side_length)
-	var cy = int(coord.z / Global.world_director.chunk_side_length)
+	var cx = int(coord.x / Global.game.world_director.chunk_side_length)
+	var cy = int(coord.z / Global.game.world_director.chunk_side_length)
 	return Vector2i(cx,cy)
 	
 

@@ -34,29 +34,29 @@ var wr:int = 0
 func _ready() -> void:
 	self.add_to_group('savable_terrain')
 	
-	wr =Global.world_director.world_radius
+	wr = Global.game.world_director.world_radius
 	
 	# chunk_director
-	Global.world_director.connect('update_chunks', _on_update)
-	Global.world_director.connect('load_chunks', _on_load)
-	self.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 0, coordinates.y * Global.world_director.chunk_side_length)
+	Global.game.world_director.connect('update_chunks', _on_update)
+	Global.game.world_director.connect('load_chunks', _on_load)
+	self.global_position = Vector3(coordinates.x * Global.game.world_director.chunk_side_length, 0, coordinates.y * Global.game.world_director.chunk_side_length)
 
 	var label = Label3D.new()
 	label.text = "(" + str(coordinates[0]) + "," + str(coordinates[1]) + ")"
 	label.font_size = 32
-	Global.world_root.add_child(label)
-	label.global_position = Vector3(coordinates.x * Global.world_director.chunk_side_length, 5, coordinates.y * Global.world_director.chunk_side_length)
+	Global.game.world_root.add_child(label)
+	label.global_position = Vector3(coordinates.x * Global.game.world_director.chunk_side_length, 5, coordinates.y * Global.game.world_director.chunk_side_length)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	
 	var fog = FogVolume.new()
 	fog.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
-	fog.size = Vector3(Global.world_director.chunk_side_length,20,Global.world_director.chunk_side_length)
+	fog.size = Vector3(Global.game.world_director.chunk_side_length,20,Global.game.world_director.chunk_side_length)
 	fog.material = preload("res://assets/materials/fog_of_war.tres")
 	self.add_child(fog)
 	
 	
 	#var material = StandardMaterial3D.new()
-	#seed(Global.terrain_seed + idx)
+	#seed(Global.game.terrain_seed + idx)
 	#material.albedo_color = Color.DARK_OLIVE_GREEN
 	var material = preload("res://assets/materials/parallax_grass.tres")
 	self.set_surface_override_material(0, material)
@@ -76,7 +76,7 @@ func _ready() -> void:
 
 func _generate_boundary_wall(side):
 	#await nav_mash.bake_finished
-	var csl = float(Global.world_director.chunk_side_length)
+	var csl = float(Global.game.world_director.chunk_side_length)
 	for i in range(csl/5):
 		var m = MeshInstance3D.new()
 		m.mesh = BoxMesh.new()

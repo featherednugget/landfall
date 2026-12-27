@@ -28,7 +28,7 @@ class_name PlayerUI
 
 @onready var _production_ui:ProductionUI = $ProductionUI
 
-var open_menus = Global.open_menus
+var open_menus = Global.game.open_menus
 
 func setup() -> void:
 	Global.game.player.ui = self
@@ -42,7 +42,7 @@ func setup() -> void:
 	_main_menu_btn.connect('pressed', _exit_to_main_menu)
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
-	Global.objectives_director.connect('objective_updated', _update_objectives)
+	Global.game.objectives_director.connect('objective_updated', _update_objectives)
 	
 	_build_menu.hide()
 	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
@@ -74,7 +74,7 @@ func _process(_delta: float) -> void:
 	cursor.position = get_window().get_mouse_position()
 	if Global.game.player.node:
 		_coordinates_display.text = str(round(Global.game.player.node.global_position))
-	_wave_label.text = "Wave spawns in %s" % int(Global.enemy_wave_director.wave_timer.time_left)
+	_wave_label.text = "Wave spawns in %s" % int(Global.game.enemy_wave_director.wave_timer.time_left)
 	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
 
 func _on_damage():

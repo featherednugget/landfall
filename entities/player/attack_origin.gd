@@ -22,7 +22,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	var coords = Global.get_selected_world_coords()
+	var coords = Global.game.get_selected_world_coords()
 	if coords:
 		coords.y = self.global_position.y - 0.5
 		look_at(coords, Vector3.UP, true)
@@ -36,7 +36,7 @@ func _attack():
 			b.origin = Global.game.player.node
 			b.collision_mask = collision_mask
 			#b.set_collision_mask_value(10, true)
-			Global.world_root.add_child(b)
+			Global.game.world_root.add_child(b)
 			b.transform = global_transform
 			cooldown_timer.start()
 			await get_tree().create_timer(burst_wait).timeout

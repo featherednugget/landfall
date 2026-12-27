@@ -12,7 +12,7 @@ func _on_body_enter(body):
 		body.health_component.damage(a)
 		body.queue_free()
 		await get_tree().create_timer(1).timeout
-		Global.spawn_player.emit()
+		Global.game.spawn_player.emit()
 	else:
 		body.queue_free()
 func _reset_player():

@@ -27,7 +27,7 @@ func _attack():
 			var b:Area3D = bullet.instantiate()
 			b.origin = struct_origin
 			#b.set_collision_mask_value(10, true)
-			Global.world_root.add_child(b)
+			Global.game.world_root.add_child(b)
 			b.transform = global_transform
 			cooldown_timer.start()
 			await get_tree().create_timer(burst_wait).timeout
