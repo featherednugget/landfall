@@ -12,8 +12,7 @@ func _ready() -> void:
 	Global.game.spawn_player.connect(spawn_player)
 	Global.game.player = PlayerData.new()
 	Global.game.player.inventory = Inventory.new(6,40)
-#func _exit_tree() -> void:
-	#Global.game.spawn_player.disconnect(spawn_player)
+
 
 func run():
 	print('Finding spawn coordinates')
