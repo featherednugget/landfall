@@ -12,20 +12,21 @@ I have started a dozen other games in the past, I want this game to be one that 
 # Warning/Note
 The in-game music and audio may be a bit load, it is recommended you check the Audio in settings when first launching the game. Make sure you click SAVE to make it persistent across game restarts.
 
-
-# Your goal
-Survive for as long as you can. Collect resources, grow your factories and build up your defences, as waves of enemies will keep spawning and attempt to destroy your base.
-
-
 # How to run
 1. Download the latest version from releases.
 2. Run the executable (windows only)
-
 
 # How to Play
 1. Launch the game
 2. Press Singplayer
 3. Wait for the world to load
+
+# Your goal
+Survive for as long as you can. Collect resources, grow your factories and build up your defences, as waves of enemies will keep spawning and attempt to destroy your base.
+
+# Tips
+- Get defences setup as quickly as possibly, iron should be plentiful. If you're unable to setup defnces when the first wave comes, it is still possible to defeat the next ~8 waves with only the player guns
+- Only collect resources you need.
 
 ![A demonstration of the Scanner Pulse ability](repo_assets/scanner.png)
 
