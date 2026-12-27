@@ -106,7 +106,7 @@ Niko [i](github.com/sysangl)[/i]
 
 
 
-[b][font_size=96]VALI[/font_size][/b]"
+[b][i][font_size=96]VALI[/font_size][/i][/b]"
 horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/MarginContainer/VBoxContainer/HBoxContainer2/TabContainer" unique_id=1221442044]
@@ -129,7 +129,11 @@ text = "[b][font_size=32]OpenGameArt.org[/font_size][/b]
 
 [b][font_size=32]GodotShaders.com[/font_size][/b]
 [i]Flat Parallax Turf[/i] by NotDurris
-[i]Wireframe shader[/i] by Melisek"
+[i]Wireframe shader[/i] by Melisek
+
+
+[b][font_size=32]Pixabay.com[/font_size][/b]
+Various sound effects from various users"
 horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=922029909]

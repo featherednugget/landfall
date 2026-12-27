@@ -206,5 +206,5 @@ func get_nearest_node_in_group(group:StringName, _position:Vector3):
 
 
 func _exit_tree() -> void:
-	Global.game.directors_loaded.disconnect(_on_directors_loaded)
+	#Global.game.directors_loaded.disconnect(_on_directors_loaded)
 	Commands.unregister_game_commands()
