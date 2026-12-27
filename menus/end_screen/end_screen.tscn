@@ -76,6 +76,11 @@ layout_mode = 2
 text = "Player Deaths"
 label_settings = SubResource("LabelSettings_vpxfm")
 
+[node name="Label5" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=343132595]
+layout_mode = 2
+text = "Time Survived"
+label_settings = SubResource("LabelSettings_vpxfm")
+
 [node name="VBoxContainer2" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1922653559]
 layout_mode = 2
 
@@ -95,6 +100,11 @@ text = "0"
 label_settings = SubResource("LabelSettings_vpxfm")
 
 [node name="pd" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=537203810]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_vpxfm")
+
+[node name="ta" type="Label" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=2114451566]
 layout_mode = 2
 text = "0"
 label_settings = SubResource("LabelSettings_vpxfm")

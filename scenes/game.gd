@@ -57,6 +57,9 @@ func _ready() -> void:
 
 	Commands.register_game_commands()
 
+func _process(delta: float) -> void:
+	stats.time_alive += delta
+
 func _on_directors_loaded():
 	var g:PlayerUI = preload("res://entities/player/ui.tscn").instantiate()
 	self.add_child(g)
