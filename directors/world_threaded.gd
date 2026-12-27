@@ -19,7 +19,7 @@ var player_chunk_position : Vector2i = Vector2i.ZERO
 var _chunk_bounds_shown:= false
 var _chunk_bounds:MeshInstance3D
 
-var world_radius = 3
+var world_radius = 2
 
 @export var height_scale: float = 0
 
