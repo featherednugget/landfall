@@ -101,6 +101,7 @@ func _process(_delta:float)->void:
 
 	## In Build Mode
 	elif Global.view_mode == Global.ViewModes.BUILD:
+		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if not hovering_control:
 			if Input.is_action_just_pressed('build_left_click'):
 				build_left_click.emit()
