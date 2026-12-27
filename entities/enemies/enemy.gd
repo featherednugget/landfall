@@ -33,6 +33,7 @@ func _on_destroy(_attack:Attack):
 		Global.game.stats.enemy_killed_by_player += 1
 	elif _attack.origin is Armament:
 		Global.game.stats.enemy_killed_by_turrets += 1
+	self.queue_free()
 
 func _physics_process(_delta: float) -> void:
 	if _nav_agent.is_navigation_finished():
