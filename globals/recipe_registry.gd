@@ -52,6 +52,8 @@ func recipe_contains_all_inputs(recipe:RecipeData, resources:Array[StringName])-
 	var recipe_inputs = []
 	for ra in recipe.item_input:
 		recipe_inputs.append(ra.resource.id)
+	if 'any' in recipe_inputs:
+		return true
 	for r in resources:
 		if r not in recipe_inputs:
 			return false
