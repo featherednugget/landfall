@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d0orgj8aal5p6"]
+
+[ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_3cdp5"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="4_s5vig"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="5_cwvvq"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="6_aaf54"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_db3jb"]
+albedo_color = Color(0.6442735, 0.6442735, 0.64427346, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_db3jb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v85yb"]
+albedo_color = Color(0.23908883, 0.2390888, 0.2390888, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+material = SubResource("StandardMaterial3D_v85yb")
+left_to_right = 0.0
+size = Vector3(0.25, 0.2, 1)
+
+[node name="SmallDepot" type="StaticBody3D" unique_id=1525732357 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_3cdp5")
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+meshes = NodePath("Node3D")
+fog_clear = NodePath("FogVolume")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+script = ExtResource("4_s5vig")
+max_health = 80.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("5_cwvvq")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+size = Vector3(8, 40, 8)
+shape = 2
+material = ExtResource("6_aaf54")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=938344242]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1595400379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=1890871567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 1.1, 0)
+mesh = SubResource("PrismMesh_klosm")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=580564522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 1.1, 0)
+mesh = SubResource("PrismMesh_klosm")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Node3D" unique_id=235837495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 1.1, 0)
+mesh = SubResource("PrismMesh_klosm")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Node3D" unique_id=931600870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 1.1, 0)
+mesh = SubResource("PrismMesh_klosm")
