@@ -45,7 +45,7 @@ func _player_killed(attack:Attack):
 	$Interact.queue_free()
 	
 	await $GPUParticles3D.finished
-	Global.spawn_player.emit()
+	Global.game.spawn_player.emit()
 	self.queue_free()
 
 
