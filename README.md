@@ -5,10 +5,19 @@ An RTS where you land on an alien (?) planet. Build your factory and shore up de
 ![The main menu of Landfall, with options on the left side](repo_assets/main_menu.png)
 
 
-I made this game mostly to experiment with world generation and game systems.
+~~I made this game mostly to experiment with world generation and game systems.~~
+I have started a dozen other games in the past, I want this game to be one that at least makes it to be a fully playable game.
+
+
+# Warning/Note
+The in-game music and audio may be a bit load, it is recommended you check the Audio in settings when first launching the game. Make sure you click SAVE to make it persistent across game restarts.
+
+
+# Your goal
+Survive for as long as you can. Collect resources, grow your factories and build up your defences, as waves of enemies will keep spawning and attempt to destroy your base.
+
 
 # How to run
-
 1. Download the latest version from releases.
 2. Run the executable (windows only)
 
@@ -26,6 +35,8 @@ WASD - Move player relative to camera<br>
 Middle click drag - Rotate camera<br>
 ESC - Pause menu/Close topmost menu<br>
 &grave; (grave/backtick) - Game console
+M - World Map (esc to close)
+
 
 ### Normal Mode
 Click - Interact/Shoot<br>
