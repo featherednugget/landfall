@@ -81,7 +81,7 @@ func _ready() -> void:
 		resource_list.append(load(resource_path))
 	resource_weights = resources.values()
 	
-	Global.world_director = self
+	Global.game.world_director = self
 	nav_region.navigation_mesh = nav_mesh
 	add_child(nav_region)
 
@@ -121,8 +121,8 @@ func _process(_delta:float)->void:
 		var idx = Global.chunk_coord_to_chunk_idx(chunk)
 		thread.start(_thread_generate_chunk.bind(chunk,idx))
 
-	if Global.player.node:
-		var new_player_chunk_position = Vector2i(round(Global.player.node.global_position.x / chunk_size.x), round(Global.player.node.global_position.z / chunk_size.y))
+	if Global.game.player.node:
+		var new_player_chunk_position = Vector2i(round(Global.game.player.node.global_position.x / chunk_size.x), round(Global.game.player.node.global_position.z / chunk_size.y))
 		if player_chunk_position != new_player_chunk_position:
 			player_chunk_position = new_player_chunk_position
 			print('Moved into ', player_chunk_position)

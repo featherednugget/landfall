@@ -8,9 +8,9 @@ extends Control
 var _chunk_target:int = 0
 
 func setup():
-	dpbar.max_value = Global.game_root.directors.director_list.size()
+	dpbar.max_value = Global.game.directors.director_list.size()
 	dpbar.value = 0
-	Global.game_root.directors.loading_director.connect(_on_director_load)
+	Global.game.directors.loading_director.connect(_on_director_load)
 	Global.world_director.rendering_chunks.connect(_start_chunk_render)
 	Global.world_director.rendered_chunk.connect(_on_chunk_render)
 	Global.world_director.baking_nav_mesh.connect(_on_baking_nav_mesh)

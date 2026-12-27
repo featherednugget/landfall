@@ -10,9 +10,9 @@ func _on_zoom(zoom_in:bool):
 		self.size = clampf(size+5.0, 30.0, 250.0)
 
 func _physics_process(_delta: float) -> void:
-	if Global.player.node:
-		self.position.x = Global.player.node.global_position.x
-		self.position.z = Global.player.node.global_position.z
+	if Global.game.player.node:
+		self.position.x = Global.game.player.node.global_position.x
+		self.position.z = Global.game.player.node.global_position.z
 	
 	#var move_direction := Input.get_vector("left", "right", "forward","back")
 	#position.x += move_direction.x * 4

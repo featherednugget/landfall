@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://u2two032tt5"]
 
-[ext_resource type="PackedScene" uid="uid://s5sr2471qpoi" path="res://scenes/worlds/base_world/base_world.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://rmvoxupexy60" path="res://scenes/game.gd" id="1_yqjtg"]
 [ext_resource type="Script" uid="uid://bks305vxr15bp" path="res://directors/directors.gd" id="3_vtaks"]
 [ext_resource type="Script" uid="uid://csoiuc40obnd0" path="res://directors/world_threaded.gd" id="4_kvpfn"]
@@ -25,7 +24,7 @@ script = ExtResource("1_yqjtg")
 loading_screen = ExtResource("10_vtaks")
 directors = NodePath("Directors")
 
-[node name="BaseWorld" parent="." unique_id=2011435803 instance=ExtResource("1_uwrxv")]
+[node name="World" type="Node3D" parent="." unique_id=1448060347]
 
 [node name="Directors" type="Node3D" parent="." unique_id=551675477]
 script = ExtResource("3_vtaks")

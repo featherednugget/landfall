@@ -8,7 +8,7 @@ var director_list:Array=[]
 func _ready():
 	director_list = self.get_children().filter(func(n):return n is Director and !n.disabled)
 func initialise() -> void:
-	Global.directors = self
+	Global.game.directors = self
 	director_list.sort_custom(func(a,b): return a.priority > b.priority)
 	print(director_list)
 	for director in director_list:
@@ -17,4 +17,4 @@ func initialise() -> void:
 		await director.run()
 	
 	loaded.emit()
-	Global.directors_loaded.emit()
+	Global.game.directors_loaded.emit()

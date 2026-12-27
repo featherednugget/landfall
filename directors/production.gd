@@ -8,7 +8,7 @@ var _production_tick_timer:=Timer.new()
 
 func _ready() -> void:
 	priority = 10
-	Global.production_director = self
+	Global.game.production_director = self
 
 func run():
 	_production_tick_timer.wait_time = 1/production_tick_rate

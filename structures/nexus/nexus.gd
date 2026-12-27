@@ -2,12 +2,12 @@ extends Structure
 class_name Nexus
 
 func _structure_ready():
-	Global.player.primary_base = self
+	Global.game.player.primary_base = self
 	health_component.destroyed.connect(_on_destroy)
 
 func _on_destroy(attack:Attack):
 	Global.update_view_mode(Global.ViewModes.EXTERNAL_UI)
-	Global.player_base_destroyed.emit()
+	Global.game.player_base_destroyed.emit()
 	print("Player killed by a %s attack from %s" % [attack.DAMAGE_TYPES.keys()[attack.damage_type], attack.origin])
 	$GPUParticles3D.emitting = true
 	$CollisionShape3D.set_deferred("disabled", true)

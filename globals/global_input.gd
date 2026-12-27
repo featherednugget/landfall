@@ -115,7 +115,7 @@ func _process(_delta:float)->void:
 
 	elif Global.view_mode == Global.ViewModes.GUI:
 		if Input.is_action_just_pressed("toggle_inventory"):
-			if Global.player.ui._player_inventory_panel.visible:
+			if Global.game.player.ui._player_inventory_panel.visible:
 				toggle_player_inventory.emit(false)
 				Global.update_view_mode(Global.ViewModes.NORMAL)
 

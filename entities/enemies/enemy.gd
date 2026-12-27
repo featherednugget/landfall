@@ -26,7 +26,7 @@ func _ready() -> void:
 
 func actor_setup():
 	await get_tree().physics_frame
-	_nav_agent.target_position = Global.player_base_position
+	_nav_agent.target_position = Global.game.player_base_position
 
 func _on_destroy(_attack:Attack):
 	pass

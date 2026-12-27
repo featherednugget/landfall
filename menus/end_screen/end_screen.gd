@@ -10,8 +10,8 @@ func _ready() -> void:
 
 func _exit_to_main_menu():
 	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
-	Global.game_root.queue_free()
-	Global.game_root = null
+	Global.game.queue_free()
+	Global.game = null
 
 func _exit_to_desktop():
 	get_tree().quit()

@@ -22,7 +22,7 @@ enum ObjectiveTypes {
 
 func _ready() -> void:
 	priority = 0
-	Global.objectives_director = self
+	Global.game.objectives_director = self
 	
 func run():
 	_generate_objective(ObjectiveTypes.REACH)
@@ -47,5 +47,5 @@ func _generate_objective(type:ObjectiveTypes):
 
 func _body_entered_objective_area(body):
 	print('enter')
-	if body == Global.player.node: 
+	if body == Global.game.player.node: 
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')

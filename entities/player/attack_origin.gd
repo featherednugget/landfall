@@ -33,7 +33,7 @@ func _attack():
 			if audio_stream:
 				AudioManager.play_sfx(audio_stream)
 			var b:Area3D = bullet.instantiate()
-			b.origin = Global.player.node
+			b.origin = Global.game.player.node
 			b.collision_mask = collision_mask
 			#b.set_collision_mask_value(10, true)
 			Global.world_root.add_child(b)

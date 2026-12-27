@@ -31,7 +31,7 @@ class_name PlayerUI
 var open_menus = Global.open_menus
 
 func setup() -> void:
-	Global.player.ui = self
+	Global.game.player.ui = self
 	
 	pause_menu.hide()
 	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
@@ -52,7 +52,7 @@ func setup() -> void:
 	
 	_player_inventory_panel.hide()
 	GlobalInput.toggle_player_inventory.connect(_toggle_player_inventory)
-	_player_inventory.setup(Global.player.inventory)
+	_player_inventory.setup(Global.game.player.inventory)
 	
 	GlobalInput.connect('close_menu', _close_top_menu)
 	
@@ -63,22 +63,22 @@ func setup() -> void:
 	GlobalInput.hide_cursor.connect(cursor.hide)
 	
 func _ready() -> void:
-	Global.player_loaded.connect(player_setup)
+	Global.game.player_loaded.connect(player_setup)
 
 func player_setup():
-	Global.player.health_component.damaged.connect(_on_damage)
-	_health_bar.max_value = Global.player.health_component.max_health
-	_health_bar.value = Global.player.health_component.health
+	Global.game.player.health_component.damaged.connect(_on_damage)
+	_health_bar.max_value = Global.game.player.health_component.max_health
+	_health_bar.value = Global.game.player.health_component.health
 
 func _process(_delta: float) -> void:
 	cursor.position = get_window().get_mouse_position()
-	if Global.player.node:
-		_coordinates_display.text = str(round(Global.player.node.global_position))
+	if Global.game.player.node:
+		_coordinates_display.text = str(round(Global.game.player.node.global_position))
 	_wave_label.text = "Wave spawns in %s" % int(Global.enemy_wave_director.wave_timer.time_left)
 	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
 
 func _on_damage():
-	_health_bar.value = Global.player.health_component.health
+	_health_bar.value = Global.game.player.health_component.health
 
 func _close_top_menu():
 	var m = open_menus.pop_back()
@@ -130,8 +130,8 @@ func _toggle_pause_menu():
 
 func _exit_to_main_menu():
 	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
-	Global.game_root.queue_free()
-	Global.game_root = null
+	Global.game.queue_free()
+	Global.game = null
 
 func _exit_to_desktop():
 	get_tree().quit()

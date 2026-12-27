@@ -46,16 +46,16 @@ func _damage_entity(entity, damage, type):
 			var a = Attack.new()
 			a.damage_type = a.DAMAGE_TYPES.get(type)
 			a.attack_damage = damage
-			Global.player.health_component.damage(a)
+			Global.game.player.health_component.damage(a)
 			LimboConsole.print_line("[console] applied %s %s damage to player" % [damage, type])
 		_:
 			LimboConsole.error("[damage] %s is not a valid entity. are you sure it's still alive?" % entity)
 
 func _give_player_item(resource_id:String, amount:int):
-	if Global.player.node:
+	if Global.game.player.node:
 		var r = ResourceRegistry.get_resource(resource_id)
 		if r:
-			var left = Global.player.inventory.add_resource(r, int(amount))
+			var left = Global.game.player.inventory.add_resource(r, int(amount))
 			if left>0:
 				LimboConsole.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
 			else:

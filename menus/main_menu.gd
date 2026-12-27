@@ -22,7 +22,8 @@ func _ready() -> void:
 	
 func _enter_singleplayer():
 	Global.is_in_game = true
-	Global.main_root.add_child(preload("res://scenes/game.tscn").instantiate())
+	Global.game = preload("res://scenes/game.tscn").instantiate()
+	Global.main_root.add_child(Global.game)
 	self.queue_free()
 
 func _open_settings():

@@ -13,18 +13,18 @@ var wave_timer := Timer.new()
 @export var wave_wait:float = 90
 
 func _ready() -> void:
-	Global.enemy_wave_director = self
+	Global.game.enemy_wave_director = self
 	priority = 1
 	wave_timer.autostart = false
 	wave_timer.one_shot = false
 	wave_timer.wait_time = wave_wait
 	wave_timer.timeout.connect(_spawn_wave)
 	add_child(wave_timer)
-	Global.directors_loaded.connect(_start_waves)
+	Global.game.directors_loaded.connect(_start_waves)
 	_enemy_data = EnemyRegistry.get_enemy('testing_enemy')
 
 func _exit_tree() -> void:
-	Global.directors_loaded.disconnect(_start_waves)
+	Global.game.directors_loaded.disconnect(_start_waves)
 
 func _start_waves():
 	#_spawn_wave(10, false)

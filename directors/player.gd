@@ -9,9 +9,9 @@ var _spawn_coordinates: Vector3
 
 func _ready() -> void:
 	priority = 8
-	Global.spawn_player.connect(spawn_player)
-	Global.player = PlayerData.new()
-	Global.player.inventory = Inventory.new(6,40)
+	Global.game.spawn_player.connect(spawn_player)
+	Global.game.player = PlayerData.new()
+	Global.game.player.inventory = Inventory.new(6,40)
 func _exit_tree() -> void:
 	Global.spawn_player.disconnect(spawn_player)
 
@@ -34,7 +34,7 @@ func run():
 			break
 		await get_tree().create_timer(0.5).timeout
 	
-	Global.player_base_position = spawn_coordinates
+	Global.game.player_base_position = spawn_coordinates
 	_spawn_coordinates = spawn_coordinates
 	
 func spawn_player():	
@@ -49,4 +49,4 @@ func spawn_player():
 	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
 	var p_spawn_y = Global.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
 	player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
-	Global.player.node = player
+	Global.game.player.node = player

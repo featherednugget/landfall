@@ -29,7 +29,7 @@ func _ready() -> void:
 
 func setup(structure:Production):
 	_structure = structure
-	player_inventory.setup(Global.player.inventory)
+	player_inventory.setup(Global.game.player.inventory)
 	input_inventory.setup(structure.input_inventory)
 	output_inventory.setup(structure.output_inventory)
 	
@@ -68,7 +68,7 @@ func _confirm_transfer()->void:
 	var remaining = input_inventory._inventory.add_resource(transfer_slot._slot_data.resource, transferred_quantity)
 	if remaining == transferred_quantity:
 		return
-	Global.player.inventory.remove_resource_at(transfer_slot.slot_index, transferred_quantity-remaining)
+	Global.game.player.inventory.remove_resource_at(transfer_slot.slot_index, transferred_quantity-remaining)
 	transfer_slot.update()
 	if remaining <= 0:
 		_reset_transfer()
