@@ -47,6 +47,8 @@ func _attempt_production(_args=null):
 	for pr in recipes:
 		var enough = true
 		for r in pr.item_input:
+			if r.resource.id == &'any':
+				break
 			if !input_inventory.has_resource(r.resource.id, r.quantity):
 				enough = false
 				break
@@ -59,7 +61,10 @@ func _attempt_production(_args=null):
 		return
 	print('recipe %s' % current_recipe.id)
 	for r in current_recipe.item_input: 
-		input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
+		if r.resource.id == &'any':
+			input_inventory.remove_resource_at(0, r.quantity)
+		else:
+			input_inventory.remove_resource_by_id(r.resource.id, r.quantity)
 	await  get_tree().create_timer(current_recipe.time_to_produce).timeout
 	for r in current_recipe.item_output:
 		output_inventory.add_resource(r.resource, r.quantity)

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dsh566arg5mv0"]
+
+[ext_resource type="Script" uid="uid://bxmmxplq5y01s" path="res://structures/production.gd" id="1_osf8c"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_0vraf"]
+[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="2_ptc7m"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_ptc7m"]
+[ext_resource type="Resource" uid="uid://blxglicjq0kbg" path="res://data/recipes/incineration.res" id="3_yv45e"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_yv45e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptc7m"]
+albedo_color = Color(0.26397288, 0.2639729, 0.26397288, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ptc7m"]
+material = SubResource("StandardMaterial3D_ptc7m")
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yv45e"]
+emission_enabled = true
+emission = Color(1, 0.29411766, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yv45e"]
+material = SubResource("StandardMaterial3D_yv45e")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2oem"]
+albedo_color = Color(0.5632439, 0.56324387, 0.56324387, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b2oem"]
+material = SubResource("StandardMaterial3D_b2oem")
+top_radius = 0.39
+bottom_radius = 0.39
+height = 1.0
+
+[node name="Incinerator" type="StaticBody3D" unique_id=979687438 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_osf8c")
+recipes = Array[ExtResource("2_ptc7m")]([ExtResource("3_yv45e")])
+inventory_size = 100
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+meshes = NodePath("Node3D")
+fog_clear = NodePath("FogVolume")
+metadata/_custom_type_script = "uid://bxmmxplq5y01s"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+script = ExtResource("2_0vraf")
+max_health = 80.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("3_ptc7m")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.5)
+size = Vector3(8, 40, 8)
+shape = 2
+material = ExtResource("4_yv45e")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=938344242]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1595400379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_ptc7m")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=1608627678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.585, 0)
+mesh = SubResource("CylinderMesh_yv45e")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=1709796071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("CylinderMesh_b2oem")
