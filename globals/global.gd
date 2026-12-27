@@ -38,3 +38,9 @@ enum FACTIONS {
 	ENEMY_FACTION_1,
 	ENEMY_FACTION_2
 }
+
+func exit_game_to_main_menu():
+	main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
+	game.process_mode = Node.PROCESS_MODE_DISABLED
+	game.queue_free()
+	game = null

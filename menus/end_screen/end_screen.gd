@@ -9,9 +9,7 @@ func _ready() -> void:
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 
 func _exit_to_main_menu():
-	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
-	Global.game.queue_free()
-	Global.game = null
+	Global.exit_game_to_main_menu()
 
 func _exit_to_desktop():
 	get_tree().quit()

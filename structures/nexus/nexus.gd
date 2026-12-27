@@ -8,6 +8,7 @@ func _structure_ready():
 func _on_destroy(attack:Attack):
 	Global.update_view_mode(Global.ViewModes.EXTERNAL_UI)
 	Global.game.player_base_destroyed.emit()
+	AudioManager.play_sfx(preload("res://assets/audio/impact_1.ogg"))
 	print("Player killed by a %s attack from %s" % [attack.DAMAGE_TYPES.keys()[attack.damage_type], attack.origin])
 	$GPUParticles3D.emitting = true
 	$CollisionShape3D.set_deferred("disabled", true)

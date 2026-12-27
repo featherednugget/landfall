@@ -129,10 +129,7 @@ func _toggle_pause_menu():
 		pause_menu.show()
 
 func _exit_to_main_menu():
-	Global.main_root.add_child(preload("res://menus/main_menu.tscn").instantiate())
-	Global.game.process_mode = Node.PROCESS_MODE_DISABLED
-	Global.game.queue_free()
-	Global.game = null
+	Global.exit_game_to_main_menu()
 
 func _exit_to_desktop():
 	get_tree().quit()

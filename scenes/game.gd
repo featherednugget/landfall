@@ -60,6 +60,7 @@ func _on_directors_loaded():
 	g.setup()
 
 func _on_player_base_destroyed():
+
 	var es = preload("res://menus/end_screen/end_screen.tscn").instantiate()
 	self.add_child(es)
 
