@@ -38,7 +38,10 @@ func register_game_commands():
 		func(): return damage_types
 	)
 
-
+	LimboConsole.register_command(_trigger_base_destroy, "trigger base_destroy")
+	
+func _trigger_base_destroy():
+	Global.game.player_base_destroyed.emit()
 
 func _damage_entity(entity, damage, type):
 	match entity:
@@ -130,3 +133,4 @@ func unregister_game_commands():
 	LimboConsole.unregister_command("debug toggle_chunk_boundaries")
 	LimboConsole.unregister_command("spawn")
 	LimboConsole.unregister_command("damage")
+	LimboConsole.unregister_command("trigger base_destroy")
