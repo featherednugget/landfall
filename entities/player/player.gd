@@ -45,6 +45,8 @@ func _player_killed(attack:Attack):
 	$Model.hide()
 	$Interact.queue_free()
 	
+	Global.game.stats.deaths += 1
+	
 	await $GPUParticles3D.finished
 	Global.game.spawn_player.emit()
 	self.queue_free()

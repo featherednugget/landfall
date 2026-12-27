@@ -39,11 +39,15 @@ var objectives_current:int = 0
 var environment_director: EnvironmentDirector
 var enemy_wave_director:EnemyWavesDirector
 
+var stats: GameStats
+
 func _ready() -> void:
+	
+	stats = GameStats.new()
+	
 	Global.game.player_base_destroyed.connect(_on_player_base_destroyed)
 	Global.game.directors_loaded.connect(_on_directors_loaded)
 	print('initialising Directors')
-	
 	var ls = loading_screen.instantiate()
 	add_child(ls)
 	ls.setup()

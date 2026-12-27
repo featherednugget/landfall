@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	if _target:
 		look_at(_target.global_position+Vector3(0,0.5,0), Vector3.UP, true)
 
-func _update_target(target:Node3D):
+func _update_target(target):
 	_target = target
 
 func _attack():

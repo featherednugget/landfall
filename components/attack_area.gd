@@ -2,7 +2,7 @@ extends Area3D
 class_name AttackComponent
 
 signal attack
-signal update_target(target:Node3D)
+signal update_target(target)
 
 var target
 
@@ -24,7 +24,7 @@ func _process(_delta: float) -> void:
 	if target:
 		attack.emit()
 
-func _on_body_enter(body:Node3D):
+func _on_body_enter(body):
 	if body is Player:
 		target = body
 	elif !target:

@@ -136,6 +136,7 @@ burst = 3
 burst_wait = 0.05
 cooldown = 0.5
 struct_origin = NodePath("../..")
+collision_mask = 21
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
 [node name="StructureAttackOrigin2" type="Marker3D" parent="Node3D2" unique_id=1330336608 node_paths=PackedStringArray("struct_origin")]
@@ -146,6 +147,7 @@ burst = 3
 burst_wait = 0.05
 cooldown = 0.5
 struct_origin = NodePath("../..")
+collision_mask = 21
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
 [node name="TurretHead" type="MeshInstance3D" parent="Node3D2" unique_id=805810566]

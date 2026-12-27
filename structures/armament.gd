@@ -10,6 +10,7 @@ var target : Node3D
 @export var attack_origin: StructureAttackOrigin
 @export var rotation_speed:= 120.0
 
+
 func _structure_ready() -> void:
 	attack_range.body_entered.connect(_on_body_enter)
 	attack_range.body_exited.connect(_on_body_exit)
@@ -24,7 +25,7 @@ func find_closest_target():
 
 func _process(_delta: float) -> void:
 	if target:
-		turret.look_at(target.position, Vector3.UP,true)
+		turret.look_at(target.position+Vector3(0,0.5,0), Vector3.UP,true)
 		attack.emit()
 
 func _reacquire():

@@ -10,6 +10,8 @@ class_name StructureAttackOrigin
 @export var audio_stream: AudioStream
 @export var struct_origin: Structure
 
+@export_flags_3d_physics var collision_mask = 0
+
 var cooldown_timer := Timer.new()
 
 func _ready():
@@ -26,6 +28,7 @@ func _attack():
 				AudioManager.play_sfx(audio_stream)
 			var b:Area3D = bullet.instantiate()
 			b.origin = struct_origin
+			b.collision_mask = collision_mask
 			#b.set_collision_mask_value(10, true)
 			Global.game.world_root.add_child(b)
 			b.transform = global_transform
