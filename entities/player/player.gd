@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _third_person_pcam:=$ThirdPersonPCam
 @onready var _camera: Camera3D = %Camera3D
 
 @onready var _model: Node3D = $Model
@@ -54,9 +54,9 @@ func _player_killed(attack:Attack):
 
 func _change_camera_zoom(zoom_in:bool = true):
 	if zoom_in:
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z - 0.5, 5.0, 30.0)
+		_third_person_pcam.spring_length = clampf(_third_person_pcam.spring_length - 0.5, 5.0, 30.0)
 	else:
-		$CameraPivot/CameraArm.spring_length = clampf(_camera.position.z + 0.5, 5.0, 30.0)
+		_third_person_pcam.spring_length = clampf(_third_person_pcam.spring_length + 0.5, 5.0, 30.0)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
@@ -66,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_input_direction.x = -event.relative.x * mouse_sensitivity
 		_camera_input_direction.y = -event.relative.y * mouse_sensitivity
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("attachment_edit_mode"):
 		if $Model/PhantomCamera3D.priority == 10:
 			$Model/PhantomCamera3D.priority = 0
@@ -74,10 +74,11 @@ func _process(delta: float) -> void:
 			$Model/PhantomCamera3D.priority = 10
 
 func _physics_process(delta: float) -> void:
-
-	_camera_pivot.rotation.y += _camera_input_direction.x * delta
-	_camera_pivot.rotation.x += _camera_input_direction.y * delta
-	_camera_pivot.rotation.x = clamp(_camera_pivot.rotation.x, -PI/5.5, PI/6)
+	var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()
+	pcam_rotation_degrees.y += _camera_input_direction.x * delta * 100
+	pcam_rotation_degrees.x += _camera_input_direction.y * delta * 100
+	pcam_rotation_degrees.x = clamp(pcam_rotation_degrees.x, -89, -15)
+	_third_person_pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)
 	
 	_camera_input_direction = Vector2.ZERO
 	

@@ -18,27 +18,6 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
-
-[sub_resource type="Resource" id="Resource_3wlsy"]
-script = ExtResource("3_gx6sm")
-
-[sub_resource type="Resource" id="Resource_yqrof"]
-script = ExtResource("4_yqrof")
-cull_mask = 1048063
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_26q78"]
-render_priority = 0
-shader = ExtResource("4_a1qjk")
-shader_parameter/start_point = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-shader_parameter/pulse_width = 2.0
-shader_parameter/color = Color(1, 1, 0, 1)
-shader_parameter/radius = 5.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_ambiy"]
-material = SubResource("ShaderMaterial_26q78")
-size = Vector2(5, 5)
-
 [sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
 size = Vector3(1, 1, 0.42871094)
 
@@ -107,6 +86,27 @@ size = Vector3(0.2, 0.1, 0.2)
 density = -8.0
 edge_fade = 1e-05
 
+[sub_resource type="Resource" id="Resource_3wlsy"]
+script = ExtResource("3_gx6sm")
+
+[sub_resource type="Resource" id="Resource_yqrof"]
+script = ExtResource("4_yqrof")
+cull_mask = 1048063
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gx6sm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26q78"]
+render_priority = 0
+shader = ExtResource("4_a1qjk")
+shader_parameter/start_point = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/pulse_width = 2.0
+shader_parameter/color = Color(1, 1, 0, 1)
+shader_parameter/radius = 5.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_ambiy"]
+material = SubResource("ShaderMaterial_26q78")
+size = Vector2(5, 5)
+
 [node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("_health_component", "_hitbox_component")]
 collision_layer = 2
 collision_mask = 29
@@ -117,30 +117,6 @@ _hitbox_component = NodePath("HitboxComponent")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=978085086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_bectd")
-
-[node name="CameraPivot" type="Node3D" parent="." unique_id=1862250237]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="CameraArm" type="SpringArm3D" parent="CameraPivot" unique_id=13025594]
-transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 0, 0)
-shape = SubResource("SphereShape3D_abrql")
-spring_length = 15.0
-
-[node name="PhantomCamera3D" type="Node3D" parent="CameraPivot/CameraArm" unique_id=323198071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.135)
-script = ExtResource("2_afbqv")
-priority = 1
-tween_resource = SubResource("Resource_3wlsy")
-tween_on_load = false
-camera_3d_resource = SubResource("Resource_yqrof")
-metadata/_custom_type_script = "uid://csjccrhj5wnx7"
-
-[node name="ScannerPulse" type="MeshInstance3D" parent="CameraPivot/CameraArm/PhantomCamera3D" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.625)
-mesh = SubResource("QuadMesh_ambiy")
-script = ExtResource("5_j3ovn")
-origin_node = NodePath("../../../../Model")
-speed = 40.0
 
 [node name="Model" type="Node3D" parent="." unique_id=4308275]
 
@@ -185,7 +161,7 @@ shape = SubResource("BoxShape3D_klosm")
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
 grid_overlay = NodePath("GridOverlay")
-scanner_pulse = NodePath("../CameraPivot/CameraArm/PhantomCamera3D/ScannerPulse")
+scanner_pulse = NodePath("../ThirdPersonPCam/ScannerPulse")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
@@ -250,7 +226,7 @@ material = SubResource("FogMaterial_klosm")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1582319120]
 unique_name_in_owner = true
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 8.199204, 10.9863405)
+transform = Transform3D(0.9999991, 0, 0, 0, 0.8660144, 0.49999294, 0, -0.49999365, 0.86601317, 0, 8.5, 12.990381)
 top_level = true
 cull_mask = 1048063
 
@@ -259,3 +235,29 @@ process_priority = 300
 process_physics_priority = 300
 script = ExtResource("15_gx6sm")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="ThirdPersonPCam" type="Node3D" parent="." unique_id=323198071 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(0.9999991, 0, 0, 0, 0.8660144, 0.49999294, 0, -0.49999365, 0.86601317, 0, 8.5, 12.990381)
+script = ExtResource("2_afbqv")
+priority = 1
+follow_mode = 6
+follow_target = NodePath("..")
+tween_resource = SubResource("Resource_3wlsy")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_yqrof")
+follow_offset = Vector3(0, 1, 0)
+follow_distance = 15.0
+vertical_rotation_offset = 0.5235987755982988
+spring_length = 15.0
+shape = SubResource("SphereShape3D_gx6sm")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="ScannerPulse" type="MeshInstance3D" parent="ThirdPersonPCam" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.625)
+mesh = SubResource("QuadMesh_ambiy")
+script = ExtResource("5_j3ovn")
+origin_node = NodePath("../../Model")
+speed = 40.0
