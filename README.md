@@ -5,9 +5,10 @@ An RTS where you land on an alien (?) planet. Build your factory and shore up de
 ![The main menu of Landfall, with options on the left side](repo_assets/main_menu.png)
 
 
-~~I made this game mostly to experiment with world generation and game systems.~~
-I have started a dozen other games in the past, I want this game to be one that at least makes it to be a fully playable game.
+I have always loved factory building games, and my biggest inspirations for this project are Mindustry, Desynced, and Arknights: Endfield.
+I wanted to experiment with procedural generation, and trying to get a world that has a lot of different things to discover without feeling too sparse but also making each discovery feel rewarding.  
 
+I have started a dozen other games in the past, I want this game to be one that at least becomes a fully playable game.
 
 
 # Warning/Note
