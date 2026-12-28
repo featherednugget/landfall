@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 @onready var _camera_pivot: Node3D = $CameraPivot
-@onready var _camera: Camera3D = $CameraPivot/CameraArm/Camera3D
+@onready var _camera: Camera3D = %Camera3D
 
 @onready var _model: Node3D = $Model
 
@@ -65,6 +65,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if player_is_using_mouse:
 		_camera_input_direction.x = -event.relative.x * mouse_sensitivity
 		_camera_input_direction.y = -event.relative.y * mouse_sensitivity
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("attachment_edit_mode"):
+		if $Model/PhantomCamera3D.priority == 10:
+			$Model/PhantomCamera3D.priority = 0
+		else:
+			$Model/PhantomCamera3D.priority = 10
 
 func _physics_process(delta: float) -> void:
 

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://b0724d80bp67i"]
 
 [ext_resource type="Script" uid="uid://ttq0tkcsbpav" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_afbqv"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_sglur"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_bls4j"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_gx6sm"]
 [ext_resource type="Shader" uid="uid://di4j10pgl6125" path="res://assets/shaders/scanner_pulse.gdshader" id="4_a1qjk"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="4_yqrof"]
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="Script" uid="uid://css4qra4qepry" path="res://entities/player/scanner_pulse.gd" id="5_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_26q78"]
@@ -11,10 +14,18 @@
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
 [ext_resource type="Script" uid="uid://hy8mj7u4cv7e" path="res://entities/player/attachments.gd" id="11_7thud"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="15_gx6sm"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_abrql"]
+
+[sub_resource type="Resource" id="Resource_3wlsy"]
+script = ExtResource("3_gx6sm")
+
+[sub_resource type="Resource" id="Resource_yqrof"]
+script = ExtResource("4_yqrof")
+cull_mask = 1048063
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_26q78"]
 render_priority = 0
@@ -40,6 +51,12 @@ emission_energy_multiplier = 3.32
 [sub_resource type="PrismMesh" id="PrismMesh_klosm"]
 material = SubResource("StandardMaterial3D_bls4j")
 size = Vector3(2, 2.7, 0.09)
+
+[sub_resource type="Resource" id="Resource_afbqv"]
+script = ExtResource("3_gx6sm")
+
+[sub_resource type="Resource" id="Resource_gx6sm"]
+script = ExtResource("4_yqrof")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1.1, 1.1, 1.1)
@@ -109,14 +126,17 @@ transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.8364
 shape = SubResource("SphereShape3D_abrql")
 spring_length = 15.0
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot/CameraArm" unique_id=1582319120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
-cull_mask = 1048063
-current = true
-fov = 37.849285
+[node name="PhantomCamera3D" type="Node3D" parent="CameraPivot/CameraArm" unique_id=323198071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.135)
+script = ExtResource("2_afbqv")
+priority = 1
+tween_resource = SubResource("Resource_3wlsy")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_yqrof")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
-[node name="ScannerPulse" type="MeshInstance3D" parent="CameraPivot/CameraArm/Camera3D" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.481)
+[node name="ScannerPulse" type="MeshInstance3D" parent="CameraPivot/CameraArm/PhantomCamera3D" unique_id=2136229618 node_paths=PackedStringArray("origin_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.625)
 mesh = SubResource("QuadMesh_ambiy")
 script = ExtResource("5_j3ovn")
 origin_node = NodePath("../../../../Model")
@@ -136,6 +156,14 @@ cast_shadow = 0
 ignore_occlusion_culling = true
 gi_mode = 0
 mesh = SubResource("PrismMesh_klosm")
+
+[node name="PhantomCamera3D" type="Node3D" parent="Model" unique_id=966696350]
+transform = Transform3D(-4.284316e-08, 0.1983204, -0.98013717, 8.66886e-09, 0.9801372, 0.19832039, 1, 0, -4.3711385e-08, -3, 1.2823532, 0)
+script = ExtResource("2_afbqv")
+tween_resource = SubResource("Resource_afbqv")
+inactive_update_mode = 1
+camera_3d_resource = SubResource("Resource_gx6sm")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
@@ -157,7 +185,7 @@ shape = SubResource("BoxShape3D_klosm")
 script = ExtResource("5_fkugw")
 marker = NodePath("Marker3D")
 grid_overlay = NodePath("GridOverlay")
-scanner_pulse = NodePath("../CameraPivot/CameraArm/Camera3D/ScannerPulse")
+scanner_pulse = NodePath("../CameraPivot/CameraArm/PhantomCamera3D/ScannerPulse")
 
 [node name="Marker3D" type="Marker3D" parent="Interact" unique_id=1738306689]
 top_level = true
@@ -218,3 +246,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 size = Vector3(40, 30, 40)
 shape = 2
 material = SubResource("FogMaterial_klosm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1582319120]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.83641726, 0.5480932, 0, -0.5480932, 0.83641726, 0, 8.199204, 10.9863405)
+top_level = true
+cull_mask = 1048063
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=808183038]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("15_gx6sm")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
