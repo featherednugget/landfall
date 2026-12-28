@@ -8,6 +8,7 @@ class_name AttachmentData
 @export var type:AttachmentType
 @export var tier:AttachmentTier
 @export var stackable : bool = true
+@export var effects:Array[AttachmentEffect] = []
 
 enum AttachmentType {
 	UTILITY,
