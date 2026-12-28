@@ -38,6 +38,7 @@ AudioManager="*uid://die6cn7o1wp4d"
 SaveLoad="*uid://cwne1llr8678o"
 LimboConsole="*uid://dyxornv8vwibg"
 Commands="*uid://c1hqxpaoyp6mq"
+PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [display]
 
@@ -49,7 +50,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/butler_export_plugin/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/limbo_console/plugin.cfg", "res://addons/script-ide/plugin.cfg")
+enabled=PackedStringArray("res://addons/butler_export_plugin/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/limbo_console/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
 [global_group]
 
