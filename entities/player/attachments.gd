@@ -6,25 +6,41 @@ var visibility_radius = 0.0
 
 @onready var fog_clear := $FogVolume
 
+var property_update_map = {
+	'visibility_radius':_update_visibility_radius
+}
+
 func _ready() -> void:
-	
-	
+	visibility_radius = base_visibility_radius
+	for update in property_update_map.values():
+		update.call()
 	Global.game.update_attachments.connect(update_attachments)
 	update_attachments()
 
 func update_attachments():
+	var _seen_properties = []
 	for attachment in Global.game.player.attachments:
 		#var _applied_effects:Attachment
 		for effect in attachment.effects:
 			if effect.property not in self:
 				print("attachment - '%s' not in player" % effect.property)
 				continue
-			var property = self[effect.property]
+			var property;
+			if effect.property not in _seen_properties:
+				property = self["base_"+effect.property]
+				_seen_properties.append(effect.property)
+			else:
+				property = self[effect.property]
 			self[effect.property] = _apply_effect(effect.operator, property, effect.value)
-			print("attachment - updated '%s' from %s to %s" % [effect.property, property, self[effect.property]])
-			
-	fog_clear.size = Vector3(visibility_radius*2, 30.0, visibility_radius*2)
+			property_update_map.get(effect.property, _no_update).call()
+			print("attachment - modified '%s' from %s to %s" % [effect.property, property, self[effect.property]])
 
+func _update_visibility_radius():
+	fog_clear.size = Vector3(visibility_radius*2, 30.0, visibility_radius*2)
+	print('visibility_range updated')
+
+func _no_update():
+	pass
 
 func _apply_effect(operator:AttachmentEffect.Operator, property:Variant, value:Variant)->Variant:
 	match operator:
