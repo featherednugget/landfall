@@ -1,12 +1,14 @@
 extends Node3D
 class_name PlayerAttachments
 
-@export var base_visibility_radius:float = 20.0
+@export var base_visibility_radius:float = 10.0
 var visibility_radius = 0.0
 
 @onready var fog_clear := $FogVolume
 
 func _ready() -> void:
+	
+	
 	Global.game.update_attachments.connect(update_attachments)
 	update_attachments()
 

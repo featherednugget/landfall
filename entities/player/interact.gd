@@ -85,9 +85,9 @@ func _interact_left_click():
 func _interact_hold_left_click():
 	var _collider:Node3D = Global.game.get_selected_collider()
 	if !_collider:
-		attack.emit()
+		get_tree().call_group('player_attack_origin','_attack')
 	elif !_collider.is_in_group("player_structures"):
-		attack.emit()
+		get_tree().call_group('player_attack_origin','_attack')
 
 func _build_left_click():
 	var can_build = true

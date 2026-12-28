@@ -12,17 +12,19 @@ class_name PlayerAttackOrigin
 @export var cooldown: float = 1.5
 @export var audio_stream: AudioStream
 
+@export var rotation_speed := 4
 @export_flags_3d_physics var collision_mask
 
 @export var disabled : bool = false
 
 var cooldown_timer := Timer.new()
 var _spread:float = 0.0
+var _target_coords:=Vector3.ZERO
 
 func _ready():
 	if disabled:
 		return
-	get_parent().connect('attack', _attack)
+	add_to_group("player_attack_origin")
 	cooldown_timer.wait_time = cooldown
 	cooldown_timer.autostart = false
 	cooldown_timer.one_shot = true
@@ -31,10 +33,16 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	var coords = Global.game.get_selected_world_coords()
-	if coords:
-		coords.y = self.global_position.y - 0.5
-		look_at(coords, Vector3.UP, true)
+	var _coords = Global.game.get_selected_world_coords()
+	if _coords:
+		_coords.y = self.global_position.y - 0.5
+		_target_coords = _coords
+		#var ntransform = global_transform.looking_at(_coords, Vector3.UP, true)
+		#var nrotation = Quaternion(global_transform.basis).slerpni(Quaternion(ntransform.basis), rotation_speed)
+		#global_transform = nrotation
+		#rotation.y=lerp(rotation.y, Vector2(global_position.x,global_position.z).angle_to(Vector2(_target_coords.x, _target_coords.z)), _delta * rotation_speed)
+		#look_at(l)
+		#global_transform = global_transform.interpolate_with(ntransform, rotation_speed)
 
 func _attack():
 	if cooldown_timer.time_left == 0.0:
