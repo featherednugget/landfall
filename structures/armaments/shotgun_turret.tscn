@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dwecddb8ch6xg"]
+
+[ext_resource type="Script" uid="uid://cm5hi52mnk3k8" path="res://structures/armament.gd" id="1_lpb6m"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="2_hixoc"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_5a6sp"]
+[ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_81s6i"]
+[ext_resource type="Shader" uid="uid://cme7bt5fxon1v" path="res://assets/shaders/turret_range_outline.gdshader" id="5_k38vh"]
+[ext_resource type="Script" uid="uid://dxo40hq0ti7al" path="res://structures/armaments/attack_origin.gd" id="6_w0swk"]
+[ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_m5mgi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+size = Vector3(1, 1, 0.5)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ambiy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
+height = 10.0
+radius = 10.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hjf8p"]
+render_priority = 0
+shader = ExtResource("5_k38vh")
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/width = 0.002000000095
+
+[sub_resource type="QuadMesh" id="QuadMesh_klosm"]
+material = SubResource("ShaderMaterial_hjf8p")
+size = Vector2(20, 20)
+orientation = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+size = Vector3(0.5, 0.3, 0.5)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_lpb6m")
+turret = NodePath("Node3D2")
+attack_range = NodePath("ToFree/Area3D")
+attack_origin = NodePath("Node3D2/StructureAttackOrigin")
+health_component = NodePath("HealthComponent")
+hitbox_component = NodePath("HitboxComponent")
+meshes = NodePath("Node3D")
+fog_clear = NodePath("FogVolume")
+holo_free = NodePath("ToFree")
+metadata/_custom_type_script = "uid://kvjnvidvtyh3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783593334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_jr7do")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=1968942312]
+script = ExtResource("2_hixoc")
+max_health = 50.0
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=2023127036 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 6
+script = ExtResource("3_5a6sp")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=66195586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1339928360]
+size = Vector3(10, 40, 10)
+shape = 2
+material = ExtResource("4_81s6i")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=652292934]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5, 0.17481434)
+mesh = SubResource("PrismMesh_ambiy")
+
+[node name="ToFree" type="Node3D" parent="." unique_id=177200349]
+
+[node name="Area3D" type="Area3D" parent="ToFree" unique_id=1166137243]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
+shape = SubResource("CylinderShape3D_klosm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1389094308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4041326, 0)
+mesh = SubResource("QuadMesh_klosm")
+
+[node name="Node3D2" type="Node3D" parent="." unique_id=259769190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4877516, 0)
+
+[node name="StructureAttackOrigin" type="Marker3D" parent="Node3D2" unique_id=673330233 node_paths=PackedStringArray("origin")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0.9306962)
+script = ExtResource("6_w0swk")
+bullet = ExtResource("7_m5mgi")
+burst = 5
+burst_spread = 16.0
+cooldown = 1.0
+collision_mask = 21
+origin = NodePath("../..")
+metadata/_custom_type_script = "uid://dxo40hq0ti7al"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2" unique_id=771132996]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.46666914)
+mesh = SubResource("CylinderMesh_klosm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2" unique_id=836529882]
+mesh = SubResource("BoxMesh_klosm")

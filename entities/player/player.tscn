@@ -165,7 +165,7 @@ top_level = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.9215728, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
-burst = 7
+volley = 3
 burst_spread = 30.0
 cooldown = 1.0
 collision_mask = 21
@@ -178,15 +178,13 @@ mesh = SubResource("BoxMesh_klosm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.9215728, 0)
 script = ExtResource("9_bectd")
 bullet = ExtResource("7_26q78")
-burst = 3
+volley = 3
 cooldown = 1.0
 audio_stream = ExtResource("10_7thud")
 collision_mask = 21
-disabled = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Interact/Attack2" unique_id=417966891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.24203753)
-visible = false
 mesh = SubResource("BoxMesh_klosm")
 
 [node name="GridOverlay" type="MeshInstance3D" parent="Interact" unique_id=1718824687]

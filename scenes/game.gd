@@ -67,9 +67,9 @@ func _on_directors_loaded():
 	g.setup()
 
 func _on_player_base_destroyed():
-
 	var es = preload("res://menus/end_screen/end_screen.tscn").instantiate()
 	self.add_child(es)
+	self.process_mode = Node.PROCESS_MODE_DISABLED
 
 func respawn_player(wait_time:float=1.0):
 	if wait_time>0.0:

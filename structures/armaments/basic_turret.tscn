@@ -20,7 +20,7 @@ material = SubResource("StandardMaterial3D_jr7do")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
 height = 10.0
-radius = 15.0
+radius = 14.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hjf8p"]
 render_priority = 0
@@ -30,7 +30,7 @@ shader_parameter/width = 0.002000000095
 
 [sub_resource type="QuadMesh" id="QuadMesh_klosm"]
 material = SubResource("ShaderMaterial_hjf8p")
-size = Vector2(30, 30)
+size = Vector2(28, 28)
 orientation = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0ydi"]
@@ -128,26 +128,22 @@ mesh = SubResource("QuadMesh_klosm")
 [node name="Node3D2" type="Node3D" parent="." unique_id=259769190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4877516, 0)
 
-[node name="StructureAttackOrigin" type="Marker3D" parent="Node3D2" unique_id=673330233 node_paths=PackedStringArray("struct_origin")]
+[node name="StructureAttackOrigin" type="Marker3D" parent="Node3D2" unique_id=673330233 node_paths=PackedStringArray("origin")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -0.25, 0, 0)
 script = ExtResource("5_mo68p")
 bullet = ExtResource("6_qqrwq")
-burst = 3
-burst_wait = 0.05
 cooldown = 0.5
-struct_origin = NodePath("../..")
 collision_mask = 21
+origin = NodePath("../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
-[node name="StructureAttackOrigin2" type="Marker3D" parent="Node3D2" unique_id=1330336608 node_paths=PackedStringArray("struct_origin")]
+[node name="StructureAttackOrigin2" type="Marker3D" parent="Node3D2" unique_id=1330336608 node_paths=PackedStringArray("origin")]
 transform = Transform3D(1.0000001, 0, 0, 0, 1.0000005, 0, 0, 0, 1.0000005, 0.25, 0, 0)
 script = ExtResource("5_mo68p")
 bullet = ExtResource("6_qqrwq")
-burst = 3
-burst_wait = 0.05
 cooldown = 0.5
-struct_origin = NodePath("../..")
 collision_mask = 21
+origin = NodePath("../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
 [node name="TurretHead" type="MeshInstance3D" parent="Node3D2" unique_id=805810566]
