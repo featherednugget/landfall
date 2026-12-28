@@ -12,7 +12,7 @@ class_name PlayerAttackOrigin
 @export var cooldown: float = 1.5
 @export var audio_stream: AudioStream
 
-@export var rotation_speed := 4
+@export var rotation_speed := 10
 @export_flags_3d_physics var collision_mask
 
 @export var disabled : bool = false
@@ -37,7 +37,8 @@ func _process(_delta: float) -> void:
 	if _coords:
 		_coords.y = self.global_position.y - 0.5
 		_target_coords = _coords
-		#var ntransform = global_transform.looking_at(_coords, Vector3.UP, true)
+		var ntransform = global_transform.looking_at(_coords, Vector3.UP, true)
+		global_transform = global_transform.interpolate_with(ntransform, _delta*rotation_speed)
 		#var nrotation = Quaternion(global_transform.basis).slerpni(Quaternion(ntransform.basis), rotation_speed)
 		#global_transform = nrotation
 		#rotation.y=lerp(rotation.y, Vector2(global_position.x,global_position.z).angle_to(Vector2(_target_coords.x, _target_coords.z)), _delta * rotation_speed)
