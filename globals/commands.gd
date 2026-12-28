@@ -1,11 +1,16 @@
 extends Node
 
 func register_game_commands():
-	LimboConsole.register_command( _give_player_item, "give", "Give the player a resource")
+	LimboConsole.register_command( _give_player, "give", "Give the player a resource/attachment")
 	var resource_list := ResourceRegistry.list_resources()
 	LimboConsole.add_argument_autocomplete_source("give", 0,
-		func(): return resource_list.map(func(resource):return resource.id)
+		func(): return resource_list.map(func(resource):return "resource:%s"%resource.id)
 	)
+	var attachment_list := AttachmentRegistry.list_attachments()
+	LimboConsole.add_argument_autocomplete_source("give", 0,
+		func(): return attachment_list.map(func(attachment):return "attachment:%s"%attachment.id)
+	)
+	
 	LimboConsole.register_command(_change_insta_build, "cheats instant_build", "Bypass the build time")
 	LimboConsole.add_argument_autocomplete_source("cheats instant_build", 0,
 		func(): return ['toggle','on','off']
@@ -54,18 +59,30 @@ func _damage_entity(entity, damage, type):
 		_:
 			LimboConsole.error("[damage] %s is not a valid entity. are you sure it's still alive?" % entity)
 
-func _give_player_item(resource_id:String, amount:int):
+func _give_player(id:String, amount:int=1):
 	if Global.game.player.node:
-		var r = ResourceRegistry.get_resource(resource_id)
-		if r:
-			var left = Global.game.player.inventory.add_resource(r, int(amount))
-			if left>0:
-				LimboConsole.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
+		var split_id = id.split(':')
+		if split_id[0] == 'resource':
+			var resource_id = split_id[1]
+			var r = ResourceRegistry.get_resource(resource_id)
+			if r:
+				var left = Global.game.player.inventory.add_resource(r, int(amount))
+				if left>0:
+					LimboConsole.print_line("[give] Player [%s %s]. Failed to give %s" % [r.name, amount, left])
+				else:
+					LimboConsole.print_line("[give] Player [%s %s]." % [r.name, amount])
+				
 			else:
-				LimboConsole.print_line("[give] Player [%s %s]." % [r.name, amount])
-			
-		else:
-			LimboConsole.error('[give] %s does not exist'%resource_id)
+				LimboConsole.error('[give] %s does not exist'%resource_id)
+		elif split_id[0] == 'attachment':
+			var attachment_id = split_id[1]
+			var a = AttachmentRegistry.get_attachment(attachment_id)
+			if a:
+				Global.game.player.attachments.append(a)
+				LimboConsole.print_line("[give] Player [%s]." % a.name)
+				Global.game.update_attachments.emit()
+			else:
+				LimboConsole.error('[give] %s does not exist'%attachment_id)
 	else:
 		LimboConsole.error('[give] not in game, cannot give')
 
