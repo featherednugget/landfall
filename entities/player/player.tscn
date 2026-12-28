@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="9_bectd"]
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="10_7thud"]
+[ext_resource type="Script" uid="uid://hy8mj7u4cv7e" path="res://entities/player/attachments.gd" id="11_7thud"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 
@@ -64,10 +65,6 @@ size = Vector2(50, 50)
 [sub_resource type="SphereShape3D" id="SphereShape3D_klosm"]
 radius = 45.0
 
-[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
-density = -8.0
-edge_fade = 1e-05
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_klosm"]
 use_rotation_3d = true
 rotation_3d_min = Vector3(-180, -180, -180)
@@ -88,6 +85,10 @@ emission_energy_multiplier = 4.79
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
 material = SubResource("StandardMaterial3D_wvtmh")
 size = Vector3(0.2, 0.1, 0.2)
+
+[sub_resource type="FogMaterial" id="FogMaterial_klosm"]
+density = -8.0
+edge_fade = 1e-05
 
 [node name="Player" type="CharacterBody3D" unique_id=169714778 node_paths=PackedStringArray("_health_component", "_hitbox_component")]
 collision_layer = 2
@@ -200,12 +201,6 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interact/Scanner" unique_id=1788634662]
 shape = SubResource("SphereShape3D_klosm")
 
-[node name="FogVolume" type="FogVolume" parent="." unique_id=1842622989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-size = Vector3(40, 25, 40)
-shape = 2
-material = SubResource("FogMaterial_klosm")
-
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1005115734]
 emitting = false
 amount = 64
@@ -214,3 +209,12 @@ one_shot = true
 explosiveness = 0.98
 process_material = SubResource("ParticleProcessMaterial_klosm")
 draw_pass_1 = SubResource("BoxMesh_ambiy")
+
+[node name="Attachments" type="Node3D" parent="." unique_id=1577841296]
+script = ExtResource("11_7thud")
+
+[node name="FogVolume" type="FogVolume" parent="Attachments" unique_id=1842622989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+size = Vector3(40, 30, 40)
+shape = 2
+material = SubResource("FogMaterial_klosm")
