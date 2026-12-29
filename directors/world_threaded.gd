@@ -54,6 +54,7 @@ var resources = {
 	"res://scenes/deposits/small_copper_ore.tscn" : 0.9,
 	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
 	"res://scenes/deposits/small_coal_deposit.tscn" : 0.6,
+	"res://scenes/deposits/small_quartz_crystal.tscn" : 0.8
 }
 var resource_count:=20 # per chunk
 var resource_list = []
