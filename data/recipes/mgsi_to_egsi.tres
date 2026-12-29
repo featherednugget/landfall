@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://df52k57oc3ndd"]
+
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="1_ljanp"]
+[ext_resource type="Resource" uid="uid://cun0bidx1b12" path="res://data/resources/items/silicon.res" id="3_80yb3"]
+[ext_resource type="Resource" uid="uid://6y4i3g1m3nfb" path="res://data/resources/items/polysilicon.res" id="3_ljanp"]
+[ext_resource type="Script" uid="uid://dyh0wxq3g48y0" path="res://data/recipes/production_recipe.gd" id="4_so5h6"]
+
+[sub_resource type="Resource" id="Resource_0d5as"]
+script = ExtResource("1_ljanp")
+resource = ExtResource("3_80yb3")
+quantity = 4
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="Resource" id="Resource_bnocx"]
+script = ExtResource("1_ljanp")
+resource = ExtResource("3_ljanp")
+quantity = 2
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[resource]
+script = ExtResource("4_so5h6")
+id = &"mgsi_to_egsi"
+item_input = Array[ExtResource("1_ljanp")]([SubResource("Resource_0d5as")])
+item_output = Array[ExtResource("1_ljanp")]([SubResource("Resource_bnocx")])
+metadata/_custom_type_script = "uid://dyh0wxq3g48y0"
