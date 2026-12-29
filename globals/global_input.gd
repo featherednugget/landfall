@@ -18,6 +18,7 @@ signal world_map_zoom(zoom_in:bool)
 signal hide_cursor
 signal show_cursor
 signal toggle_attachment_edit_mode
+signal attachment_selected(attachment_id:String)
 
 var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode

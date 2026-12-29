@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpho71yb4qwem"]
 
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="1_k8gx6"]
-[ext_resource type="Script" uid="uid://2m8exq3fh1nl" path="res://scenes/attachments/attachment.gd" id="1_wibhp"]
+[ext_resource type="Script" uid="uid://cbkdhpgtwwtap" path="res://scenes/attachments/attack_attachment.gd" id="1_wibhp"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="2_wibhp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wibhp"]
@@ -15,10 +15,12 @@ size = Vector3(0.18, 0.18, 0.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(0.18, 0.18, 0.6)
 
-[node name="BasicPlayerGun" type="StaticBody3D" unique_id=6328708]
+[node name="BasicPlayerGun" type="StaticBody3D" unique_id=1348500323]
 collision_layer = 8192
 collision_mask = 0
 script = ExtResource("1_wibhp")
+attachment_id = &"stock_drone_gun"
+metadata/_custom_type_script = "uid://cbkdhpgtwwtap"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=876139039]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
