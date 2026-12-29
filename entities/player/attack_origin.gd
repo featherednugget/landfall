@@ -34,13 +34,13 @@ func _ready():
 	_spread = burst_spread/burst
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var _coords = Global.game.get_selected_world_coords()
 	if _coords:
 		_coords.y = parent.global_position.y - 0.5
 		_target_coords = _coords
 		var ntransform = parent.global_transform.looking_at(_coords, Vector3.UP, true)
-		global_transform = parent.global_transform.interpolate_with(ntransform, _delta*rotation_speed)
+		parent.global_transform = parent.global_transform.interpolate_with(ntransform, _delta*rotation_speed)
 
 func _attack():
 	if cooldown_timer.time_left == 0.0:
