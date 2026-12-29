@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://baf0k7lsjxdcq" path="res://entities/player/interact.gd" id="5_fkugw"]
 [ext_resource type="Script" uid="uid://css4qra4qepry" path="res://entities/player/scanner_pulse.gd" id="5_j3ovn"]
 [ext_resource type="PackedScene" uid="uid://dpho71yb4qwem" path="res://scenes/attachments/basic_player_gun.tscn" id="7_j3ovn"]
+[ext_resource type="Script" uid="uid://c878mqqy3rbcv" path="res://entities/player/attachment_marker.gd" id="8_afbqv"]
 [ext_resource type="Shader" uid="uid://bx3f83vgaa8jr" path="res://assets/shaders/grid_triplanar.gdshader" id="9_wvtmh"]
 [ext_resource type="Script" uid="uid://hy8mj7u4cv7e" path="res://entities/player/attachments.gd" id="11_7thud"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="15_gx6sm"]
@@ -189,6 +190,7 @@ draw_pass_1 = SubResource("BoxMesh_ambiy")
 
 [node name="Attachments" type="Node3D" parent="." unique_id=1577841296]
 script = ExtResource("11_7thud")
+base_visibility_radius = 14.0
 
 [node name="FogVolume" type="FogVolume" parent="Attachments" unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
@@ -198,11 +200,21 @@ material = SubResource("FogMaterial_klosm")
 
 [node name="Weapons" type="Node3D" parent="Attachments" unique_id=818045917]
 
-[node name="BasicPlayerGun" parent="Attachments/Weapons" unique_id=6328708 instance=ExtResource("7_j3ovn")]
+[node name="Marker3D" type="Marker3D" parent="Attachments/Weapons" unique_id=1804273981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0)
+script = ExtResource("8_afbqv")
+metadata/_custom_type_script = "uid://c878mqqy3rbcv"
 
-[node name="BasicPlayerGun2" parent="Attachments/Weapons" unique_id=1496237707 instance=ExtResource("7_j3ovn")]
+[node name="BasicPlayerGun" parent="Attachments/Weapons/Marker3D" unique_id=6328708 instance=ExtResource("7_j3ovn")]
+
+[node name="AttachmentMarker" type="Marker3D" parent="Attachments/Weapons" unique_id=222497847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, 0)
+script = ExtResource("8_afbqv")
+metadata/_custom_type_script = "uid://c878mqqy3rbcv"
+
+[node name="BasicPlayerGun2" parent="Attachments/Weapons/AttachmentMarker" unique_id=1496237707 instance=ExtResource("7_j3ovn")]
+
+[node name="Utility" type="Node3D" parent="Attachments" unique_id=204544341]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1582319120]
 unique_name_in_owner = true

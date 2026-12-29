@@ -3,6 +3,9 @@ class_name AttackAttachment
 
 @export var rotation_speed:float = 8
 
+@export var horizontal_pivot:Node3D
+@export var vertical_pivot:Node3D
+
 func _on_mode_toggle(_on:bool)->void:
 	rotation = Vector3.ZERO 
 
