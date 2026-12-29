@@ -47,6 +47,9 @@ func _on_view_mode_updated(mode:Global.ViewModes)->void:
 		Global.ViewModes.EXTERNAL_UI:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			hide_cursor.emit()
+		Global.ViewModes.DRONE_MODIFICATION:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			show_cursor.emit()
 
 func _input(event: InputEvent)->void:
 	if !Global.is_in_game:
@@ -69,7 +72,10 @@ func _input(event: InputEvent)->void:
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if Input.is_action_just_pressed("attachment_edit_mode"):
+			if Global.game.player.node.global_position.distance_to(Global.game.player.primary_base.global_position) > 25:
+				return
 			toggle_attachment_edit_mode.emit(true)
+			Global.update_view_mode(Global.ViewModes.DRONE_MODIFICATION)
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 		if Input.is_action_just_pressed("map"):
@@ -130,6 +136,10 @@ func _input(event: InputEvent)->void:
 			world_map_zoom.emit(false)
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
+	elif Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
+		if Input.is_action_just_pressed("attachment_edit_mode"):
+			toggle_attachment_edit_mode.emit(false)
+			Global.update_view_mode(Global.ViewModes.NORMAL)
 	else:
 		raw_movement_input = Vector2.ZERO
 

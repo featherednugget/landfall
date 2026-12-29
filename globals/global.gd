@@ -11,7 +11,8 @@ enum ViewModes {
 	BUILD,
 	GUI,
 	MAP,
-	EXTERNAL_UI
+	EXTERNAL_UI,
+	DRONE_MODIFICATION
 }
 var previous_view_mode: ViewModes = ViewModes.EXTERNAL_UI
 var view_mode: ViewModes = ViewModes.EXTERNAL_UI
