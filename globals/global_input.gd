@@ -73,7 +73,7 @@ func _input(event: InputEvent)->void:
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if Input.is_action_just_pressed("attachment_edit_mode"):
-			if Global.game.player.node.global_position.distance_to(Global.game.player.primary_base.global_position) > 25:
+			if Global.game.player.node.global_position.distance_to(Global.game.player.primary_base.global_position) > 10:
 				return
 			toggle_attachment_edit_mode.emit(true)
 			Global.update_view_mode(Global.ViewModes.DRONE_MODIFICATION)

@@ -19,8 +19,6 @@ class_name PlayerAttackOrigin
 
 var cooldown_timer := Timer.new()
 var _spread:float = 0.0
-var _target_coords:=Vector3.ZERO
-@export var parent:Node3D
 
 func _ready():
 	
@@ -32,15 +30,6 @@ func _ready():
 	cooldown_timer.one_shot = true
 	add_child(cooldown_timer)
 	_spread = burst_spread/burst
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta: float) -> void:
-	var _coords = Global.game.get_selected_world_coords()
-	if _coords:
-		_coords.y = parent.global_position.y - 0.5
-		_target_coords = _coords
-		var ntransform = parent.global_transform.looking_at(_coords, Vector3.UP, true)
-		parent.global_transform = parent.global_transform.interpolate_with(ntransform, _delta*rotation_speed)
 
 func _attack():
 	if cooldown_timer.time_left == 0.0:
