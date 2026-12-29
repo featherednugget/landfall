@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 @onready var _third_person_pcam:=$ThirdPersonPCam
+@onready var _attachment_pcam:=$AttachmentEditPCam
 @onready var _camera: Camera3D = %Camera3D
 
 @onready var _model: Node3D = $Model
@@ -60,47 +61,79 @@ func _change_camera_zoom(zoom_in:bool = true):
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
-		event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+		event is InputEventMouseMotion and (Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED)
 	)
 	if player_is_using_mouse:
 		_camera_input_direction.x = -event.relative.x * mouse_sensitivity
 		_camera_input_direction.y = -event.relative.y * mouse_sensitivity
 
 func _physics_process(delta: float) -> void:
-	var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()
-	pcam_rotation_degrees.y += _camera_input_direction.x * delta * 100
-	pcam_rotation_degrees.x += _camera_input_direction.y * delta * 100
-	pcam_rotation_degrees.x = clamp(pcam_rotation_degrees.x, -89, -15)
-	_third_person_pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)
-	
-	_camera_input_direction = Vector2.ZERO
-	
-	var raw_input := GlobalInput.raw_movement_input
-	var forward : Vector3
-	var right : Vector3
-	if Global.view_mode == Global.ViewModes.MAP:
-		forward = Vector3.FORWARD
-		right = Vector3.RIGHT
+	if Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
+		_attachment_pcam.rotation.y += _camera_input_direction.x * delta * 100
+		_attachment_pcam.rotation.x += _camera_input_direction.y * delta * 100
+		_attachment_pcam.rotation.x = clamp(_attachment_pcam.rotation.x, -89, -15)
+		
+		_camera_input_direction = Vector2.ZERO
+		
+		var raw_input := GlobalInput.raw_movement_input
+		var forward : Vector3
+		var right : Vector3
+		if Global.view_mode == Global.ViewModes.MAP:
+			forward = Vector3.FORWARD
+			right = Vector3.RIGHT
+		else:
+			forward = _camera.global_basis.z
+			right = _camera.global_basis.x
+		var move_direction := forward * raw_input.y + right * raw_input.x
+		move_direction.y = 0.0
+		move_direction = move_direction.normalized()
+		
+		if move_direction.length() > 0.2:
+			_last_input_direction = move_direction.normalized()
+		
+		var y_velocity := velocity.y
+		velocity.y = 0.0
+		velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
+		if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
+			velocity = Vector3.ZERO
+		
+		if not ghost_mode:
+			velocity.y += y_velocity
 	else:
-		forward = _camera.global_basis.z
-		right = _camera.global_basis.x
-	var move_direction := forward * raw_input.y + right * raw_input.x
-	move_direction.y = 0.0
-	move_direction = move_direction.normalized()
-	
-	if move_direction.length() > 0.2:
-		_last_input_direction = move_direction.normalized()
-	
-	var y_velocity := velocity.y
-	velocity.y = 0.0
-	velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
-	if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
-		velocity = Vector3.ZERO
-	
-	if not ghost_mode:
-		velocity.y += y_velocity + get_gravity().y * delta * 4
+		var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()
+		pcam_rotation_degrees.y += _camera_input_direction.x * delta * 100
+		pcam_rotation_degrees.x += _camera_input_direction.y * delta * 100
+		pcam_rotation_degrees.x = clamp(pcam_rotation_degrees.x, -89, -15)
+		_third_person_pcam.set_third_person_rotation_degrees(pcam_rotation_degrees)
+		
+		_camera_input_direction = Vector2.ZERO
+		
+		var raw_input := GlobalInput.raw_movement_input
+		var forward : Vector3
+		var right : Vector3
+		if Global.view_mode == Global.ViewModes.MAP:
+			forward = Vector3.FORWARD
+			right = Vector3.RIGHT
+		else:
+			forward = _camera.global_basis.z
+			right = _camera.global_basis.x
+		var move_direction := forward * raw_input.y + right * raw_input.x
+		move_direction.y = 0.0
+		move_direction = move_direction.normalized()
+		
+		if move_direction.length() > 0.2:
+			_last_input_direction = move_direction.normalized()
+		
+		var y_velocity := velocity.y
+		velocity.y = 0.0
+		velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
+		if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
+			velocity = Vector3.ZERO
+		
+		if not ghost_mode:
+			velocity.y += y_velocity + get_gravity().y * delta * 4
 
-	var target_angle = Vector3.FORWARD.signed_angle_to(_last_input_direction, Vector3.UP)
-	_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
+		var target_angle = Vector3.FORWARD.signed_angle_to(_last_input_direction, Vector3.UP)
+		_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
 
 	move_and_slide()

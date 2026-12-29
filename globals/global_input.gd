@@ -137,6 +137,7 @@ func _input(event: InputEvent)->void:
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 	elif Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
+		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if Input.is_action_just_pressed("attachment_edit_mode"):
 			toggle_attachment_edit_mode.emit(false)
 			Global.update_view_mode(Global.ViewModes.NORMAL)
