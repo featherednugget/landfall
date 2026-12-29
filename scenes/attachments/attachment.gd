@@ -12,7 +12,8 @@ func _ready() -> void:
 	_attachment_data = AttachmentRegistry.get_attachment(attachment_id)
 
 func _on_mode_toggle(_on:bool)->void:
-	_on_mouse_exit()
+	$MeshInstance3D.material_override = null
+	GlobalInput.hide_tooltip.emit()
 
 
 func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx):
@@ -34,8 +35,9 @@ func _on_mouse_enter()->void:
 			GlobalInput.hide_tooltip.emit()
 
 func _on_mouse_exit()->void:
-	$MeshInstance3D.material_override = null
-	GlobalInput.hide_tooltip.emit()
+	if _in_edit_mode():
+		$MeshInstance3D.material_override = null
+		GlobalInput.hide_tooltip.emit()
 		
 func _in_edit_mode()->bool:
 	return Global.view_mode == Global.ViewModes.DRONE_MODIFICATION

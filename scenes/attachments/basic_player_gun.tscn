@@ -4,29 +4,50 @@
 [ext_resource type="Script" uid="uid://cbkdhpgtwwtap" path="res://scenes/attachments/attack_attachment.gd" id="1_wibhp"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="2_wibhp"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wibhp"]
-stencil_flags = 2
-stencil_color = Color(1, 0, 0, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+size = Vector3(0.25, 0.05, 0.25)
 
-[sub_resource type="BoxMesh" id="BoxMesh_klosm"]
-material = SubResource("StandardMaterial3D_wibhp")
-size = Vector3(0.18, 0.18, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+size = Vector3(0.05, 0.24, 0.24)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wibhp"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dfgq7"]
+top_radius = 0.085
+bottom_radius = 0.075
+height = 0.3
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(0.18, 0.18, 0.6)
+size = Vector3(0.25, 0.265, 0.625)
 
-[node name="BasicPlayerGun" type="StaticBody3D" unique_id=1348500323]
+[node name="BasicPlayerGun" type="StaticBody3D" unique_id=1348500323 node_paths=PackedStringArray("horizontal_pivot", "vertical_pivot")]
 collision_layer = 8192
 collision_mask = 0
 script = ExtResource("1_wibhp")
+horizontal_pivot = NodePath("MeshInstance3D2")
+vertical_pivot = NodePath("MeshInstance3D2/Node3D")
 attachment_id = &"stock_drone_gun"
 metadata/_custom_type_script = "uid://cbkdhpgtwwtap"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=876139039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
-mesh = SubResource("BoxMesh_klosm")
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1961228074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("BoxMesh_ambiy")
 
-[node name="PlayerAttackOrigin" type="Marker3D" parent="." unique_id=1043410054]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=233809026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.12, 0)
+mesh = SubResource("BoxMesh_qxims")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=1181888803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.12, 0)
+mesh = SubResource("BoxMesh_qxims")
+
+[node name="Node3D" type="Node3D" parent="MeshInstance3D2" unique_id=1057399258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+
+[node name="PlayerAttackOrigin" type="Marker3D" parent="MeshInstance3D2/Node3D" unique_id=1043410054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 script = ExtResource("1_k8gx6")
 bullet = ExtResource("2_wibhp")
@@ -35,6 +56,14 @@ cooldown = 0.8
 collision_mask = 21
 metadata/_custom_type_script = "uid://del2pjlymsyqs"
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2/Node3D" unique_id=876139039]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.2)
+mesh = SubResource("CylinderMesh_wibhp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2/Node3D" unique_id=1407487914]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.096920416)
+mesh = SubResource("CylinderMesh_dfgq7")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1358273138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.134, 0.188)
 shape = SubResource("BoxShape3D_klosm")
