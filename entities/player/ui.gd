@@ -28,6 +28,11 @@ class_name PlayerUI
 
 @onready var _production_ui:ProductionUI = $ProductionUI
 
+@onready var _tooltip:= $Tooltip
+@onready var _tooltip_label:= $Tooltip/MarginContainer/VBoxContainer/Label
+@onready var _tooltip_content:= $Tooltip/MarginContainer/VBoxContainer/RichTextLabel
+
+
 var open_menus = Global.game.open_menus
 
 func setup() -> void:
@@ -62,6 +67,11 @@ func setup() -> void:
 	GlobalInput.show_cursor.connect(cursor.show)
 	GlobalInput.hide_cursor.connect(cursor.hide)
 	
+	GlobalInput.update_tooltip.connect(_update_tooltip)
+	GlobalInput.show_tooltip.connect(_tooltip.show)
+	GlobalInput.hide_tooltip.connect(_tooltip.hide)
+	_tooltip.hide()
+	
 func _ready() -> void:
 	Global.game.player_loaded.connect(player_setup)
 
@@ -76,6 +86,8 @@ func _process(_delta: float) -> void:
 		_coordinates_display.text = str(round(Global.game.player.node.global_position))
 	_wave_label.text = "Wave spawns in %s" % int(Global.game.enemy_wave_director.wave_timer.time_left)
 	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
+	if _tooltip.visible:
+		_tooltip.position = get_viewport().get_mouse_position()
 
 func _on_damage():
 	_health_bar.value = Global.game.player.health_component.health
@@ -137,3 +149,7 @@ func _exit_to_desktop():
 func _open_world_map():
 	_world_map.show()
 	open_menus.append(_world_map)
+
+func _update_tooltip(label, content):
+	_tooltip_label.text = label
+	_tooltip_content.text = content

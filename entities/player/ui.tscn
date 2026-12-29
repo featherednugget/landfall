@@ -50,6 +50,9 @@ font_size = 64
 atlas = ExtResource("8_kqh8x")
 region = Rect2(0, 0, 64, 64)
 
+[sub_resource type="LabelSettings" id="LabelSettings_yvxyg"]
+outline_size = 2
+
 [node name="GUI" type="Control" unique_id=1317640193 node_paths=PackedStringArray("pause_menu", "cursor", "_player_inventory_panel", "_player_inventory")]
 layout_mode = 3
 anchors_preset = 15
@@ -267,3 +270,35 @@ environment = SubResource("Environment_1redy")
 projection = 1
 size = 90.0
 script = ExtResource("8_o0h8l")
+
+[node name="Tooltip" type="Panel" parent="." unique_id=1619397545]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Tooltip" unique_id=1355384310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tooltip/MarginContainer" unique_id=578328064]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Tooltip/MarginContainer/VBoxContainer" unique_id=458756170]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Thing"
+label_settings = SubResource("LabelSettings_yvxyg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Tooltip/MarginContainer/VBoxContainer" unique_id=801421077]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Thing Description"
