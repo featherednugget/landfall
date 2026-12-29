@@ -23,6 +23,7 @@ var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode
 
 var raw_movement_input := Vector2.ZERO
+var raw_vertical_input := 0.0
 
 func _ready() -> void:
 	Global.view_mode_updated.connect(_on_view_mode_updated)
@@ -138,11 +139,13 @@ func _input(event: InputEvent)->void:
 			scanner_pulse.emit()
 	elif Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
+		raw_vertical_input = Input.get_axis("attachment_mode_move_down","attachment_mode_move_up")
 		if Input.is_action_just_pressed("attachment_edit_mode"):
 			toggle_attachment_edit_mode.emit(false)
 			Global.update_view_mode(Global.ViewModes.NORMAL)
 	else:
 		raw_movement_input = Vector2.ZERO
+		raw_vertical_input = 0.0
 
 func _open_production_ui(collider):
 	Global.update_view_mode(Global.ViewModes.GUI)

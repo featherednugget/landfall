@@ -33,7 +33,10 @@ func _ready() -> void:
 	GlobalInput.connect("camera_zoom", _change_camera_zoom)
 	Global.update_view_mode(Global.ViewModes.NORMAL)
 
+	GlobalInput.toggle_attachment_edit_mode.connect(_toggle_attachment_mode)
+
 	_health_component.destroyed.connect(_player_killed)
+	
 	Global.game.player_loaded.emit()
 
 func _player_killed(attack:Attack):
@@ -59,6 +62,12 @@ func _change_camera_zoom(zoom_in:bool = true):
 	else:
 		_third_person_pcam.spring_length = clampf(_third_person_pcam.spring_length + 0.5, 5.0, 30.0)
 
+func _toggle_attachment_mode(on:bool)->void:
+	if on:
+		_attachment_pcam.priority = 10
+	else:
+		_attachment_pcam.priority = 0
+
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
 		event is InputEventMouseMotion and (Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED)
@@ -71,34 +80,19 @@ func _physics_process(delta: float) -> void:
 	if Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
 		_attachment_pcam.rotation.y += _camera_input_direction.x * delta * 100
 		_attachment_pcam.rotation.x += _camera_input_direction.y * delta * 100
-		_attachment_pcam.rotation.x = clamp(_attachment_pcam.rotation.x, -89, -15)
 		
 		_camera_input_direction = Vector2.ZERO
 		
 		var raw_input := GlobalInput.raw_movement_input
-		var forward : Vector3
-		var right : Vector3
-		if Global.view_mode == Global.ViewModes.MAP:
-			forward = Vector3.FORWARD
-			right = Vector3.RIGHT
-		else:
-			forward = _camera.global_basis.z
-			right = _camera.global_basis.x
-		var move_direction := forward * raw_input.y + right * raw_input.x
-		move_direction.y = 0.0
+		var raw_vert := GlobalInput.raw_vertical_input
+		var up : Vector3 = Vector3.UP
+		var forward : Vector3 = _attachment_pcam.global_basis.z
+		var right : Vector3 = _attachment_pcam.global_basis.x
+		var move_direction := forward * raw_input.y + right * raw_input.x + up * raw_vert
 		move_direction = move_direction.normalized()
-		
-		if move_direction.length() > 0.2:
-			_last_input_direction = move_direction.normalized()
-		
-		var y_velocity := velocity.y
-		velocity.y = 0.0
-		velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
-		if is_equal_approx(move_direction.length_squared(), 0.0) and velocity.length_squared() < stopping_speed:
-			velocity = Vector3.ZERO
-		
-		if not ghost_mode:
-			velocity.y += y_velocity
+	
+		_attachment_pcam.position = _attachment_pcam.position.move_toward(move_direction * move_speed, acceleration * delta)
+	
 	else:
 		var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()
 		pcam_rotation_degrees.y += _camera_input_direction.x * delta * 100
@@ -135,5 +129,4 @@ func _physics_process(delta: float) -> void:
 
 		var target_angle = Vector3.FORWARD.signed_angle_to(_last_input_direction, Vector3.UP)
 		_model.global_rotation.y = lerp_angle(_model.rotation.y, target_angle, rotation_speed * delta)
-
-	move_and_slide()
+		move_and_slide()
