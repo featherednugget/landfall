@@ -27,13 +27,12 @@ func _physics_process(_delta: float) -> void:
 
 			#var ntransform = global_transform.looking_at(_coords, Vector3.UP, true)
 			#global_transform = global_transform.interpolate_with(ntransform, _delta*rotation_speed)
-
-			var hp_transform = horizontal_pivot.global_transform.looking_at(_coords, Vector3.UP, true)
-			hp_transform.basis.y = Vector3(0,1,0)
+			var n_transform = vertical_pivot.transform.looking_at(to_local(_coords), Vector3.UP, true)
+			var vp_transform = n_transform
+			#vp_transform.basis.x = Vector3(1,0,0)
+			vertical_pivot.transform.basis.x = vertical_pivot.transform.basis.x.slerp(vp_transform.basis.x, _delta*rotation_speed)
 			#global_transform = global_transform.interpolate_with(ntransform, _delta*rotation_speed)
-			horizontal_pivot.global_transform = horizontal_pivot.global_transform.interpolate_with(hp_transform.orthonormalized(), _delta*rotation_speed)
-
-			var vp_transform = vertical_pivot.global_transform.looking_at(_coords, Vector3.UP, true)
-			vp_transform.basis.x = hp_transform.basis.x
+			var hp_transform = n_transform
+			#hp_transform.basis.y = Vector3(0,1,0)
 			#global_transform = global_transform.interpolate_with(ntransform, _delta*rotation_speed)
-			vertical_pivot.global_transform = vertical_pivot.global_transform.interpolate_with(vp_transform.orthonormalized(), _delta*rotation_speed)
+			horizontal_pivot.transform.basis.y = horizontal_pivot.transform.basis.y.slerp(hp_transform.basis.y, _delta*rotation_speed)
