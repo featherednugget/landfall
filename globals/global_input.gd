@@ -56,10 +56,8 @@ func _on_view_mode_updated(mode:Global.ViewModes)->void:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 			show_cursor.emit()
 
-func _input(event: InputEvent)->void:
+func _process(_delta:float)->void:
 	if !Global.is_in_game:
-		return
-	if event is InputEventMouseMotion:
 		return
 		
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
