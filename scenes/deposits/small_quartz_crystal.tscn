@@ -1,0 +1,227 @@
+[gd_scene format=3 uid="uid://df7vead70ivk0"]
+
+[ext_resource type="Script" uid="uid://con7vm56oemsh" path="res://scenes/deposits/ore.gd" id="1_8llq0"]
+[ext_resource type="Script" uid="uid://4wh0ev1b6hvm" path="res://scripts/resource_amount.gd" id="2_881b7"]
+[ext_resource type="Resource" uid="uid://btq1f6ts44sv7" path="res://data/resources/items/quartz.res" id="3_8llq0"]
+[ext_resource type="Script" uid="uid://c8u2eet58yo8w" path="res://scripts/node3d_shake.gd" id="4_w20kc"]
+[ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="5_d5uwu"]
+[ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="6_35lb6"]
+
+[sub_resource type="Resource" id="Resource_s3ab5"]
+script = ExtResource("2_881b7")
+resource = ExtResource("3_8llq0")
+quantity = 3
+metadata/_custom_type_script = "uid://4wh0ev1b6hvm"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
+
+[sub_resource type="Gradient" id="Gradient_usknb"]
+colors = PackedColorArray(1, 1, 1, 0.5372549, 1, 1, 1, 0.9137255)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e8yvj"]
+noise_type = 3
+frequency = 0.0173
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mns0c"]
+noise = SubResource("FastNoiseLite_e8yvj")
+color_ramp = SubResource("Gradient_usknb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxims"]
+transparency = 4
+albedo_texture = SubResource("NoiseTexture2D_mns0c")
+metallic = 0.9
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.05
+
+[sub_resource type="PrismMesh" id="PrismMesh_ambiy"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.2, 0.155, 1.025)
+
+[sub_resource type="PrismMesh" id="PrismMesh_8llq0"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.2, 0.155, 0.845)
+
+[sub_resource type="PrismMesh" id="PrismMesh_881b7"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.2, 0.155, 1.025)
+
+[sub_resource type="PrismMesh" id="PrismMesh_yp2cl"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.17, 0.135, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w20kc"]
+albedo_color = Color(0.5678262, 0.5678263, 0.5678263, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.27376953, 0.19, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d5uwu"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.27376953, 0.3342578, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35lb6"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.27376953, 0.23042236, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1jc1l"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.1569043, 0.17758912, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1mgkx"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.319541, 0.2341803, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s71we"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.27376953, 0.156875, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15myy"]
+material = SubResource("StandardMaterial3D_w20kc")
+size = Vector3(0.27376953, 0.2742383, 0.25)
+
+[sub_resource type="PrismMesh" id="PrismMesh_f28e4"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.17, 0.135, 0.255)
+
+[sub_resource type="PrismMesh" id="PrismMesh_jah3p"]
+material = SubResource("StandardMaterial3D_qxims")
+size = Vector3(0.08, 0.06, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
+size = Vector3(0.8, 1, 0.8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qxims"]
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(360, 360, 360)
+spread = 180.0
+initial_velocity_min = 4.5
+initial_velocity_max = 8.599999
+angular_velocity_min = -8.500016
+angular_velocity_max = 3.2499838
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambiy"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+material = SubResource("StandardMaterial3D_ambiy")
+size = Vector3(0.14, 0.14, 0.4)
+
+[node name="SmallQuartzCrystal" type="StaticBody3D" unique_id=1076044970 node_paths=PackedStringArray("hitbox", "health")]
+collision_layer = 4144
+script = ExtResource("1_8llq0")
+hitbox = NodePath("HitboxComponent")
+health = NodePath("HealthComponent")
+after_damage = 4.0
+resources = Array[ExtResource("2_881b7")]([SubResource("Resource_s3ab5")])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1785671373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+shape = SubResource("BoxShape3D_klosm")
+
+[node name="Model" type="Node3D" parent="." unique_id=896368080]
+script = ExtResource("4_w20kc")
+metadata/_custom_type_script = "uid://c8u2eet58yo8w"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=340893701]
+transform = Transform3D(0.5956425, 0.78622913, 0.16448022, -0.122381255, -0.11355017, 0.98596615, 0.79387206, -0.6074126, 0.028584398, 0.08888543, 0.40417433, 0.023522377)
+mesh = SubResource("PrismMesh_ambiy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=1919742092]
+transform = Transform3D(-0.9612287, -0.08227544, -0.2631923, -0.26840538, 0.06030191, 0.9614169, -0.063230164, 0.99478376, -0.08004712, -0.11465694, 0.31208682, -0.06011784)
+mesh = SubResource("PrismMesh_8llq0")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model" unique_id=1508220510]
+transform = Transform3D(-0.20313242, 0.9720541, -0.11767891, -0.26840538, 0.06030192, 0.9614169, 0.94164526, 0.2268804, 0.24865517, -0.11465694, 0.26362288, 0.09817873)
+mesh = SubResource("PrismMesh_8llq0")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model" unique_id=1511600083]
+transform = Transform3D(0.36551934, 0.9269562, 0.0845447, 0.026752103, -0.10125419, 0.9945009, 0.93041927, -0.3612474, -0.061808355, -0.0758401, 0.31205904, 0.023522377)
+mesh = SubResource("PrismMesh_881b7")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Model" unique_id=711952669]
+transform = Transform3D(0.3718279, -0.85878944, 0.35245603, -0.3441257, 0.2251099, 0.91153914, -0.8621611, -0.46022466, -0.21182926, 0.12296964, 0.23503661, -0.17279485)
+mesh = SubResource("PrismMesh_yp2cl")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model" unique_id=154463269]
+transform = Transform3D(-0.06148964, -0.9901142, 0.12606958, 0.3254907, -0.13929528, -0.9352289, 0.94354385, -0.016472578, 0.33083797, 0.032909468, 0.32523775, -0.17279485)
+mesh = SubResource("PrismMesh_yp2cl")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model" unique_id=767742267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10956819, 0.0033997148, 0.102715075)
+mesh = SubResource("BoxMesh_ambiy")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Model" unique_id=1577906230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02277504, 0.01133813, -0.03360635)
+mesh = SubResource("BoxMesh_d5uwu")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Model" unique_id=373886542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15512097, 0.01835335, 0.17347276)
+mesh = SubResource("BoxMesh_35lb6")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Model" unique_id=690298720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09668835, -0.008063272, -0.1875036)
+mesh = SubResource("BoxMesh_1jc1l")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Model" unique_id=317655912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16827966, 0.02023232, -0.040562034)
+mesh = SubResource("BoxMesh_1mgkx")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Model" unique_id=1351756457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15123613, -0.07735328, -0.03360635)
+mesh = SubResource("BoxMesh_s71we")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Model" unique_id=1773907116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044861376, -0.018671636, -0.13939068)
+mesh = SubResource("BoxMesh_15myy")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Model" unique_id=2031114566]
+transform = Transform3D(0.93882096, 0.06814164, 0.3375972, -0.3441257, 0.22510988, 0.91153914, -0.013882607, -0.9719479, 0.23478712, 0.12296964, 0.23503661, 0.094061226)
+mesh = SubResource("PrismMesh_yp2cl")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Model" unique_id=1799393315]
+transform = Transform3D(0.58382255, 0.8116356, 0.019967541, -0.15409137, 0.08662623, 0.98425215, 0.79712415, -0.5777056, 0.17564026, -0.039674923, 0.23503661, 0.20797664)
+mesh = SubResource("PrismMesh_f28e4")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Model" unique_id=1029643980]
+transform = Transform3D(-0.9063089, 0.2775042, -0.31874084, -0.2858724, 0.15292105, 0.94598746, 0.31125745, 0.9484761, -0.05926293, -0.20351192, 0.17747632, -0.012246855)
+mesh = SubResource("PrismMesh_jah3p")
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("5_d5uwu")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://b7pv018jrri6x"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=595740481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ambiy")
+
+[node name="HealthComponent" type="Node3D" parent="." unique_id=182506917]
+script = ExtResource("6_35lb6")
+max_health = 44.0
+free_on_kill = false
+metadata/_custom_type_script = "uid://c17h6qqplocbk"
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=729853950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45430684, 0)
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_qxims")
+draw_pass_1 = SubResource("PrismMesh_klosm")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=360219934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27390805, 0)
+light_energy = 0.215
+light_volumetric_fog_energy = 0.0
+omni_range = 0.4
