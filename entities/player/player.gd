@@ -22,6 +22,8 @@ extends CharacterBody3D
 
 var _camera_input_direction:= Vector2.ZERO
 
+var _default_attachment_pcam_transform
+
 var mouse_sensitivity = 0.5
 
 func _ready() -> void:
@@ -36,6 +38,8 @@ func _ready() -> void:
 	GlobalInput.toggle_attachment_edit_mode.connect(_toggle_attachment_mode)
 
 	_health_component.destroyed.connect(_player_killed)
+	
+	_default_attachment_pcam_transform = _attachment_pcam.transform
 	
 	Global.game.player_loaded.emit()
 
@@ -64,6 +68,7 @@ func _change_camera_zoom(zoom_in:bool = true):
 
 func _toggle_attachment_mode(on:bool)->void:
 	if on:
+		_attachment_pcam.transform = _default_attachment_pcam_transform
 		_attachment_pcam.priority = 10
 	else:
 		_attachment_pcam.priority = 0
@@ -78,8 +83,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
-		_attachment_pcam.rotation.y += _camera_input_direction.x * delta * 100
-		_attachment_pcam.rotation.x += _camera_input_direction.y * delta * 100
+		_attachment_pcam.rotation_degrees.y += _camera_input_direction.x * delta * 100
+		_attachment_pcam.rotation_degrees.x += _camera_input_direction.y * delta * 100
+		_attachment_pcam.rotation_degrees.x = clamp(_attachment_pcam.rotation_degrees.x, -90, 40)
+		
 		
 		_camera_input_direction = Vector2.ZERO
 		
@@ -90,8 +97,13 @@ func _physics_process(delta: float) -> void:
 		var right : Vector3 = _attachment_pcam.global_basis.x
 		var move_direction := forward * raw_input.y + right * raw_input.x + up * raw_vert
 		move_direction = move_direction.normalized()
+		
+		var target_position :Vector3= _attachment_pcam.position + move_direction * move_speed
+		target_position.x = clamp(target_position.x, -8,8)
+		target_position.y = clamp(target_position.y, 1, 20)
+		target_position.z = clamp(target_position.z, -8,8)
 	
-		_attachment_pcam.position = _attachment_pcam.position.move_toward(move_direction * move_speed, acceleration * delta)
+		_attachment_pcam.position = _attachment_pcam.position.move_toward(target_position, acceleration * delta)
 	
 	else:
 		var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()

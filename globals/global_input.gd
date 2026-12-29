@@ -143,6 +143,15 @@ func _input(event: InputEvent)->void:
 		if Input.is_action_just_pressed("attachment_edit_mode"):
 			toggle_attachment_edit_mode.emit(false)
 			Global.update_view_mode(Global.ViewModes.NORMAL)
+		if Input.is_action_just_pressed("rotate_camera"):
+			_previous_mouse_mode = Input.mouse_mode
+			_previous_mouse_position = get_window().get_mouse_position()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			hide_cursor.emit()
+		if Input.is_action_just_released("rotate_camera"):
+			Input.mouse_mode = _previous_mouse_mode
+			Input.warp_mouse(_previous_mouse_position)
+			show_cursor.emit()
 	else:
 		raw_movement_input = Vector2.ZERO
 		raw_vertical_input = 0.0
