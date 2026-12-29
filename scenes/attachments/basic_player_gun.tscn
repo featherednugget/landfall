@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="1_k8gx6"]
 [ext_resource type="Script" uid="uid://cbkdhpgtwwtap" path="res://scenes/attachments/attack_attachment.gd" id="1_wibhp"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="2_wibhp"]
+[ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="4_dfgq7"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
 size = Vector3(0.25, 0.05, 0.25)
@@ -27,40 +28,41 @@ size = Vector3(0.25, 0.265, 0.625)
 collision_layer = 8192
 collision_mask = 0
 script = ExtResource("1_wibhp")
-horizontal_pivot = NodePath("MeshInstance3D2")
-vertical_pivot = NodePath("MeshInstance3D2/Node3D")
+horizontal_pivot = NodePath("MeshInstance3D")
+vertical_pivot = NodePath("MeshInstance3D/Node3D")
 attachment_id = &"stock_drone_gun"
 metadata/_custom_type_script = "uid://cbkdhpgtwwtap"
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1961228074]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1961228074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
 mesh = SubResource("BoxMesh_ambiy")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=233809026]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=233809026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.12, 0)
 mesh = SubResource("BoxMesh_qxims")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=1181888803]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1181888803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.12, 0)
 mesh = SubResource("BoxMesh_qxims")
 
-[node name="Node3D" type="Node3D" parent="MeshInstance3D2" unique_id=1057399258]
+[node name="Node3D" type="Node3D" parent="MeshInstance3D" unique_id=1057399258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 
-[node name="PlayerAttackOrigin" type="Marker3D" parent="MeshInstance3D2/Node3D" unique_id=1043410054]
+[node name="PlayerAttackOrigin" type="Marker3D" parent="MeshInstance3D/Node3D" unique_id=1043410054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 script = ExtResource("1_k8gx6")
 bullet = ExtResource("2_wibhp")
 volley = 3
 cooldown = 0.8
+audio_stream = ExtResource("4_dfgq7")
 collision_mask = 21
 metadata/_custom_type_script = "uid://del2pjlymsyqs"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2/Node3D" unique_id=876139039]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D/Node3D" unique_id=876139039]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.2)
 mesh = SubResource("CylinderMesh_wibhp")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D2/Node3D" unique_id=1407487914]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D/Node3D" unique_id=1407487914]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.096920416)
 mesh = SubResource("CylinderMesh_dfgq7")
 
