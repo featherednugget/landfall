@@ -9,6 +9,7 @@ class_name AttachmentData
 @export var tier:AttachmentTier
 @export var stackable : bool = true
 @export var effects:Array[AttachmentEffect] = []
+@export var scene: PackedScene
 
 enum AttachmentType {
 	UTILITY,
