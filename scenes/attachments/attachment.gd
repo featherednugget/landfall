@@ -34,9 +34,8 @@ func _on_mouse_enter()->void:
 			GlobalInput.hide_tooltip.emit()
 
 func _on_mouse_exit()->void:
-	if _in_edit_mode():
-		$MeshInstance3D.material_override = null
-		GlobalInput.hide_tooltip.emit()
+	$MeshInstance3D.material_override = null
+	GlobalInput.hide_tooltip.emit()
 		
 func _in_edit_mode()->bool:
 	return Global.view_mode == Global.ViewModes.DRONE_MODIFICATION

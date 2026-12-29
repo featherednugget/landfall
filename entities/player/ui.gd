@@ -152,4 +152,4 @@ func _open_world_map():
 
 func _update_tooltip(label, content):
 	_tooltip_label.text = label
-	_tooltip_content.text = content
+	_tooltip_content.parse_bbcode(content)

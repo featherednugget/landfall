@@ -301,4 +301,5 @@ label_settings = SubResource("LabelSettings_yvxyg")
 [node name="RichTextLabel" type="RichTextLabel" parent="Tooltip/MarginContainer/VBoxContainer" unique_id=801421077]
 layout_mode = 2
 size_flags_vertical = 3
+bbcode_enabled = true
 text = "Thing Description"
