@@ -201,14 +201,14 @@ material = SubResource("FogMaterial_klosm")
 [node name="Weapons" type="Node3D" parent="Attachments" unique_id=818045917]
 
 [node name="Marker3D" type="Marker3D" parent="Attachments/Weapons" unique_id=1804273981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 0.75, 0)
 script = ExtResource("8_afbqv")
 metadata/_custom_type_script = "uid://c878mqqy3rbcv"
 
 [node name="BasicPlayerGun" parent="Attachments/Weapons/Marker3D" unique_id=6328708 instance=ExtResource("7_j3ovn")]
 
 [node name="AttachmentMarker" type="Marker3D" parent="Attachments/Weapons" unique_id=222497847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.75, 0)
 script = ExtResource("8_afbqv")
 metadata/_custom_type_script = "uid://c878mqqy3rbcv"
 

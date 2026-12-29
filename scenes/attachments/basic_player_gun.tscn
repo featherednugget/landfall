@@ -8,18 +8,53 @@
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
 size = Vector3(0.25, 0.05, 0.25)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfgq7"]
+albedo_color = Color(0.5747106, 0.57471067, 0.5747106, 1)
+metallic = 0.7
+roughness = 0.85
+
 [sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_dfgq7")
 size = Vector3(0.05, 0.24, 0.24)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afbqv"]
+albedo_color = Color(0.3547775, 0.35477751, 0.35477751, 1)
+metallic = 0.85
+roughness = 0.5
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_wibhp"]
+material = SubResource("StandardMaterial3D_afbqv")
 top_radius = 0.06
 bottom_radius = 0.06
 height = 0.6
 
+[sub_resource type="Gradient" id="Gradient_dfgq7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.9, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 0.7607843, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pjqy8"]
+gradient = SubResource("Gradient_dfgq7")
+width = 1
+height = 32
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjqy8"]
+albedo_color = Color(0.3016528, 0.3016528, 0.30165276, 1)
+metallic = 1.0
+roughness = 0.3
+emission_enabled = true
+emission_energy_multiplier = 16.0
+emission_texture = SubResource("GradientTexture2D_pjqy8")
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_dfgq7"]
-top_radius = 0.085
+material = SubResource("StandardMaterial3D_pjqy8")
+top_radius = 0.075
 bottom_radius = 0.075
-height = 0.3
+height = 0.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(0.25, 0.265, 0.625)
@@ -63,7 +98,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 mesh = SubResource("CylinderMesh_wibhp")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D/Node3D" unique_id=1407487914]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.096920416)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.048305437)
 mesh = SubResource("CylinderMesh_dfgq7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1358273138]
