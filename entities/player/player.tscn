@@ -19,11 +19,9 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_bectd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx6sm"]
-no_depth_test = true
 disable_fog = true
 stencil_flags = 2
-stencil_color = Color(1, 1, 1, 1)
-stencil_outline_thickness = 0.195
+stencil_color = Color(1, 0, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
 material = SubResource("StandardMaterial3D_gx6sm")

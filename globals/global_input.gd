@@ -1,7 +1,5 @@
 extends Node
 
-
-
 signal toggle_pause_menu
 signal toggle_build_mode
 signal toggle_player_inventory
@@ -19,7 +17,7 @@ signal open_map
 signal world_map_zoom(zoom_in:bool)
 signal hide_cursor
 signal show_cursor
-
+signal toggle_attachment_edit_mode
 
 var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode
@@ -50,12 +48,13 @@ func _on_view_mode_updated(mode:Global.ViewModes)->void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			hide_cursor.emit()
 
-func _process(_delta:float)->void:
+func _input(event: InputEvent)->void:
 	if !Global.is_in_game:
+		return
+	if event is InputEventMouseMotion:
 		return
 		
 	var hovering_control = get_viewport().gui_get_hovered_control() != null
-	
 	## Universal actions
 	if Input.is_action_just_pressed("escape") and Global.view_mode != Global.ViewModes.EXTERNAL_UI:
 		if Global.game.is_menu_open:
@@ -69,6 +68,8 @@ func _process(_delta:float)->void:
 	## In interaction mode
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
+		if Input.is_action_just_pressed("attachment_edit_mode"):
+			toggle_attachment_edit_mode.emit(true)
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 		if Input.is_action_just_pressed("map"):
@@ -127,6 +128,8 @@ func _process(_delta:float)->void:
 			world_map_zoom.emit(true)
 		elif Input.is_action_just_pressed("zoom_out"):
 			world_map_zoom.emit(false)
+		if Input.is_action_just_pressed("scanner_pulse"):
+			scanner_pulse.emit()
 	else:
 		raw_movement_input = Vector2.ZERO
 

@@ -66,13 +66,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_input_direction.x = -event.relative.x * mouse_sensitivity
 		_camera_input_direction.y = -event.relative.y * mouse_sensitivity
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attachment_edit_mode"):
-		if $Model/PhantomCamera3D.priority == 10:
-			$Model/PhantomCamera3D.priority = 0
-		else:
-			$Model/PhantomCamera3D.priority = 10
-
 func _physics_process(delta: float) -> void:
 	var pcam_rotation_degrees = _third_person_pcam.get_third_person_rotation_degrees()
 	pcam_rotation_degrees.y += _camera_input_direction.x * delta * 100
