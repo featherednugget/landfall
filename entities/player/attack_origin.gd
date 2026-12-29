@@ -20,8 +20,10 @@ class_name PlayerAttackOrigin
 var cooldown_timer := Timer.new()
 var _spread:float = 0.0
 var _target_coords:=Vector3.ZERO
+@export var parent:Node3D
 
 func _ready():
+	
 	if disabled:
 		return
 	add_to_group("player_attack_origin")
@@ -35,15 +37,10 @@ func _ready():
 func _process(_delta: float) -> void:
 	var _coords = Global.game.get_selected_world_coords()
 	if _coords:
-		_coords.y = self.global_position.y - 0.5
+		_coords.y = parent.global_position.y - 0.5
 		_target_coords = _coords
-		var ntransform = global_transform.looking_at(_coords, Vector3.UP, true)
-		global_transform = global_transform.interpolate_with(ntransform, _delta*rotation_speed)
-		#var nrotation = Quaternion(global_transform.basis).slerpni(Quaternion(ntransform.basis), rotation_speed)
-		#global_transform = nrotation
-		#rotation.y=lerp(rotation.y, Vector2(global_position.x,global_position.z).angle_to(Vector2(_target_coords.x, _target_coords.z)), _delta * rotation_speed)
-		#look_at(l)
-		#global_transform = global_transform.interpolate_with(ntransform, rotation_speed)
+		var ntransform = parent.global_transform.looking_at(_coords, Vector3.UP, true)
+		global_transform = parent.global_transform.interpolate_with(ntransform, _delta*rotation_speed)
 
 func _attack():
 	if cooldown_timer.time_left == 0.0:
