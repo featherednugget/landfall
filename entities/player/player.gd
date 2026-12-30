@@ -52,7 +52,7 @@ func _player_killed(attack:Attack):
 	self.set_physics_process(false)
 	$Model.hide()
 	$Interact.queue_free()
-	
+	$Attachments.queue_free()
 	Global.game.stats.deaths += 1
 	
 	await $GPUParticles3D.finished

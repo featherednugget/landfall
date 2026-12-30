@@ -4,7 +4,7 @@ class_name PlayerAttachments
 @export var base_visibility_radius:float = 10.0
 var visibility_radius = 0.0
 
-@onready var fog_clear := $FogVolume
+@onready var fog_clear := %ClearFog
 
 var property_update_map = {
 	'visibility_radius':_update_visibility_radius
