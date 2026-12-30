@@ -3,7 +3,7 @@ extends Director
 class_name PlayerDirector
 
 var ignore_spawn_checks: bool =true
-var starter_base = load("res://structures/nexus/nexus_starter.tscn")
+var starter_base = load("res://structures/landing_pod.tscn")
 
 var _spawn_coordinates: Vector3
 
@@ -41,6 +41,7 @@ func spawn_player():
 	var sb = starter_base.instantiate()
 	Global.game.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates
+	sb.rotate_y(PI/2 * randi_range(0,3))
 	
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.game.world_root.add_child(player)
