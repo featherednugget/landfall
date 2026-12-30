@@ -40,16 +40,19 @@ func run():
 	var sb = starter_base.instantiate()
 	Global.game.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates
-	sb.rotate_y(PI/2 * randi_range(0,3))
+	#sb.rotate_y(PI/2 * randi_range(0,3))
 
 
 func spawn_player():		
-	var player = load("res://entities/player/player.tscn").instantiate()
+	var player :Player= load("res://entities/player/player.tscn").instantiate()
 	
-	var sm = get_tree().get_first_node_in_group('player_spawn_marker')
+	var sm:Marker3D = get_tree().get_first_node_in_group('player_spawn_marker')
 	if sm:
 		Global.game.world_root.add_child(player)
-		player.global_transform = sm.global_transform
+		var pcam_deg = player._third_person_pcam.get_third_person_rotation_degrees()
+		pcam_deg.x = sm.global_rotation_degrees.x - 180
+		player._third_person_pcam.set_third_person_rotation_degrees(pcam_deg)
+		player.global_position = sm.global_position
 	else:
 		var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
 		var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()

@@ -315,7 +315,7 @@ material = SubResource("FogMaterial_klosm")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1582319120]
 unique_name_in_owner = true
 physics_interpolation_mode = 2
-transform = Transform3D(-0.99999696, -6.6968795e-08, 5.6193304e-08, 0, 0.64277864, 0.7660311, -8.7422514e-08, 0.7660337, -0.6427764, 3.3716566e-07, 5.5962667, -3.8567257)
+transform = Transform3D(0.99999696, 0, 0, 0, 0.64277864, 0.7660311, 0, -0.7660337, 0.6427764, 0, 5.5962667, 3.8567257)
 top_level = true
 cull_mask = 1048063
 
@@ -326,7 +326,7 @@ script = ExtResource("15_gx6sm")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="ThirdPersonPCam" type="Node3D" parent="." unique_id=323198071 node_paths=PackedStringArray("follow_target")]
-transform = Transform3D(-0.99999696, -6.6968795e-08, 5.6193304e-08, 0, 0.64277864, 0.7660311, -8.7422514e-08, 0.7660337, -0.6427764, 3.3716566e-07, 5.5962667, -3.8567257)
+transform = Transform3D(0.99999696, 0, 0, 0, 0.64277864, 0.7660311, 0, -0.7660337, 0.6427764, 0, 5.5962667, 3.8567257)
 script = ExtResource("2_afbqv")
 priority = 1
 follow_mode = 6
@@ -338,7 +338,6 @@ camera_3d_resource = SubResource("Resource_yqrof")
 follow_offset = Vector3(0, 1, 0)
 follow_distance = 6.0
 vertical_rotation_offset = 0.8726646259971648
-horizontal_rotation_offset = 3.141592653589793
 spring_length = 6.0
 shape = SubResource("SphereShape3D_gx6sm")
 align_transform_with_view = Callable()

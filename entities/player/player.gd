@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@onready var _third_person_pcam:=$ThirdPersonPCam
+@onready var _third_person_pcam:PhantomCamera3D=$ThirdPersonPCam
 @onready var _attachment_pcam:=$AttachmentEditPCam
 @onready var _camera: Camera3D = %Camera3D
 

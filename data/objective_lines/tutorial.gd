@@ -11,7 +11,8 @@ var hint_text = {
 	"zoom": "Zoom the camera in/out using [Scroll]",
 	"rotate" : "Orbit the camera by [MMB Drag]",
 	"scan":"Send out a Scanner Pulse using [Q]",
-	"guns":"Move the mouse to aim guns. [Click] to shoot"
+	"guns":"Move the mouse to aim guns. [Click] to shoot",
+	"resources":"Find resources using the Scanner Pulse. Shoot them to gain Resources"
 }
 
 func _ready() -> void:
@@ -37,6 +38,8 @@ func salvage_guns():
 	Global.game.player.attachment_manager.recieve_stock_guns()
 	current_stage = "guns"
 
+
+
 func build_nexus():
 	var lp = Global.game.player.primary_base
 	lp.hide()
@@ -47,6 +50,11 @@ func build_nexus():
 
 	Global.game.enemy_wave_director._start_waves()
 
+func _update_stage(stage):
+	current_stage = stage
+	AudioManager.play_sfx(preload("res://assets/audio/ping_1.mp3"))
+	hint.global_position = Global.game.player.node.global_position + Vector3(1,2,3)
+
 func _process(delta: float) -> void:
 	hint.text = hint_text.get(current_stage,'')
 	match current_stage:
@@ -54,27 +62,30 @@ func _process(delta: float) -> void:
 			if GlobalInput.raw_movement_input != Vector2.ZERO:
 				_task_progress += delta
 			if _task_progress >= 4.0:
-				current_stage = "zoom"
+				_update_stage("zoom")
 				_task_progress = 0.0
 		"zoom":
 			if Input.is_action_just_pressed("zoom_in") or Input.is_action_just_pressed("zoom_out"):
 				_task_progress += 1
 			if _task_progress >= 20.0:
-				current_stage = "rotate"
+				_update_stage("rotate")
 				_task_progress = 0.0
 		"rotate":
 			if Input.is_action_pressed("rotate_camera"):
 				_task_progress += delta
 			if _task_progress >= 3.0:
-				current_stage = "salvage"
+				_update_stage("salvage")
 				_task_progress = 0.0
 				Global.game.objectives_director.next_objective()
 		"scan":
 			if Input.is_action_just_pressed("scanner_pulse"):
 				Global.game.objectives_director.next_objective()
-				current_stage = "armaments"
+				_update_stage("armaments")
 		"guns":
 			if Input.is_action_just_pressed("left_click"):
 				Global.game.objectives_director.next_objective()
-				current_stage = "resources"
-				
+				_update_stage("resources")
+		"resources":
+			if Global.game.player.inventory.has_resource('copper', 20) and Global.game.player.inventory.has_resource('iron', 40):
+				Global.game.objectives_director.next_objective()
+				_update_stage("building")
