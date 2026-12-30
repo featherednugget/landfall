@@ -55,3 +55,6 @@ func _body_entered_objective_area(body):
 	print('enter')
 	if body == Global.game.player.node: 
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')
+
+func next_objective():
+	objective_updated.emit('???','[i]survive[/i]')

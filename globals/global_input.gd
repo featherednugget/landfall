@@ -25,7 +25,10 @@ signal hide_tooltip
 
 signal add_interaction_prompt(source, content)
 signal remove_interaction_prompt(source)
+signal interact
 
+var interacting:
+	get(): return Input.is_action_pressed("interact");
 
 var _previous_mouse_position: Vector2 = Vector2.ZERO
 var _previous_mouse_mode:Input.MouseMode

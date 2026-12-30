@@ -6,17 +6,17 @@ class_name PlayerUI
 @export var _settings_scene:PackedScene 
 @export var _database_scene:PackedScene
 
-@onready var _continue_btn = $PauseMenu/CenterContainer/VBoxContainer/Continue
-@onready var _settings_btn = $PauseMenu/CenterContainer/VBoxContainer/Settings
-@onready var _database_btn = $PauseMenu/CenterContainer/VBoxContainer/Database
-@onready var _main_menu_btn = $PauseMenu/CenterContainer/VBoxContainer/MainMenu
-@onready var _desktop_btn = $PauseMenu/CenterContainer/VBoxContainer/Desktop
-@onready var o_title = $MarginContainer/Objectives/Title
-@onready var o_desc = $MarginContainer/Objectives/Description
-@onready var o_banner = $MarginContainer/ObjectivesBanner
-@onready var _coordinates_display = $MarginContainer/Coordinates
-@onready var _build_menu = $MarginContainer/BuildMenu
-@onready var _world_map = $WorldMap
+@onready var _continue_btn := $PauseMenu/CenterContainer/VBoxContainer/Continue
+@onready var _settings_btn := $PauseMenu/CenterContainer/VBoxContainer/Settings
+@onready var _database_btn := $PauseMenu/CenterContainer/VBoxContainer/Database
+@onready var _main_menu_btn := $PauseMenu/CenterContainer/VBoxContainer/MainMenu
+@onready var _desktop_btn := $PauseMenu/CenterContainer/VBoxContainer/Desktop
+@onready var o_title :Label= $MarginContainer/Objectives/Title
+@onready var o_desc :RichTextLabel= $MarginContainer/Objectives/Description
+@onready var o_banner := $MarginContainer/ObjectivesBanner
+@onready var _coordinates_display := $MarginContainer/Coordinates
+@onready var _build_menu := $MarginContainer/BuildMenu
+@onready var _world_map := $WorldMap
 @onready var _health_bar:ProgressBar = $MarginContainer/HealthBar
 
 @onready var _wave_label:=$MarginContainer/WaveLabel
@@ -133,12 +133,27 @@ func _toggle_player_inventory(open:bool):
 	
 
 func _update_objectives(title:String, desc: String):
+	AudioManager.play_sfx(preload("res://assets/audio/ping_1.mp3"))
 	print('[OBJECTIVE] Recieved "%s":"%s"'%[title, desc])
 	o_title.text = title
-	o_desc.text = desc
-	o_banner.show()
-	await get_tree().create_timer(1).timeout
-	o_banner.hide()
+	o_desc.text = ""
+	o_desc.append_text(desc)
+	o_title.label_settings.font_color = Color.RED
+	await get_tree().create_timer(0.1).timeout
+	o_title.label_settings.font_color = Color.WHITE
+	await get_tree().create_timer(0.1).timeout
+	o_title.label_settings.font_color = Color.RED
+	await get_tree().create_timer(0.1).timeout
+	o_title.label_settings.font_color = Color.WHITE
+	await get_tree().create_timer(0.1).timeout
+	o_title.label_settings.font_color = Color.RED
+	await get_tree().create_timer(0.1).timeout
+	o_title.label_settings.font_color = Color.WHITE
+	await get_tree().create_timer(0.1).timeout
+
+	#o_banner.show()
+	#await get_tree().create_timer(1).timeout
+	#o_banner.hide()
 
 func _toggle_pause_menu():
 	if pause_menu.is_visible_in_tree():
