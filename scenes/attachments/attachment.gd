@@ -13,10 +13,10 @@ func _ready() -> void:
 
 	for mesh_instance in find_children("*", "MeshInstance3D"):
 
-		mesh_instance.add_to_group('attachment_mesh')
+		mesh_instance.add_to_group(str(get_parent())+'attachment_mesh')
 
 func _on_mode_toggle(_on:bool)->void:
-	get_tree().call_group('attachment_mesh','set_material_override', null)
+	get_tree().call_group(str(get_parent())+'attachment_mesh','set_material_override',  null)
 	GlobalInput.hide_tooltip.emit()
 
 
@@ -31,7 +31,7 @@ func _on_input_event(_camera, event, _click_position, _click_normal, _shape_idx)
 
 func _on_mouse_enter()->void:
 	if _in_edit_mode():
-		get_tree().call_group('attachment_mesh','set_material_override', preload("res://assets/materials/attachment_hovered.tres"))
+		get_tree().call_group(str(get_parent())+'attachment_mesh','set_material_override',  preload("res://assets/materials/attachment_hovered.tres"))
 
 		if _attachment_data:
 			GlobalInput.update_tooltip.emit(_attachment_data.name, _attachment_data.description)
@@ -41,7 +41,7 @@ func _on_mouse_enter()->void:
 
 func _on_mouse_exit()->void:
 	if _in_edit_mode():
-		get_tree().call_group('attachment_mesh','set_material_override', null)
+		get_tree().call_group(str(get_parent())+'attachment_mesh','set_material_override',  null)
 		GlobalInput.hide_tooltip.emit()
 		
 func _in_edit_mode()->bool:
