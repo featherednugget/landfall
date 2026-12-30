@@ -6,6 +6,9 @@ signal hit(attack:Attack)
 @export var health_component: HealthComponent
 @export var damage_modifier : float = 1.0
 
+func _ready() -> void:
+	input_ray_pickable = false
+
 func damage(attack: Attack):
 	attack.attack_damage *= damage_modifier
 	if health_component:

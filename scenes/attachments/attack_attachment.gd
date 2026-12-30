@@ -51,4 +51,3 @@ func _physics_process(_delta: float) -> void:
 			var target_pitch = atan2(direction.y,h_dist)
 			vp.rotation.x = lerp_angle(vp.rotation.x, target_pitch, _delta*rotation_speed)
 			
-			
