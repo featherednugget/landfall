@@ -8,7 +8,7 @@ signal objective_completed
 signal objective_stage_completed
 signal objective_updated(title:String, description:String)
 
-var current_objective
+var current_objective_line:ObjectiveLine
 
 enum ObjectiveTypes {
 	REACH,
@@ -25,11 +25,11 @@ func _ready() -> void:
 func run():
 	#_generate_objective(ObjectiveTypes.REACH)
 	pass
+
 func _on_player_load():
-	#objective_updated.emit(current_objective['title'],current_objective['description'])
 	load_objective_line('tutorial')
+	#objective_updated.emit(current_objective['title'],current_objective['description'])
 	Global.game.player_loaded.disconnect(_on_player_load)
-	print('[OBJECTIVES] Loaded')
 
 
 func _generate_objective(type:ObjectiveTypes):
@@ -55,7 +55,11 @@ func _body_entered_objective_area(body):
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')
 
 func next_objective():
-	objective_updated.emit('???','[i]survive[/i]')
+	var next = current_objective_line.next_objective()
+	objective_updated.emit(next['title'], next['description'])
 
 func load_objective_line(id):
-	current_objective = load("res://data/objective_lines/%s.gd" % id)
+	current_objective_line = load("res://data/objective_lines/%s.res" % id)
+	var current = current_objective_line.current_objective()
+	objective_updated.emit(current['title'], current['description'])
+	print("[OBJECTIVES] Loaded '%s' objective line" % id)
