@@ -12,7 +12,8 @@ var hint_text = {
 	"rotate" : "Orbit the camera by [MMB Drag]",
 	"scan":"Send out a Scanner Pulse using [Q]",
 	"guns":"Move the mouse to aim guns. [Click] to shoot",
-	"resources":"Find resources using the Scanner Pulse. Shoot them to gain Resources"
+	"resources":"Find resources using the Scanner Pulse. Shoot them to gain Resources. Press [TAB] to toggle inventory",
+	"building":"Press [B] to toggle Build Mode"
 }
 
 func _ready() -> void:
@@ -22,6 +23,8 @@ func _ready() -> void:
 	hint.font_size = 64
 	Global.game.world_root.add_child(hint)
 	hint.global_position = Global.game.player.primary_base.global_position + Vector3(-5,2,5)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.width = 500
 
 func _auto_advance():
 	await get_tree().create_timer(2).timeout
@@ -53,7 +56,7 @@ func build_nexus():
 func _update_stage(stage):
 	current_stage = stage
 	AudioManager.play_sfx(preload("res://assets/audio/ping_1.mp3"))
-	hint.global_position = Global.game.player.node.global_position + Vector3(1,2,3)
+	hint.global_position = Global.game.player.node.global_position + Vector3(-2,2,-3)
 
 func _process(delta: float) -> void:
 	hint.text = hint_text.get(current_stage,'')
@@ -83,9 +86,12 @@ func _process(delta: float) -> void:
 				_update_stage("armaments")
 		"guns":
 			if Input.is_action_just_pressed("left_click"):
-				Global.game.objectives_director.next_objective()
 				_update_stage("resources")
 		"resources":
 			if Global.game.player.inventory.has_resource('copper', 20) and Global.game.player.inventory.has_resource('iron', 40):
 				Global.game.objectives_director.next_objective()
 				_update_stage("building")
+		"building":
+			if Input.is_action_just_pressed("build_mode"):
+				Global.game.objectives_director.next_objective()
+				_update_stage("nexus")
