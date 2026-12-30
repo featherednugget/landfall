@@ -146,6 +146,10 @@ func _process(_delta:float)->void:
 			world_map_zoom.emit(false)
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
+		if Input.is_action_just_pressed("map"):
+			close_menu.emit()
+			if !Global.game.is_menu_open:
+				Global.update_view_mode(Global.previous_view_mode)
 	elif Global.view_mode == Global.ViewModes.DRONE_MODIFICATION:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		raw_vertical_input = Input.get_axis("attachment_mode_move_down","attachment_mode_move_up")

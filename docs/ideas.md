@@ -1,6 +1,0 @@
-- machine gods
-- rts
-- factories
-- enemies
-- tds
-- 
