@@ -59,12 +59,12 @@ height = 0.4
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(0.25, 0.265, 0.625)
 
-[node name="BasicPlayerGun" type="StaticBody3D" unique_id=1348500323 node_paths=PackedStringArray("horizontal_pivot", "vertical_pivot")]
+[node name="BasicPlayerGun" type="StaticBody3D" unique_id=1348500323 node_paths=PackedStringArray("hp", "vp")]
 collision_layer = 8192
 collision_mask = 0
 script = ExtResource("1_wibhp")
-horizontal_pivot = NodePath("MeshInstance3D")
-vertical_pivot = NodePath("MeshInstance3D/Node3D")
+hp = NodePath("MeshInstance3D")
+vp = NodePath("MeshInstance3D/Node3D")
 attachment_id = &"stock_drone_gun"
 metadata/_custom_type_script = "uid://cbkdhpgtwwtap"
 
