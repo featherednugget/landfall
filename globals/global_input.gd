@@ -75,10 +75,10 @@ func _process(_delta:float)->void:
 	if Global.view_mode == Global.ViewModes.NORMAL:
 		raw_movement_input = Input.get_vector("left", "right", "forward","back")
 		if Input.is_action_just_pressed("attachment_edit_mode"):
-			if Global.game.player.node.global_position.distance_to(Global.game.player.primary_base.global_position) > 10:
-				return
-			toggle_attachment_edit_mode.emit(true)
-			Global.update_view_mode(Global.ViewModes.DRONE_MODIFICATION)
+			if Global.game.player.primary_base:
+				if Global.game.player.node.global_position.distance_to(Global.game.player.primary_base.global_position) <= 10:
+					toggle_attachment_edit_mode.emit(true)
+					Global.update_view_mode(Global.ViewModes.DRONE_MODIFICATION)
 		if Input.is_action_just_pressed("scanner_pulse"):
 			scanner_pulse.emit()
 		if Input.is_action_just_pressed("map"):

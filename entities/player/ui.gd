@@ -32,6 +32,7 @@ class_name PlayerUI
 @onready var _tooltip_label:= $Tooltip/MarginContainer/VBoxContainer/Label
 @onready var _tooltip_content:= $Tooltip/MarginContainer/VBoxContainer/RichTextLabel
 
+@onready var _interaction_prompts:=$InteractionPrompts
 
 var open_menus = Global.game.open_menus
 

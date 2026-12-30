@@ -212,7 +212,6 @@ func get_nearest_node_in_group(group:StringName, _position:Vector3):
 	nodes.sort_custom( func(a,b): return a.global_position.distance_to_squared(_position)<b.global_position.distance_to_squared(_position) )
 	return nodes[0]
 
-
 func _exit_tree() -> void:
 	#Global.game.directors_loaded.disconnect(_on_directors_loaded)
 	Commands.unregister_game_commands()
