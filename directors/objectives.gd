@@ -63,13 +63,22 @@ func _body_entered_objective_area(body):
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')
 
 func next_objective():
+	if !current_objective_line:
+		return
 	var next:Objective = current_objective_line.next_objective()
 	objective_updated.emit(next.title, next.description)
 
 func load_objective_line(id):
 	current_objective_line = load("res://data/objective_lines/%s.res" % id)
+	current_objective_line.completed.connect(completed_objective_line)
 	print("[OBJECTIVES] Loaded '%s' objective line" % id)
 
 func start_objective_line():
+	current_objective_line.start()
 	var current:Objective = current_objective_line.current_objective()
 	objective_updated.emit(current.title, current.description)
+
+func completed_objective_line():
+	current_objective_line.completed.disconnect(completed_objective_line)
+	_objective_script.set_script(null)
+	current_objective_line = null

@@ -1,5 +1,8 @@
 extends Node
 
+func _auto_advance():
+	await get_tree().create_timer(2).timeout
+	Global.game.objectives_director.next_objective()
 
 func salvage_radar():
 	var a = AttachmentRegistry.get_attachment('salvaged_radar')
