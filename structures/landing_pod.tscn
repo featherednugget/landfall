@@ -162,6 +162,6 @@ collision_mask = 2
 shape = SubResource("CylinderShape3D_klosm")
 
 [node name="FogVolume" type="FogVolume" parent="." unique_id=529976138]
-size = Vector3(16, 20, 16)
+size = Vector3(30, 30, 30)
 shape = 2
 material = ExtResource("2_pxf3l")

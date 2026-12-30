@@ -290,7 +290,7 @@ draw_pass_1 = SubResource("BoxMesh_ambiy")
 
 [node name="Attachments" type="Node3D" parent="." unique_id=1577841296]
 script = ExtResource("11_7thud")
-base_visibility_radius = 14.0
+base_visibility_radius = 7.0
 
 [node name="FogVolume" type="FogVolume" parent="Attachments" unique_id=1842622989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
