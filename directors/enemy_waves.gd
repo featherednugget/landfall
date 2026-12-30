@@ -11,6 +11,7 @@ var _enemy_data:EnemyData
 
 var wave_timer := Timer.new()
 @export var wave_wait:float = 90
+var spawning_enemies:=false
 
 func _ready() -> void:
 	Global.game.enemy_wave_director = self
@@ -20,12 +21,13 @@ func _ready() -> void:
 	wave_timer.wait_time = wave_wait
 	wave_timer.timeout.connect(_spawn_wave)
 	add_child(wave_timer)
-	Global.game.directors_loaded.connect(_start_waves)
+	#Global.game.directors_loaded.connect(_start_waves)
 	_enemy_data = EnemyRegistry.get_enemy('testing_enemy')
 
 
 func _start_waves():
-	#_spawn_wave(10, false)
+	_spawn_wave(4, false)
+	spawning_enemies = true
 	wave_timer.start()
 
 func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
@@ -38,7 +40,7 @@ func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
 		wave_size = enemy_count
 	print("Spawing wave #%s with %s enemies" % [wave_number, wave_size])
 	for i in wave_size:
-		var _enemy_spawn_position = Vector3(randi_range(0,10),0,randi_range(0,10))
+		var _enemy_spawn_position = Vector3(randi_range(-10,10),randi_range(5,10),randi_range(-10,10))
 		var e:Enemy = _enemy_data.scene.instantiate()
 		add_child(e)
 		e.global_position = _enemy_spawn_position

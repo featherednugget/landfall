@@ -56,6 +56,9 @@ func _ready()-> void:
 	o_banner.hide()
 	Global.game.objectives_director.connect('objective_updated', _update_objectives)
 
+	_wave_label.text = ''
+	_enemy_label.text = ''
+
 func setup() -> void:
 	## After player
 	Global.game.player.ui = self
@@ -91,8 +94,9 @@ func _process(_delta: float) -> void:
 	cursor.position = get_window().get_mouse_position()
 	if Global.game.player.node:
 		_coordinates_display.text = str(round(Global.game.player.node.global_position))
-	_wave_label.text = "Wave spawns in %s" % int(Global.game.enemy_wave_director.wave_timer.time_left)
-	_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
+	if Global.game.enemy_wave_director.spawning_enemies:
+		_wave_label.text = "Wave spawns in %s" % int(Global.game.enemy_wave_director.wave_timer.time_left)
+		_enemy_label.text = "%s Enemies Remaining" % get_tree().get_node_count_in_group('enemy')
 	if _tooltip.visible:
 		_tooltip.position = get_viewport().get_mouse_position()
 

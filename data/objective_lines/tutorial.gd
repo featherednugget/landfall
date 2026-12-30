@@ -6,3 +6,4 @@ func _salvaged_vessel():
 	if a:
 		Global.game.player.attachments.append(a)
 		Global.game.update_attachments.emit()
+	Global.game.enemy_wave_director._start_waves()
