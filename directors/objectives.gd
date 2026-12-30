@@ -17,17 +17,25 @@ enum ObjectiveTypes {
 	DESTROY
 }
 
+var _objective_script:Node
+
 func _ready() -> void:
 	priority = 0
 	Global.game.objectives_director = self
 	Global.game.player_loaded.connect(_on_player_load)
 	
 func run():
+	load_objective_line('tutorial')
+	var n:Node = Node.new()
+	n.set_script(current_objective_line._objective_script)
+	add_child(n)
+	_objective_script = n
+	current_objective_line.objective_script = n
 	#_generate_objective(ObjectiveTypes.REACH)
-	pass
+	
 
 func _on_player_load():
-	load_objective_line('tutorial')
+	start_objective_line()
 	#objective_updated.emit(current_objective['title'],current_objective['description'])
 	Global.game.player_loaded.disconnect(_on_player_load)
 
@@ -55,11 +63,13 @@ func _body_entered_objective_area(body):
 		objective_updated.emit('Nothing', 'You find nothing... (you\'ve finished the game)')
 
 func next_objective():
-	var next = current_objective_line.next_objective()
-	objective_updated.emit(next['title'], next['description'])
+	var next:Objective = current_objective_line.next_objective()
+	objective_updated.emit(next.title, next.description)
 
 func load_objective_line(id):
 	current_objective_line = load("res://data/objective_lines/%s.res" % id)
-	var current = current_objective_line.current_objective()
-	objective_updated.emit(current['title'], current['description'])
 	print("[OBJECTIVES] Loaded '%s' objective line" % id)
+
+func start_objective_line():
+	var current:Objective = current_objective_line.current_objective()
+	objective_updated.emit(current.title, current.description)

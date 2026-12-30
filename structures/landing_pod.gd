@@ -3,7 +3,7 @@ extends StaticBody3D
 @export var interaction_area:Area3D
 
 var _player_in_range := false
-var _salvage_time = 5.0
+var _salvage_time = 2.0
 var _current_salvage_time = 0.0
 
 # Called when the node enters the scene tree for the first time.
