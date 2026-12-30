@@ -20,12 +20,17 @@ radius = 0.48
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gx6sm"]
 disable_fog = true
+albedo_color = Color(0.71272427, 0.7127243, 0.71272427, 1)
 stencil_flags = 2
 stencil_color = Color(1, 0, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_qiwj3"]
 material = SubResource("StandardMaterial3D_gx6sm")
 size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_afbqv"]
+material = SubResource("StandardMaterial3D_gx6sm")
+size = Vector3(0.87, 0.417, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bls4j"]
 albedo_color = Color(1, 0.49803922, 0, 1)
@@ -37,8 +42,38 @@ emission_energy_multiplier = 3.32
 material = SubResource("StandardMaterial3D_bls4j")
 size = Vector3(2, 2.7, 0.09)
 
+[sub_resource type="BoxMesh" id="BoxMesh_gx6sm"]
+material = SubResource("StandardMaterial3D_gx6sm")
+size = Vector3(0.2320874, 0.31128126, 0.18981934)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_afbqv"]
+disable_fog = true
+stencil_flags = 2
+stencil_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yqrof"]
+material = SubResource("StandardMaterial3D_afbqv")
+size = Vector3(1.09, 0.385, 0.835)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambiy"]
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 8.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
+material = SubResource("StandardMaterial3D_ambiy")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.07
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_afbqv"]
+material = SubResource("StandardMaterial3D_ambiy")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.07
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(1.1, 1.1, 1.1)
+size = Vector3(1.1, 1.1, 1.5108398)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bectd"]
 render_priority = 0
@@ -130,9 +165,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 layers = 2
 mesh = SubResource("BoxMesh_qiwj3")
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Model" unique_id=224691449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45825195, 0.38011277)
+layers = 2
+mesh = SubResource("BoxMesh_afbqv")
+
 [node name="MinimapPointer" type="MeshInstance3D" parent="Model" unique_id=1582024240]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 40, 0)
-layers = 2
+layers = 512
 cast_shadow = 0
 ignore_occlusion_culling = true
 gi_mode = 0
@@ -140,6 +180,63 @@ mesh = SubResource("PrismMesh_klosm")
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Model" unique_id=1972512974]
 remote_path = NodePath("../../Attachments/Weapons")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Model" unique_id=354851241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31895632, 0.5128501, -0.52459675)
+layers = 2
+mesh = SubResource("BoxMesh_gx6sm")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Model" unique_id=1599992456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+layers = 2
+mesh = SubResource("BoxMesh_yqrof")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Model" unique_id=89254543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.319, 0.513, -0.525)
+layers = 2
+mesh = SubResource("BoxMesh_gx6sm")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Model" unique_id=1699785370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.513, -0.525)
+layers = 2
+mesh = SubResource("BoxMesh_gx6sm")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Model" unique_id=273109332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32674253, 0.26030517, -0.34016642)
+layers = 2
+mesh = SubResource("CylinderMesh_klosm")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Model" unique_id=1048177713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.327, 0.26, -0.34)
+layers = 2
+mesh = SubResource("CylinderMesh_klosm")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Model" unique_id=1124195557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.36520544)
+layers = 2
+mesh = SubResource("CylinderMesh_afbqv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Model" unique_id=1336942358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09636025, 0.38601077)
+layers = 2
+light_color = Color(0, 1, 1, 1)
+shadow_enabled = true
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Model" unique_id=956753128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30975345, 0.09636025, -0.35719466)
+layers = 2
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.25
+shadow_enabled = true
+omni_range = 3.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Model" unique_id=1345095095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.096, -0.357)
+layers = 2
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.25
+shadow_enabled = true
+omni_range = 3.0
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
@@ -154,7 +251,7 @@ health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://b7pv018jrri6x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=526475364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.12846684)
 shape = SubResource("BoxShape3D_klosm")
 
 [node name="Interact" type="Node3D" parent="." unique_id=1464948222 node_paths=PackedStringArray("marker", "grid_overlay", "scanner_pulse")]
@@ -201,14 +298,14 @@ material = SubResource("FogMaterial_klosm")
 [node name="Weapons" type="Node3D" parent="Attachments" unique_id=818045917]
 
 [node name="Marker3D" type="Marker3D" parent="Attachments/Weapons" unique_id=1804273981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 0.75, -0.125)
 script = ExtResource("8_afbqv")
 metadata/_custom_type_script = "uid://c878mqqy3rbcv"
 
 [node name="BasicPlayerGun" parent="Attachments/Weapons/Marker3D" unique_id=6328708 instance=ExtResource("7_j3ovn")]
 
 [node name="AttachmentMarker" type="Marker3D" parent="Attachments/Weapons" unique_id=222497847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.75, -0.125)
 script = ExtResource("8_afbqv")
 metadata/_custom_type_script = "uid://c878mqqy3rbcv"
 
