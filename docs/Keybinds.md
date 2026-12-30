@@ -4,14 +4,6 @@ These can be viewed in the Game settings, under the Keybinds tab.
 
 ## Universal Keybinds
 
-<style>
-.tg{border-collapse:collapse}
-.tg td{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;text-align:left;
-  vertical-align:top;word-break:normal}
-.tg th{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;
-  text-align:left;vertical-align:top;word-break:normal}
-.tg .tg-4z8m{background-color:#000000;color:#ffffff;font-weight:bold}
-</style>
 <table class="tg"><thead>
   <tr>
     <th class="tg-4z8m">Action</th>
@@ -59,14 +51,6 @@ These can be viewed in the Game settings, under the Keybinds tab.
 
 ## Normal Mode keybinds
 
-<style>
-.tg{border-collapse:collapse}
-.tg td{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;text-align:left;
-  vertical-align:top;word-break:normal}
-.tg th{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;
-  text-align:left;vertical-align:top;word-break:normal}
-.tg .tg-4z8m{background-color:#000000;color:#ffffff;font-weight:bold}
-</style>
 <table class="tg"><thead>
   <tr>
     <th class="tg-4z8m">Action</th>
@@ -98,14 +82,6 @@ These can be viewed in the Game settings, under the Keybinds tab.
 
 ## Build Mode keybinds
 
-<style>
-.tg{border-collapse:collapse}
-.tg td{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;text-align:left;
-  vertical-align:top;word-break:normal}
-.tg th{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;
-  text-align:left;vertical-align:top;word-break:normal}
-.tg .tg-4z8m{background-color:#000000;color:#ffffff;font-weight:bold}
-</style>
 <table class="tg"><thead>
   <tr>
     <th class="tg-4z8m">Action</th>
@@ -129,14 +105,6 @@ These can be viewed in the Game settings, under the Keybinds tab.
 
 ## Attachment Edit Mode Keybinds
 
-<style>
-.tg{border-collapse:collapse}
-.tg td{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;text-align:left;
-  vertical-align:top;word-break:normal}
-.tg th{border:1px solid black;font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;
-  text-align:left;vertical-align:top;word-break:normal}
-.tg .tg-4z8m{background-color:#000000;color:#ffffff;font-weight:bold}
-</style>
 <table class="tg"><thead>
   <tr>
     <th class="tg-4z8m">Action</th>
