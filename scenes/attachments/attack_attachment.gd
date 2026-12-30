@@ -41,6 +41,8 @@ func _physics_process(_delta: float) -> void:
 			#hp.transform.basis.y = hp.transform.basis.y.slerp(hp_transform.basis.y, _delta*rotation_speed)
 
 			var direction = target_coords.direction_to(vp.global_position)
+			direction = global_basis.inverse() *direction
+			direction = direction.normalized()
 			# toa
 			var target_yaw = atan2(direction.x,direction.z)
 			hp.rotation.y = lerp_angle(hp.rotation.y, target_yaw, _delta*rotation_speed)
