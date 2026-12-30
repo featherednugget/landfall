@@ -69,12 +69,13 @@ material = SubResource("StandardMaterial3D_qpitc")
 inner_radius = 2.015
 outer_radius = 3.385
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
-size = Vector3(7, 6, 7)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pxf3l"]
+height = 10.0
+radius = 3.895
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
 height = 10.0
-radius = 8.0
+radius = 5.0
 
 [node name="LandingPod" type="StaticBody3D" unique_id=920818785 node_paths=PackedStringArray("interaction_area")]
 collision_layer = 8
@@ -152,7 +153,7 @@ shadow_enabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=539038775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shape = SubResource("BoxShape3D_klosm")
+shape = SubResource("CylinderShape3D_pxf3l")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=225619255]
 collision_layer = 0
@@ -165,3 +166,13 @@ shape = SubResource("CylinderShape3D_klosm")
 size = Vector3(30, 30, 30)
 shape = 2
 material = ExtResource("2_pxf3l")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=108434049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5204334, 2, 5.2446413)
+billboard = 1
+no_depth_test = true
+text = "Use [WASD] to move arounf"
+font_size = 64
+
+[node name="PSpawnMarker" type="Marker3D" parent="." unique_id=738507524 groups=["player_spawn_marker"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
