@@ -6,5 +6,5 @@ var hitbox_component:HitboxComponent
 var inventory : Inventory
 var node: Player
 var ui:PlayerUI
-var primary_base:Nexus
+var primary_base#:Nexus
 var attachments:Array[AttachmentData] = []
