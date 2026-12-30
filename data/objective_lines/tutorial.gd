@@ -11,7 +11,7 @@ func salvage_radar():
 		Global.game.update_attachments.emit()
 
 func salvage_guns():
-	pass
+	Global.game.player.attachment_manager.recieve_stock_guns()
 
 func build_nexus():
 	var lp = Global.game.player.primary_base

@@ -16,6 +16,15 @@ func _ready() -> void:
 		update.call()
 	Global.game.update_attachments.connect(update_attachments)
 	update_attachments()
+	Global.game.player.attachment_manager = self
+
+func recieve_stock_guns():
+	var g = preload("res://scenes/attachments/basic_player_gun.tscn").instantiate()
+	$Weapons/AttachmentMarker.add_child(g)
+	var h = preload("res://scenes/attachments/basic_player_gun.tscn").instantiate()
+	$Weapons/AttachmentMarker2.add_child(h)
+
+
 
 func update_attachments():
 	var _seen_properties = []

@@ -8,3 +8,4 @@ var node: Player
 var ui:PlayerUI
 var primary_base#:Nexus
 var attachments:Array[AttachmentData] = []
+var attachment_manager:PlayerAttachments

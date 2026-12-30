@@ -11,8 +11,8 @@ func _on_destroy(attack:Attack):
 	AudioManager.play_sfx(preload("res://assets/audio/impact_1.ogg"))
 	print("Player killed by a %s attack from %s" % [attack.DAMAGE_TYPES.keys()[attack.damage_type], attack.origin])
 	$GPUParticles3D.emitting = true
-	$CollisionShape3D.set_deferred("disabled", true)
 	self.set_physics_process(false)
+	$CollisionShape3D.set_deferred("disabled", true)
 	$Model.hide()
 	
 	await $GPUParticles3D.finished
