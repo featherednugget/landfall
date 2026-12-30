@@ -35,14 +35,15 @@ func run():
 	
 	Global.game.player_base_position = spawn_coordinates
 	_spawn_coordinates = spawn_coordinates
-	
-func spawn_player():	
+
 	print('spawning player %s' % get_instance_id())
 	var sb = starter_base.instantiate()
 	Global.game.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates
 	sb.rotate_y(PI/2 * randi_range(0,3))
-	
+
+
+func spawn_player():		
 	var player = load("res://entities/player/player.tscn").instantiate()
 	Global.game.world_root.add_child(player)
 	var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()

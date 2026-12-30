@@ -43,7 +43,7 @@ func _ready()-> void:
 	GlobalInput.add_interaction_prompt.connect(_add_interaction_prompt)
 	GlobalInput.remove_interaction_prompt.connect(_remove_interaction_prompt)
 	
-	#Global.game.player_loaded.connect(player_setup)
+	Global.game.player_loaded.connect(player_setup)
 	
 	GlobalInput.show_cursor.connect(cursor.show)
 	GlobalInput.hide_cursor.connect(cursor.hide)
@@ -85,7 +85,9 @@ func setup() -> void:
 	GlobalInput.show_tooltip.connect(_tooltip.show)
 	GlobalInput.hide_tooltip.connect(_tooltip.hide)
 	_tooltip.hide()
+	
 
+func player_setup():
 	Global.game.player.health_component.damaged.connect(_on_damage)
 	_health_bar.max_value = Global.game.player.health_component.max_health
 	_health_bar.value = Global.game.player.health_component.health
