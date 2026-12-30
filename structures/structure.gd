@@ -112,6 +112,7 @@ func build(delta:float)->bool:
 		_built = true
 		print('finished building %s' % name)
 		_structure_ready()
+		#Global.game.built_structure.emit(self)
 		return true
 	var build_progress =  _current_build_time/build_time
 	set_all_som_sp(0,'dissolve_value',build_progress)

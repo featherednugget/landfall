@@ -24,7 +24,7 @@ func _ready() -> void:
 	Global.game.world_root.add_child(hint)
 	hint.global_position = Global.game.player.primary_base.global_position + Vector3(-5,2,5)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint.width = 500
+	hint.width = 1024
 
 func _auto_advance():
 	await get_tree().create_timer(2).timeout

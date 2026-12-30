@@ -2,13 +2,13 @@ extends Node
 
 func register_game_commands():
 	LimboConsole.register_command( _give_player, "give", "Give the player a resource/attachment")
+	var give_list = []
 	var resource_list := ResourceRegistry.list_resources()
-	LimboConsole.add_argument_autocomplete_source("give", 0,
-		func(): return resource_list.map(func(resource):return "resource:%s"%resource.id)
-	)
+	give_list.append_array(resource_list.map(func(resource):return "resource:%s"%resource.id))
 	var attachment_list := AttachmentRegistry.list_attachments()
+	give_list.append_array(attachment_list.map(func(attachment):return "attachment:%s"%attachment.id))
 	LimboConsole.add_argument_autocomplete_source("give", 0,
-		func(): return attachment_list.map(func(attachment):return "attachment:%s"%attachment.id)
+		func(): return give_list
 	)
 	
 	LimboConsole.register_command(_change_insta_build, "cheats instant_build", "Bypass the build time")

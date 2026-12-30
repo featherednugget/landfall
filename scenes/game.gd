@@ -29,6 +29,8 @@ var world_ground_rid:RID
 ## Production
 var production_director: ProductionDirector
 
+signal built_structure(structure_id:String)
+
 ## Objectives
 var current_stage:int = 0
 @warning_ignore("unused_signal")
