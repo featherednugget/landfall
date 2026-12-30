@@ -36,6 +36,8 @@ class_name PlayerUI
 
 var open_menus = Global.game.open_menus
 
+var interaction_prompt_registry = {}
+
 func setup() -> void:
 	Global.game.player.ui = self
 	
@@ -72,6 +74,10 @@ func setup() -> void:
 	GlobalInput.show_tooltip.connect(_tooltip.show)
 	GlobalInput.hide_tooltip.connect(_tooltip.hide)
 	_tooltip.hide()
+	
+	GlobalInput.add_interaction_prompt.connect(_add_interaction_prompt)
+	GlobalInput.remove_interaction_prompt.connect(_remove_interaction_prompt)
+	
 	
 func _ready() -> void:
 	Global.game.player_loaded.connect(player_setup)
@@ -154,3 +160,15 @@ func _open_world_map():
 func _update_tooltip(label, content):
 	_tooltip_label.text = label
 	_tooltip_content.parse_bbcode(content)
+
+func _add_interaction_prompt(source, content:String):
+	var prompt = Label.new()
+	prompt.text = content
+	interaction_prompt_registry.set(source, prompt)
+	_interaction_prompts.add_child(prompt)
+	
+func _remove_interaction_prompt(source):
+	var prompt = interaction_prompt_registry.get(source)
+	if prompt:
+		prompt.queue_free()
+		interaction_prompt_registry.erase(source)

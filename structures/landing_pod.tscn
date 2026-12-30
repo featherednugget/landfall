@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://wgxufy7qs1ap"]
 
+[ext_resource type="Script" uid="uid://ckn2ph1l0f1wp" path="res://structures/landing_pod.gd" id="1_k81b7"]
+
 [sub_resource type="Gradient" id="Gradient_o4wft"]
 colors = PackedColorArray(0.34407577, 0.34407574, 0.34407574, 1, 0.16719472, 0.16719472, 0.16719472, 1)
 
@@ -69,9 +71,15 @@ outer_radius = 3.385
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(7, 6, 7)
 
-[node name="LandingPod" type="StaticBody3D" unique_id=920818785]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_klosm"]
+height = 10.0
+radius = 8.0
+
+[node name="LandingPod" type="StaticBody3D" unique_id=920818785 node_paths=PackedStringArray("interaction_area")]
 collision_layer = 8
 collision_mask = 0
+script = ExtResource("1_k81b7")
+interaction_area = NodePath("Area3D")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=2127556914]
 transform = Transform3D(0.86602545, 0.50000006, 0, -0.50000006, 0.86602545, 0, 0, 0, 1, 0, 0, 0)
@@ -144,3 +152,10 @@ shadow_enabled = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=539038775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_klosm")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=225619255]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1817801241]
+shape = SubResource("CylinderShape3D_klosm")
