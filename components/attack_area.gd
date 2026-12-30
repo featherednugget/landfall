@@ -28,7 +28,7 @@ func _on_body_enter(body):
 	if body is Player:
 		target = body
 	elif !target:
-		if (body is Structure and body.is_in_group("player_structures")):
+		if (body is Structure and body.is_in_group("player_structures")) or body is Nexus:
 			target = body
 	update_target.emit(target)
 
