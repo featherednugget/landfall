@@ -23,9 +23,15 @@ enum ObjectiveTypes {
 func _ready() -> void:
 	priority = 0
 	Global.game.objectives_director = self
+	Global.game.player_loaded.connect(_on_player_load)
 	
 func run():
-	_generate_objective(ObjectiveTypes.REACH)
+	#_generate_objective(ObjectiveTypes.REACH)
+	pass
+func _on_player_load():
+	print('[OBJECTIVES] Loaded')
+	objective_updated.emit(current_objective['title'],current_objective['description'])
+	Global.game.player_loaded.disconnect(_on_player_load)
 
 
 func _generate_objective(type:ObjectiveTypes):

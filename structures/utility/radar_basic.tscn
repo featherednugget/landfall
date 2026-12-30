@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3m35qryxekdk" path="res://structures/utility/radar_basic.gd" id="1_fo7cg"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_m8q6k"]
+[ext_resource type="Material" uid="uid://diepp30noecwv" path="res://assets/materials/half_fog_of_war.tres" id="4_fo7cg"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_u8trp"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_gkbyb"]
 
@@ -9,10 +10,6 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_klosm"]
 size = Vector3(1, 1, 0.5)
-
-[sub_resource type="FogMaterial" id="FogMaterial_fo7cg"]
-density = -0.855
-albedo = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo7cg"]
 
@@ -61,7 +58,7 @@ shape = SubResource("BoxShape3D_klosm")
 [node name="HalfFog" type="FogVolume" parent="." unique_id=1621172435]
 size = Vector3(30, 40, 30)
 shape = 2
-material = SubResource("FogMaterial_fo7cg")
+material = ExtResource("4_fo7cg")
 
 [node name="NoFog" type="FogVolume" parent="." unique_id=1830271404]
 size = Vector3(0, 40, 0)

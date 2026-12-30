@@ -38,12 +38,16 @@ var open_menus = Global.game.open_menus
 
 var interaction_prompt_registry = {}
 
-func setup() -> void:
-	Global.game.player.ui = self
+func _ready()-> void:
+	## On scene instantiate
+	GlobalInput.add_interaction_prompt.connect(_add_interaction_prompt)
+	GlobalInput.remove_interaction_prompt.connect(_remove_interaction_prompt)
 	
-	pause_menu.hide()
-	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
+	#Global.game.player_loaded.connect(player_setup)
 	
+	GlobalInput.show_cursor.connect(cursor.show)
+	GlobalInput.hide_cursor.connect(cursor.hide)
+
 	_continue_btn.connect('pressed', _toggle_pause_menu)
 	_settings_btn.connect('pressed', _open_settings)
 	_database_btn.connect('pressed', _open_database)
@@ -51,6 +55,14 @@ func setup() -> void:
 	_desktop_btn.connect('pressed', _exit_to_desktop)
 	o_banner.hide()
 	Global.game.objectives_director.connect('objective_updated', _update_objectives)
+
+func setup() -> void:
+	## After player
+	Global.game.player.ui = self
+	
+	pause_menu.hide()
+	GlobalInput.connect('toggle_pause_menu', _toggle_pause_menu)
+	
 	
 	_build_menu.hide()
 	GlobalInput.connect('toggle_build_mode', _toggle_build_menu)
@@ -66,23 +78,11 @@ func setup() -> void:
 	
 	GlobalInput.open_map.connect(_open_world_map)
 	
-	
-	GlobalInput.show_cursor.connect(cursor.show)
-	GlobalInput.hide_cursor.connect(cursor.hide)
-	
 	GlobalInput.update_tooltip.connect(_update_tooltip)
 	GlobalInput.show_tooltip.connect(_tooltip.show)
 	GlobalInput.hide_tooltip.connect(_tooltip.hide)
 	_tooltip.hide()
-	
-	GlobalInput.add_interaction_prompt.connect(_add_interaction_prompt)
-	GlobalInput.remove_interaction_prompt.connect(_remove_interaction_prompt)
-	
-	
-func _ready() -> void:
-	Global.game.player_loaded.connect(player_setup)
 
-func player_setup():
 	Global.game.player.health_component.damaged.connect(_on_damage)
 	_health_bar.max_value = Global.game.player.health_component.max_health
 	_health_bar.value = Global.game.player.health_component.health
@@ -133,6 +133,7 @@ func _toggle_player_inventory(open:bool):
 	
 
 func _update_objectives(title:String, desc: String):
+	print('[OBJECTIVE] Recieved "%s":"%s"'%[title, desc])
 	o_title.text = title
 	o_desc.text = desc
 	o_banner.show()

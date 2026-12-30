@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wgxufy7qs1ap"]
 
 [ext_resource type="Script" uid="uid://ckn2ph1l0f1wp" path="res://structures/landing_pod.gd" id="1_k81b7"]
+[ext_resource type="Material" uid="uid://diepp30noecwv" path="res://assets/materials/half_fog_of_war.tres" id="2_pxf3l"]
 
 [sub_resource type="Gradient" id="Gradient_o4wft"]
 colors = PackedColorArray(0.34407577, 0.34407574, 0.34407574, 1, 0.16719472, 0.16719472, 0.16719472, 1)
@@ -159,3 +160,8 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1817801241]
 shape = SubResource("CylinderShape3D_klosm")
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=529976138]
+size = Vector3(16, 20, 16)
+shape = 2
+material = ExtResource("2_pxf3l")
