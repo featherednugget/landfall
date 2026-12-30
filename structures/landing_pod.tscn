@@ -167,12 +167,5 @@ size = Vector3(30, 30, 30)
 shape = 2
 material = ExtResource("2_pxf3l")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=108434049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5204334, 2, 5.2446413)
-billboard = 1
-no_depth_test = true
-text = "Use [WASD] to move arounf"
-font_size = 64
-
 [node name="PSpawnMarker" type="Marker3D" parent="." unique_id=738507524 groups=["player_spawn_marker"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)

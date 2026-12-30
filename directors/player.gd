@@ -49,7 +49,7 @@ func spawn_player():
 	var sm = get_tree().get_first_node_in_group('player_spawn_marker')
 	if sm:
 		Global.game.world_root.add_child(player)
-		player.global_position = sm.global_position
+		player.global_transform = sm.global_transform
 	else:
 		var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
 		var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
