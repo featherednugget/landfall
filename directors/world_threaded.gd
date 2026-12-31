@@ -50,17 +50,19 @@ var feature_list = []
 var feature_weights = []
 
 var resources = {
-	"res://scenes/deposits/small_iron_ore.tscn" : 1.0,
-	"res://scenes/deposits/small_copper_ore.tscn" : 0.9,
-	"res://scenes/deposits/large_copper_ore.tscn" : 0.1,
-	"res://scenes/deposits/small_coal_deposit.tscn" : 0.6,
-	"res://scenes/deposits/small_quartz_crystal.tscn" : 0.8
+	"res://scenes/deposits/small_iron_ore.tscn" : 90,
+	"res://scenes/deposits/small_copper_ore.tscn" : 85,
+	"res://scenes/deposits/small_quartz_crystal.tscn" : 80,
+	"res://scenes/deposits/small_coal_deposit.tscn" : 60,
+	#"res://scenes/deposits/large_copper_ore.tscn" : 10,
 }
 var resource_count:=20 # per chunk
 var resource_list = []
 var resource_weights = []
+var total_resource_weights :float =0.0
 
-var resource_noise:=FastNoiseLite.new()
+var resource_placement_noise:=FastNoiseLite.new()
+var resource_type_noise:=FastNoiseLite.new()
 
 var nav_region := NavigationRegion3D.new()
 
@@ -83,6 +85,17 @@ func _ready() -> void:
 		resource_list.append(load(resource_path))
 	resource_weights = resources.values()
 	
+	for rw in resources.values():
+		total_resource_weights += rw
+	print("[WORLD] Total resource weights : %s" % total_resource_weights)
+
+	var c = 0.0
+	var r_names = resources.keys()
+	print("[WORLD] Resource keys | weights | cumulative")
+	for i in resources.size():
+		c += resource_weights[i]
+		print("		%s | %s | %s" % [r_names[i], resource_weights[i],c])
+
 	Global.game.world_director = self
 	nav_region.navigation_mesh = nav_mesh
 	add_child(nav_region)
@@ -92,11 +105,17 @@ func run()->void:
 	height_noise.seed = Global.game.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
-	resource_noise.seed = Global.game.resource_seed
-	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_noise.frequency = 0.09
+	resource_placement_noise.seed = Global.game.resource_seed
+	resource_placement_noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	resource_placement_noise.frequency = 0.09
 	
-		
+	resource_type_noise.seed = Global.game.resource_seed
+	resource_type_noise.noise_type = FastNoiseLite.TYPE_CELLULAR
+	resource_type_noise.fractal_type = FastNoiseLite.FRACTAL_NONE
+	resource_type_noise.cellular_return_type =FastNoiseLite.RETURN_CELL_VALUE
+	resource_type_noise.domain_warp_enabled = true
+	resource_type_noise.frequency = 0.1
+	
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
 	_chunk_bounds.mesh.size = Vector3(chunk_side_length, 100,chunk_side_length)
@@ -114,6 +133,7 @@ func run()->void:
 	ground_plane.add_child(ground_shape)
 	nav_region.add_child(ground_plane)
 	Global.game.world_ground_rid = ground_plane.get_rid()
+	
 	
 	await finished_rendering_chunks
 
@@ -162,7 +182,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		vertex.y = height_value * height_scale
 		vertices[i] = vertex
 		
-		var resource_threshold = resource_noise.get_noise_2d(pos_x, pos_z)
+		var resource_threshold = resource_placement_noise.get_noise_2d(pos_x, pos_z)
 		var _seed = Global.game.resource_seed + (str(pos_x)+str(pos_z)).hash()
 		seed(_seed)
 		if resource_threshold >= 0.25:
@@ -170,15 +190,21 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 			if exp(-r*2) <= resource_threshold:
 				#print("[WORLD] Resource at %s" % vertex)
 				seed(_seed)
-				#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
-				var resource = MeshInstance3D.new()
-				resource.mesh = BoxMesh.new()
-				chunk.call_deferred("add_child", resource)
-				
-				resource.position = vertex
-				seed(_seed)
-				resource.rotation.y = PI/2 * randi_range(0,3)
-	
+				var r_type = (resource_type_noise.get_noise_2d(pos_x, pos_z)+1)/2 * total_resource_weights
+				var cumulative = 0.0
+				for j in resource_list.size():
+					cumulative += resource_weights[j]
+					if r_type < cumulative:
+						#print(r_type," | ", cumulative)
+						var resource = resource_list[j].instantiate()
+						#var resource = MeshInstance3D.new()
+						#resource.mesh = BoxMesh.new()
+						chunk.call_deferred("add_child", resource)
+						
+						resource.position = vertex
+						seed(_seed)
+						resource.rotation.y = PI/2 * randi_range(0,3)
+						break
 	
 	mesh_data[Mesh.ARRAY_VERTEX] = vertices
 	
