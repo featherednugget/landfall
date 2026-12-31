@@ -26,7 +26,7 @@ var world_radius = 2
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
 
-@export var subdivides: int = 20
+@export var subdivides: int = 100
 
 @export var nav_mesh := NavigationMesh.new()
 
@@ -94,7 +94,7 @@ func run()->void:
 	
 	resource_noise.seed = Global.game.resource_seed
 	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_noise.frequency = 0.0051
+	resource_noise.frequency = 0.001
 	
 		
 	_chunk_bounds = MeshInstance3D.new()
@@ -167,9 +167,11 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		seed(_seed)
 		var r = randf()
 		if r <= resource_value:
-			print("[WORLD] Resource at %s" % vertex)
+			#print("[WORLD] Resource at %s" % vertex)
 			seed(_seed)
-			var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+			#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+			var resource = MeshInstance3D.new()
+			resource.mesh = BoxMesh.new()
 			chunk.call_deferred("add_child", resource)
 			
 			resource.position = vertex
