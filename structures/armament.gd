@@ -22,7 +22,7 @@ func _structure_ready() -> void:
 	find_closest_target()
 	attack_origin_group = str(self)+"_attack_origin"
 	print("t %s" % attack_origin_group)
-	_rotation_error = deg_to_rad(rotation_error)
+	_rotation_error = deg_to_rad(rotation_error)/2
 
 func find_closest_target():
 	var new_targets = attack_range.get_overlapping_bodies()
