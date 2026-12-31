@@ -36,11 +36,11 @@ func _ready():
 
 	if !origin:
 		origin = Global.game.player.node
-	attack_group=str(origin)+"_attack_origin"
-	add_to_group(attack_group)
+
+	add_to_group(str(origin)+"_attack_origin")
 
 func _attack():
-	if cooldown_timer.time_left == 0.0:
+	if cooldown_timer.is_stopped():
 		#print('attack')
 		for i in volley:
 			if audio_stream:

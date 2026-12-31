@@ -68,7 +68,7 @@ collision_mask = 0
 script = ExtResource("1_yy2m0")
 turret = NodePath("Node3D2")
 attack_range = NodePath("ToFree/Area3D")
-rotation_speed = 10.0
+rotation_speed = 4.6899999999999995
 rotation_error = 10.0
 hp = NodePath("Node3D2/MeshInstance3D")
 vp = NodePath("Node3D2/MeshInstance3D/MeshInstance3D3")
@@ -154,6 +154,16 @@ mesh = SubResource("BoxMesh_x76xg")
 script = ExtResource("8_x76xg")
 metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
+[node name="AttackOrigin" type="Marker3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=165880409 node_paths=PackedStringArray("origin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.062)
+script = ExtResource("7_x76xg")
+bullet = ExtResource("6_qqrwq")
+volley = 2
+cooldown = 0.8
+collision_mask = 21
+origin = NodePath("../../../..")
+metadata/_custom_type_script = "uid://del2pjlymsyqs"
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=863220304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.11167705)
 mesh = SubResource("BoxMesh_klosm")
@@ -165,15 +175,6 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("CylinderMesh_klosm")
 script = ExtResource("8_x76xg")
 metadata/_custom_type_script = "uid://dp088w3dci2pk"
-
-[node name="AttackOrigin" type="Marker3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3/MeshInstance3D/MeshInstance3D" unique_id=165880409 node_paths=PackedStringArray("origin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45599514, 0)
-script = ExtResource("7_x76xg")
-bullet = ExtResource("6_qqrwq")
-volley = 2
-collision_mask = 21
-origin = NodePath("../../../../../..")
-metadata/_custom_type_script = "uid://del2pjlymsyqs"
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=1916254472]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)

@@ -22,6 +22,7 @@ func _structure_ready() -> void:
 	attack_range.body_exited.connect(_on_body_exit)
 	find_closest_target()
 	attack_origin_group = str(self)+"_attack_origin"
+	print("t %s" % attack_origin_group)
 	_rotation_error = deg_to_rad(rotation_error)
 
 func find_closest_target():
@@ -45,10 +46,8 @@ func _process(_delta: float) -> void:
 		var target_pitch = atan2(direction.y,h_dist)
 		vp.rotation.x = lerp_angle(vp.rotation.x, target_pitch, _delta*rotation_speed)
 		
-		
 		if abs(hp.rotation.y - target_yaw) <= _rotation_error:
 			if abs(vp.rotation.x - target_pitch) <= _rotation_error:
-				#print("in sight")
 				get_tree().call_group(attack_origin_group,"_attack")
 		
 
