@@ -40,16 +40,42 @@ height = 0.11
 [sub_resource type="BoxMesh" id="BoxMesh_81s6i"]
 size = Vector3(0.073, 0.347, 0.377)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81s6i"]
+albedo_color = Color(0.66304004, 0.66304, 0.66304, 1)
+metallic = 0.51
+roughness = 0.8
+
 [sub_resource type="BoxMesh" id="BoxMesh_k38vh"]
+material = SubResource("StandardMaterial3D_81s6i")
 size = Vector3(0.29, 0.24, 0.596)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5a6sp"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_w0swk"]
+material = SubResource("StandardMaterial3D_5a6sp")
 size = Vector3(0.2, 0.275, 0.561)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hixoc"]
+albedo_color = Color(0.31431612, 0.31431612, 0.3143161, 1)
+metallic = 0.9
+metallic_specular = 1.0
+roughness = 0.6
+
 [sub_resource type="BoxMesh" id="BoxMesh_hixoc"]
+material = SubResource("StandardMaterial3D_hixoc")
 size = Vector3(0.1164093, 0.10748291, 0.6248779)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k38vh"]
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_klosm"]
+material = SubResource("StandardMaterial3D_k38vh")
+size = Vector3(0.11, 0.45, 0.015)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x76xg"]
+metallic = 1.0
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_8pnah"]
 material = SubResource("StandardMaterial3D_x76xg")
@@ -101,7 +127,7 @@ material = ExtResource("4_81s6i")
 [node name="Node3D" type="Node3D" parent="." unique_id=652292934]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1146657236]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.25, 0.24937743)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.25, 0.235)
 mesh = SubResource("PrismMesh_ambiy")
 script = ExtResource("8_hixoc")
 metadata/_custom_type_script = "uid://dp088w3dci2pk"
@@ -167,6 +193,12 @@ metadata/_custom_type_script = "uid://dp088w3dci2pk"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3/MeshInstance3D" unique_id=1010633261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.328)
 mesh = SubResource("BoxMesh_hixoc")
+script = ExtResource("8_hixoc")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
+
+[node name="StructureMesh" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3/MeshInstance3D" unique_id=403074110]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.14592749, 0)
+mesh = SubResource("PrismMesh_klosm")
 script = ExtResource("8_hixoc")
 metadata/_custom_type_script = "uid://dp088w3dci2pk"
 

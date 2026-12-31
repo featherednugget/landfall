@@ -15,6 +15,7 @@
 size = Vector3(1, 1, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr7do"]
+albedo_color = Color(0.684259, 0.68425906, 0.68425906, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_j8hhg"]
 material = SubResource("StandardMaterial3D_jr7do")
@@ -35,26 +36,48 @@ material = SubResource("ShaderMaterial_hjf8p")
 size = Vector2(28, 28)
 orientation = 1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvosj"]
+albedo_color = Color(0.71272427, 0.7127243, 0.71272427, 1)
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_ambiy"]
+material = SubResource("StandardMaterial3D_uvosj")
 top_radius = 0.48
 bottom_radius = 0.48
 height = 0.11
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srxtl"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_ambiy"]
+material = SubResource("StandardMaterial3D_srxtl")
 size = Vector3(0.07287598, 0.7917175, 0.37731934)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_51xyn"]
+albedo_color = Color(0.17949265, 0.17949265, 0.17949265, 1)
+metallic = 0.35
+roughness = 0.7
+
 [sub_resource type="BoxMesh" id="BoxMesh_x76xg"]
+material = SubResource("StandardMaterial3D_51xyn")
 size = Vector3(0.29, 0.24, 0.596)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwfvi"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
+material = SubResource("StandardMaterial3D_hwfvi")
 size = Vector3(0.2, 0.275, 0.561)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfyft"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_klosm"]
-top_radius = 0.1
-bottom_radius = 0.1
+material = SubResource("StandardMaterial3D_wfyft")
+top_radius = 0.06
+bottom_radius = 0.08
 height = 0.96875
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x76xg"]
+albedo_color = Color(0.08965943, 0.089659445, 0.089659445, 1)
+metallic = 0.8
+roughness = 0.4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_qxims"]
 material = SubResource("StandardMaterial3D_x76xg")
@@ -62,11 +85,19 @@ top_radius = 0.06
 bottom_radius = 0.06
 height = 0.59
 
-[node name="BasicTurret" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "hp", "vp", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mns0c"]
+emission_enabled = true
+emission = Color(1, 0.3372549, 0, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_qxims"]
+material = SubResource("StandardMaterial3D_mns0c")
+size = Vector3(0.054267883, 0.26550293, 0.10961914)
+
+[node name="BasicTurret" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("attack_range", "hp", "vp", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_yy2m0")
-turret = NodePath("Node3D2")
 attack_range = NodePath("ToFree/Area3D")
 rotation_speed = 4.6899999999999995
 rotation_error = 10.0
@@ -179,5 +210,23 @@ metadata/_custom_type_script = "uid://dp088w3dci2pk"
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=1916254472]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_qxims")
+script = ExtResource("8_x76xg")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
+
+[node name="StructureMesh" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=1123327833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08247846, 6.1035156e-05, -0.25427246)
+mesh = SubResource("BoxMesh_qxims")
+script = ExtResource("8_x76xg")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
+
+[node name="StructureMesh2" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=1967337338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082, 0, -0.254)
+mesh = SubResource("BoxMesh_qxims")
+script = ExtResource("8_x76xg")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
+
+[node name="StructureMesh3" type="MeshInstance3D" parent="Node3D2/MeshInstance3D/MeshInstance3D3" unique_id=1003382499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.254)
+mesh = SubResource("BoxMesh_qxims")
 script = ExtResource("8_x76xg")
 metadata/_custom_type_script = "uid://dp088w3dci2pk"
