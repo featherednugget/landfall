@@ -87,7 +87,7 @@ func _ready() -> void:
 	add_child(nav_region)
 
 func run()->void:
-	print('Running terrain generator')
+	print('[WORLD] Running terrain generator')
 	height_noise.seed = Global.game.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
@@ -126,7 +126,7 @@ func _process(_delta:float)->void:
 		var new_player_chunk_position = Vector2i(round(Global.game.player.node.global_position.x / chunk_size.x), round(Global.game.player.node.global_position.z / chunk_size.y))
 		if player_chunk_position != new_player_chunk_position:
 			player_chunk_position = new_player_chunk_position
-			print('Moved into ', player_chunk_position)
+			print('<WORLD> Moved into ', player_chunk_position)
 			#render_chunks(player_chunk_position)
 			_chunk_bounds.global_position = Vector3(new_player_chunk_position.x * chunk_side_length, 0, new_player_chunk_position.y * chunk_side_length)
 
@@ -212,7 +212,7 @@ func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2
 	var new_loaded_chunks:Array[Vector2i] = []
 	_chunks_to_generate = (2*load_radius+1)**2
-	print('Generating %s chunks' % _chunks_to_generate)
+	print('[WORLD] Generating %s chunks' % _chunks_to_generate)
 	rendering_chunks.emit(_chunks_to_generate)
 	for i in range(loaded_chunk_count):
 		var chunk = Global.game.chunk_idx_to_chunk_coord(i) + chunk_coord

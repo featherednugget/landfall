@@ -29,6 +29,7 @@ func _start_waves():
 	_spawn_wave(4, false)
 	spawning_enemies = true
 	wave_timer.start()
+	print("[ENEMY_WAVE] Started enemy wave spawning")
 
 func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
 	Global.game.world_director.nav_region.bake_navigation_mesh()
@@ -38,7 +39,7 @@ func _spawn_wave(enemy_count:int=-1, increment_wave:bool=true):
 		wave_size = calculate_wave_size(wave_number)
 	else:
 		wave_size = enemy_count
-	print("Spawing wave #%s with %s enemies" % [wave_number, wave_size])
+	print("[ENEMY_WAVES] Spawing wave #%s with %s enemies" % [wave_number, wave_size])
 	for i in wave_size:
 		var _enemy_spawn_position = Vector3(randi_range(-10,10),randi_range(5,10),randi_range(-10,10))
 		var e:Enemy = _enemy_data.scene.instantiate()

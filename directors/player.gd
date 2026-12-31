@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func run():
-	print('Finding spawn coordinates')
+	print('[PLAYER] Finding spawn coordinates')
 	var collision_ray = RayCast3D.new()
 	var spawn_coordinates
 	collision_ray.collision_mask = 1
@@ -26,7 +26,7 @@ func run():
 		collision_ray.position = spawn_coordinates
 		collision_ray.position.y += 10.0
 		collision_ray.target_position = Vector3(0,-10,0)
-		print('Attempting spawn ', spawn_coordinates)
+		print('[PLAYER] Attempting spawn ', spawn_coordinates)
 		collision_ray.force_raycast_update()
 		collision_ray.force_update_transform()
 		if collision_ray.is_colliding() or ignore_spawn_checks:
@@ -36,7 +36,6 @@ func run():
 	Global.game.player_base_position = spawn_coordinates
 	_spawn_coordinates = spawn_coordinates
 
-	print('spawning player %s' % get_instance_id())
 	var sb = starter_base.instantiate()
 	Global.game.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates
@@ -45,6 +44,7 @@ func run():
 
 func spawn_player():		
 	var player :Player= load("res://entities/player/player.tscn").instantiate()
+	print('[PLAYER] Spawning player %s' % player.get_instance_id())
 	
 	var sm:Marker3D = get_tree().get_first_node_in_group('player_spawn_marker')
 	if sm:

@@ -32,7 +32,7 @@ func update_attachments():
 		#var _applied_effects:Attachment
 		for effect in attachment.effects:
 			if effect.property not in self:
-				print("attachment - '%s' not in player" % effect.property)
+				print("=ATTACHMENT- '%s' not in player" % effect.property)
 				continue
 			var property;
 			if effect.property not in _seen_properties:
@@ -42,11 +42,11 @@ func update_attachments():
 				property = self[effect.property]
 			self[effect.property] = _apply_effect(effect.operator, property, effect.value)
 			property_update_map.get(effect.property, _no_update).call()
-			print("attachment - modified '%s' from %s to %s" % [effect.property, property, self[effect.property]])
+			print("-ATTACHMENT- %s : Modified '%s' from %s to %s" % [attachment.name, effect.property, property, self[effect.property]])
 
 func _update_visibility_radius():
 	fog_clear.size = Vector3(visibility_radius*2, 30.0, visibility_radius*2)
-	print('visibility_range updated')
+	print('-ATTACHMENT- visibility_range updated')
 
 func _no_update():
 	pass

@@ -77,8 +77,10 @@ func start_objective_line():
 	current_objective_line.start()
 	var current:Objective = current_objective_line.current_objective()
 	objective_updated.emit(current.title, current.description)
+	print("[OBJECTIVES] Starting '%s'" % current_objective_line.name)
 
 func completed_objective_line():
+	print("[OBJECTIVES] Completed '%s'" % current_objective_line.name)
 	current_objective_line.completed.disconnect(completed_objective_line)
 	_objective_script.set_script(null)
 	current_objective_line = null
