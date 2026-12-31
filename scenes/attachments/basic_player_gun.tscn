@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpho71yb4qwem"]
 
-[ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://entities/player/attack_origin.gd" id="1_k8gx6"]
+[ext_resource type="Script" uid="uid://del2pjlymsyqs" path="res://scripts/attack_origin.gd" id="1_k8gx6"]
 [ext_resource type="Script" uid="uid://cbkdhpgtwwtap" path="res://scenes/attachments/attack_attachment.gd" id="1_wibhp"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="2_wibhp"]
 [ext_resource type="AudioStream" uid="uid://c8v0f28vt6ema" path="res://assets/audio/armament_pop.wav" id="4_dfgq7"]
@@ -86,6 +86,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 [node name="PlayerAttackOrigin" type="Marker3D" parent="MeshInstance3D/Node3D" unique_id=1043410054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 script = ExtResource("1_k8gx6")
+attack_group = "player_attack_origin"
 bullet = ExtResource("2_wibhp")
 volley = 3
 cooldown = 0.8

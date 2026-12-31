@@ -26,6 +26,7 @@ var max_build_range = 19.5**2
 var _current_structure:Structure
 
 var collider:Node3D
+var attack_origin_group:String=""
 
 func _ready() -> void:
 	interact_timer.autostart = false
@@ -34,6 +35,8 @@ func _ready() -> void:
 	interact_timer.connect('timeout', _interaction_check)
 	add_child(interact_timer)
 	player = self.get_parent()
+
+	attack_origin_group = str(player)+"_attack_origin"
 
 	_sp_cd_timer.wait_time = scanner_cooldown
 	_sp_cd_timer.autostart = false
@@ -85,9 +88,9 @@ func _interact_left_click():
 func _interact_hold_left_click():
 	var _collider:Node3D = Global.game.get_selected_collider()
 	if !_collider:
-		get_tree().call_group('player_attack_origin','_attack')
+		get_tree().call_group(attack_origin_group,'_attack')
 	elif !_collider.is_in_group("player_structures"):
-		get_tree().call_group('player_attack_origin','_attack')
+		get_tree().call_group(attack_origin_group,'_attack')
 
 func _build_left_click():
 	var can_build = true
