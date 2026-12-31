@@ -29,7 +29,7 @@ func _init(slot_count=-1, max_slot_size=-1) -> void:
 	
 func build_inventory():
 	slots.clear()
-	print('building inv with %s slots' % max_slots)
+	print('<INVENTORY> Building inventory (%s slots | %s max size)' % [max_slots, max_stack_size])
 	for i in max_slots:
 		slots.append(InventoryData.new())
 

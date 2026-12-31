@@ -110,7 +110,7 @@ func build(delta:float)->bool:
 		set_all_mesh_som(0, null)
 		set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
 		_built = true
-		print('finished building %s' % name)
+		print('-BUILD- Finished building %s' % name)
 		_structure_ready()
 		#Global.game.built_structure.emit(self)
 		return true

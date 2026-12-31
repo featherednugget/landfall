@@ -10,11 +10,10 @@ func _ready():
 func initialise() -> void:
 	Global.game.directors = self
 	director_list.sort_custom(func(a,b): return a.priority > b.priority)
-	print(director_list)
+	print("[|DIRECTORS|] Found %s directors.")
 	for director in director_list:
 		loading_director.emit(director)
 		await get_tree().create_timer(randf_range(0.2, 1.0)).timeout
-		await director.run()
-	
+		await director.run()	
 	loaded.emit()
 	Global.game.directors_loaded.emit()

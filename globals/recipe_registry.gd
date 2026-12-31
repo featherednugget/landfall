@@ -3,13 +3,13 @@ extends Node
 var _recipes: Dictionary
 
 func _ready() -> void:
-	print('Registering Recipes ----------------------------------------')
+	print(' --- Registering Recipes ----------------------------------------')
 	_load_recipes("res://data/recipes/")
 	
 func _load_recipes(path:String):
 	var dir = DirAccess.open(path)
 	if dir == null:
-		push_error("Recipe directory: '%s' does not exist" % path)
+		push_error("|RECIPES| Recipe directory: '%s' does not exist" % path)
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
@@ -20,11 +20,11 @@ func _load_recipes(path:String):
 			var recipe = load(full_path)
 			if recipe is RecipeData:
 				if recipe.id == &"":
-					push_warning("Recipe at %s has no ID, skipping" % full_path)
+					push_warning("|RECIPES| Recipe at %s has no ID, skipping" % full_path)
 				elif _recipes.has(recipe.id):
-					push_warning("Duplicate recipe ID %s" % recipe.id)
+					push_warning("|RECIPES| Duplicate recipe ID %s" % recipe.id)
 				else:
-					print("Registered %s" % recipe.id)
+					print("		Registered %s" % recipe.id)
 					_recipes[recipe.id] = recipe
 		file_name  = dir.get_next()
 	

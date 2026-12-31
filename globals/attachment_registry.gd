@@ -3,13 +3,13 @@ extends Node
 var _attachments: Dictionary
 
 func _ready() -> void:
-	print('Registering Attachments --------------------------------------')
+	print(' --- Registering Attachments --------------------------------------')
 	_load_attachments("res://data/attachments/")
 	
 func _load_attachments(path:String):
 	var dir = DirAccess.open(path)
 	if dir == null:
-		push_error("Attachment directory: '%s' does not exist" % path)
+		push_error("|ATTACHMENTS| Attachment directory: '%s' does not exist" % path)
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
@@ -20,11 +20,11 @@ func _load_attachments(path:String):
 			var attachment = load(full_path)
 			if attachment is AttachmentData:
 				if attachment.id == &"":
-					push_warning("Attachment at %s has no ID, skipping" % full_path)
+					push_warning("|ATTACHMENTS| Attachment at %s has no ID, skipping" % full_path)
 				elif _attachments.has(attachment.id):
-					push_warning("Duplicate item ID %s" % attachment.id)
+					push_warning("|ATTACHMENTS| Duplicate item ID %s" % attachment.id)
 				else:
-					print("Registered %s" % attachment.id)
+					print("		Registered %s" % attachment.id)
 					_attachments[attachment.id] = attachment
 		file_name  = dir.get_next()
 	

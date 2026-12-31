@@ -3,13 +3,13 @@ extends Node
 var _structures: Dictionary
 
 func _ready() -> void:
-	print('Registering Structures -------------------------------------')
+	print(' --- Registering Structures -------------------------------------')
 	_load_structures("res://data/structures/")
 	
 func _load_structures(path:String):
 	var dir = DirAccess.open(path)
 	if dir == null:
-		push_error("Structure directory: '%s' does not exist" % path)
+		push_error("|STRUCTURES| Structure directory: '%s' does not exist" % path)
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
@@ -20,13 +20,13 @@ func _load_structures(path:String):
 			var structure = load(full_path)
 			if structure is StructureData:
 				if structure.id == &"":
-					push_warning("Structure at %s has no ID, skipping" % full_path)
+					push_warning("|STRUCTURES| Structure at %s has no ID, skipping" % full_path)
 				elif !structure.scene:
-					push_warning("Structure at %s has no Scene, skipping" % full_path)
+					push_warning("|STRUCTURES| Structure at %s has no Scene, skipping" % full_path)
 				elif _structures.has(structure.id):
-					push_warning("Duplicate structure ID %s" % structure.id)
+					push_warning("|STRUCTURES| Duplicate structure ID %s" % structure.id)
 				else:
-					print("Registered %s" % structure.id)
+					print("		Registered %s" % structure.id)
 					_structures[structure.id] = structure
 		file_name  = dir.get_next()
 	

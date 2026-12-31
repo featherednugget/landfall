@@ -3,13 +3,13 @@ extends Node
 var _resources: Dictionary
 
 func _ready() -> void:
-	print('Registering Resources --------------------------------------')
+	print(' --- Registering Resources --------------------------------------')
 	_load_resources("res://data/resources/")
 	
 func _load_resources(path:String):
 	var dir = DirAccess.open(path)
 	if dir == null:
-		push_error("Resource directory: '%s' does not exist" % path)
+		push_error("|RESOURCES| Resource directory: '%s' does not exist" % path)
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
@@ -20,11 +20,11 @@ func _load_resources(path:String):
 			var resource = load(full_path)
 			if resource is ResourceData:
 				if resource.id == &"":
-					push_warning("Resource at %s has no ID, skipping" % full_path)
+					push_warning("|RESOURCES| Resource at %s has no ID, skipping" % full_path)
 				elif _resources.has(resource.id):
-					push_warning("Duplicate item ID %s" % resource.id)
+					push_warning("|RESOURCES| Duplicate item ID %s" % resource.id)
 				else:
-					print("Registered %s" % resource.id)
+					print("		Registered %s" % resource.id)
 					_resources[resource.id] = resource
 		file_name  = dir.get_next()
 	

@@ -38,7 +38,7 @@ height = 1.0
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 size = Vector3(0.5, 0.3, 0.5)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+[node name="ShotgunTurret" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_lpb6m")

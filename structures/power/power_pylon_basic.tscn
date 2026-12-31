@@ -43,7 +43,7 @@ size = Vector3(11, 1, 11)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ambiy"]
 size = Vector3(11, 20, 11)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("power_area", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+[node name="PowerPylon" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("power_area", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_ucjpw")

@@ -95,7 +95,7 @@ func _build_left_click():
 		print("Can't build: %s at location" % collider)
 		if collider is Structure:
 			if !collider._built:
-				print('Resuming build of ', collider.name)
+				print('-BUILD- Resuming build of ', collider.name)
 				_current_structure = collider
 		return
 	

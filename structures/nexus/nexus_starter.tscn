@@ -41,7 +41,7 @@ emission_energy_multiplier = 4.79
 material = SubResource("StandardMaterial3D_qxims")
 size = Vector3(0.2, 0.1, 0.2)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
+[node name="NexusStarter" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("health_component", "hitbox_component", "meshes", "fog_clear")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_slou3")

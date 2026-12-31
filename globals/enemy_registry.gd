@@ -3,13 +3,13 @@ extends Node
 var _enemies: Dictionary
 
 func _ready() -> void:
-	print('Registering enemies -------------------------------------')
+	print(' --- Registering enemies -------------------------------------')
 	_load_enemies("res://data/enemies/")
 	
 func _load_enemies(path:String):
 	var dir = DirAccess.open(path)
 	if dir == null:
-		push_error("Enemy directory: '%s' does not exist" % path)
+		push_error("|ENEMIES| Enemy directory: '%s' does not exist" % path)
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
@@ -20,13 +20,13 @@ func _load_enemies(path:String):
 			var enemy = load(full_path)
 			if enemy is EnemyData:
 				if enemy.id == &"":
-					push_warning("Enemy at %s has no ID, skipping" % full_path)
+					push_warning("|ENEMIES| Enemy at %s has no ID, skipping" % full_path)
 				elif !enemy.scene:
-					push_warning("Enemy at %s has no Scene, skipping" % full_path)
+					push_warning("|ENEMIES| Enemy at %s has no Scene, skipping" % full_path)
 				elif _enemies.has(enemy.id):
-					push_warning("Duplicate enemy ID %s" % enemy.id)
+					push_warning("|ENEMIES| Duplicate enemy ID %s" % enemy.id)
 				else:
-					print("Registered %s" % enemy.id)
+					print("		Registered %s" % enemy.id)
 					_enemies[enemy.id] = enemy
 		file_name  = dir.get_next()
 	

@@ -101,7 +101,7 @@ func get_volume(bus:String)->float:
 func set_volume(bus:String, volume:float):
 	_volumes.set(bus, volume)
 	_apply_volume(bus)
-	print('%s volume set to %s' % [bus, volume])
+	print('[AUDIO] %s volume set to %s' % [bus, volume])
 
 func _apply_volume(bus:String):
 	var bus_idx = AudioServer.get_bus_index(bus)
