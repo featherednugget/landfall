@@ -94,7 +94,7 @@ func run()->void:
 	
 	resource_noise.seed = Global.game.resource_seed
 	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_noise.frequency = 0.015
+	resource_noise.frequency = 0.09
 	
 		
 	_chunk_bounds = MeshInstance3D.new()
@@ -165,18 +165,19 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		var resource_threshold = resource_noise.get_noise_2d(pos_x, pos_z)
 		var _seed = Global.game.resource_seed + (str(pos_x)+str(pos_z)).hash()
 		seed(_seed)
-		var r = randf()
-		if r >= resource_threshold:
-			#print("[WORLD] Resource at %s" % vertex)
-			seed(_seed)
-			#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
-			var resource = MeshInstance3D.new()
-			resource.mesh = BoxMesh.new()
-			chunk.call_deferred("add_child", resource)
-			
-			resource.position = vertex
-			seed(_seed)
-			resource.rotation.y = PI/2 * randi_range(0,3)
+		if resource_threshold >= 0.25:
+			var r = randf()
+			if exp(-r*2) <= resource_threshold:
+				#print("[WORLD] Resource at %s" % vertex)
+				seed(_seed)
+				#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+				var resource = MeshInstance3D.new()
+				resource.mesh = BoxMesh.new()
+				chunk.call_deferred("add_child", resource)
+				
+				resource.position = vertex
+				seed(_seed)
+				resource.rotation.y = PI/2 * randi_range(0,3)
 	
 	
 	mesh_data[Mesh.ARRAY_VERTEX] = vertices
