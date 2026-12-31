@@ -59,6 +59,7 @@ func _skip_tutorial():
 	Global.game.player.attachment_manager.receive_stock_radar()
 	Global.game.objectives_director.current_objective_line.objective_script.call("build_nexus")
 	Global.game.objectives_director.objective_updated.emit("UNKNOWN_OBJECTIVE", "[i] Data File Corrupted [/i]")
+	LimboConsole.print_line("[skip_tutorial] Skipped tutorial")
 	LimboConsole.unregister_command("skip_tutorial")
 
 func _trigger_base_destroy():
