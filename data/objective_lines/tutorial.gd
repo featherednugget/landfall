@@ -70,13 +70,13 @@ func _process(delta: float) -> void:
 		"zoom":
 			if Input.is_action_just_pressed("zoom_in") or Input.is_action_just_pressed("zoom_out"):
 				_task_progress += 1
-			if _task_progress >= 20.0:
+			if _task_progress >= 15.0:
 				_update_stage("rotate")
 				_task_progress = 0.0
 		"rotate":
 			if Input.is_action_pressed("rotate_camera"):
 				_task_progress += delta
-			if _task_progress >= 3.0:
+			if _task_progress >= 1.5:
 				_update_stage("salvage")
 				_task_progress = 0.0
 				Global.game.objectives_director.next_objective()

@@ -25,8 +25,9 @@ var _mesh_group:String=""
 func _ready() -> void:
 	_built = prebuilt
 	_mesh_group = str(self)+"_mesh"
-	for m in find_children("*","MeshInstance3D"):
-		m.add_to_group(_mesh_group)
+	for m in find_children("*","StructureMesh"):
+		if !m.skip_mesh:
+			m.add_to_group(_mesh_group)
 	if hologram:
 		$CollisionShape3D.set_deferred('disabled', true)
 		health_component.free()
@@ -40,11 +41,11 @@ func _ready() -> void:
 		health_component.connect('damaged', _damaged)
 		input_event.connect(_on_input_event)
 		if prebuilt:
-			set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
+			set_all_material_overlay(load("res://assets/materials/structure_break.tres").duplicate())
 			_structure_ready()
 		else:
-			set_all_mesh_mo(load("res://assets/materials/structure_build.tres").duplicate())
-			set_all_mo_sp('dissolve_value',0.0)
+			set_all_material_override(load("res://assets/materials/structure_build.tres").duplicate())
+			set_all_material_override_sp('dissolve_value',0.0)
 
 func load_data(structure_data: StructureData)->void:
 	build_time = structure_data.time_to_build
@@ -65,35 +66,41 @@ func update_power(_power):
 func _structure_left_clicked():
 	pass
 
-func set_all_mo_sp(shader_param:String, value)->void:
+func set_all_material_override(material:Material)->void:
+	get_tree().set_group(_mesh_group,'material_override', material)
+
+func set_all_material_override_sp(shader_param:String, value)->void:
 	get_tree().call_group(_mesh_group, "set_material_override_shader_parameter", shader_param, value)
 
-func set_all_mesh_mo(material:Material)->void:
+func set_all_material_overlay(material:Material)->void:
 	get_tree().set_group(_mesh_group,'material_overlay', material)
+
+func set_all_material_overlay_sp(shader_param:String, value)->void:
+	get_tree().call_group(_mesh_group, "set_material_overlay_shader_parameter", shader_param, value)
 
 
 func can_build_material():
-	set_all_mesh_mo(preload("res://assets/materials/wireframe-green.tres"))
+	set_all_material_override(preload("res://assets/materials/wireframe-green.tres"))
 
 func no_resource_material():
-	set_all_mesh_mo(preload("res://assets/materials/wireframe-orange.tres"))
+	set_all_material_override(preload("res://assets/materials/wireframe-orange.tres"))
 
 func cant_build_material():
-	set_all_mesh_mo(preload("res://assets/materials/wireframe-red.tres"))
+	set_all_material_override(preload("res://assets/materials/wireframe-red.tres"))
 
 func build(delta:float)->bool:
 	_current_build_time += delta
 	if _current_build_time >= build_time or Settings.instant_build:
 		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
-		set_all_mesh_mo(null)
-		set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
+		set_all_material_override(null)
+		set_all_material_overlay(load("res://assets/materials/structure_break.tres").duplicate())
 		_built = true
 		print('-BUILD- Finished building %s' % name)
 		_structure_ready()
 		#Global.game.built_structure.emit(self)
 		return true
 	var build_progress =  _current_build_time/build_time
-	set_all_mo_sp('dissolve_value',build_progress)
+	set_all_material_override_sp('dissolve_value',build_progress)
 	#print(build_progress)	
 	finished_building.emit()
 	return false
@@ -102,7 +109,7 @@ func _damaged():
 	if !_built:
 		queue_free()
 		return
-	set_all_mo_sp('dissolve_value',1.0-health_component.health/health_component.max_health)
+	set_all_material_overlay_sp('dissolve_value',1.0-health_component.health/health_component.max_health)
 
 
 func save_data(save_file: FileAccess):
