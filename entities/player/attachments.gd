@@ -10,6 +10,7 @@ var property_update_map = {
 	'visibility_radius':_update_visibility_radius
 }
 
+
 func _ready() -> void:
 	visibility_radius = base_visibility_radius
 	for update in property_update_map.values():
@@ -18,13 +19,21 @@ func _ready() -> void:
 	update_attachments()
 	Global.game.player.attachment_manager = self
 
-func recieve_stock_guns():
+func receive_stock_guns():
+	if $Weapons/AttachmentMarker.get_child_count() != 0 or $Weapons/AttachmentMarker2.get_child_count() != 0:
+		return
 	var g = preload("res://scenes/attachments/basic_player_gun.tscn").instantiate()
 	$Weapons/AttachmentMarker.add_child(g)
 	var h = preload("res://scenes/attachments/basic_player_gun.tscn").instantiate()
 	$Weapons/AttachmentMarker2.add_child(h)
 
-
+func receive_stock_radar():
+	var a = AttachmentRegistry.get_attachment('salvaged_radar')
+	if a:
+		if a in Global.game.player.attachments:
+			return
+		Global.game.player.attachments.append(a)
+		Global.game.update_attachments.emit()
 
 func update_attachments():
 	var _seen_properties = []
@@ -32,7 +41,7 @@ func update_attachments():
 		#var _applied_effects:Attachment
 		for effect in attachment.effects:
 			if effect.property not in self:
-				print("=ATTACHMENT- '%s' not in player" % effect.property)
+				print("-ATTACHMENT- '%s' not in player" % effect.property)
 				continue
 			var property;
 			if effect.property not in _seen_properties:

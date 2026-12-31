@@ -11,6 +11,8 @@ func register_game_commands():
 		func(): return give_list
 	)
 	
+	LimboConsole.register_command(_skip_tutorial, "skip_tutorial", "Skip the tutorial")
+	
 	LimboConsole.register_command(_change_insta_build, "cheats instant_build", "Bypass the build time")
 	LimboConsole.add_argument_autocomplete_source("cheats instant_build", 0,
 		func(): return ['toggle','on','off']
@@ -44,7 +46,14 @@ func register_game_commands():
 	)
 
 	LimboConsole.register_command(_trigger_base_destroy, "trigger base_destroy")
-	
+
+
+func _skip_tutorial():
+	Global.game.player.attachment_manager.receive_stock_guns()
+	Global.game.player.attachment_manager.receive_stock_radar()
+	Global.game.objectives_director.current_objective_line.objective_script.call("build_nexus")
+	Global.game.objectives_director.objective_updated.emit("UNKNOWN_OBJECTIVE", "[i] Data File Corrupted [/i]")
+
 func _trigger_base_destroy():
 	Global.game.player_base_destroyed.emit()
 
@@ -151,3 +160,4 @@ func unregister_game_commands():
 	LimboConsole.unregister_command("spawn")
 	LimboConsole.unregister_command("damage")
 	LimboConsole.unregister_command("trigger base_destroy")
+	LimboConsole.unregister_command("skip_tutorial")

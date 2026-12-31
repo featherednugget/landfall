@@ -31,14 +31,11 @@ func _auto_advance():
 	Global.game.objectives_director.next_objective()
 
 func salvage_radar():
-	var a = AttachmentRegistry.get_attachment('salvaged_radar')
-	if a:
-		Global.game.player.attachments.append(a)
-		Global.game.update_attachments.emit()
+	Global.game.player.attachment_manager.receive_stock_radar()
 	current_stage = "scan"
 
 func salvage_guns():
-	Global.game.player.attachment_manager.recieve_stock_guns()
+	Global.game.player.attachment_manager.receive_stock_guns()
 	current_stage = "guns"
 
 

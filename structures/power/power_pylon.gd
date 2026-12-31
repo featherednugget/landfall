@@ -53,7 +53,7 @@ func _update_power_reserves(power_output = 0, structure = null):
 	var total = 0.0
 	for v in _producers.values():
 		total += v
-		print('recieved %s power' % v)
+		print('received %s power' % v)
 	current_power = min(total, max_capacity)
 	_update_power_distribution()
 	

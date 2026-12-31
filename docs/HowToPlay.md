@@ -42,7 +42,7 @@ If you exit building mode, the structure stops building, to resume, enter Build 
 ## Power
 ![A bird's eye view of a power layout, with a Pylon and Radar](../repo_assets/power_pylon.png)
 1. In the Power tab in the Build Menu, you can find a Power Pylon. Build it anywhere
-2. In the Utility Tab, you can find a Radar. To use it, place it within the Orange outline around the power pylon. It should atomatically recieve power and turn on, revealing a greater area around it.
+2. In the Utility Tab, you can find a Radar. To use it, place it within the Orange outline around the power pylon. It should atomatically receive power and turn on, revealing a greater area around it.
 
 
 ## Database
