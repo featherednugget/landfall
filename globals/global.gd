@@ -1,5 +1,7 @@
 extends Node
 
+var debug_mode:=true
+
 var is_in_game = false
 
 var main_root : Node

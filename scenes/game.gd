@@ -60,6 +60,7 @@ func _ready() -> void:
 
 	Commands.register_game_commands()
 
+
 func _process(delta: float) -> void:
 	stats.time_alive += delta
 
@@ -68,6 +69,10 @@ func _on_directors_loaded():
 	self.add_child(g)
 	Global.game.spawn_player.emit()
 	g.setup()
+	if Global.debug_mode:
+		Commands._fog_of_war("off")
+		Commands._skip_tutorial()
+		Commands._change_build_reqs("on")
 
 func _on_player_base_destroyed():
 	var es = preload("res://menus/end_screen/end_screen.tscn").instantiate()
