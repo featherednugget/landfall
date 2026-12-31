@@ -19,7 +19,7 @@ var player_chunk_position : Vector2i = Vector2i.ZERO
 var _chunk_bounds_shown:= false
 var _chunk_bounds:MeshInstance3D
 
-var world_radius = 2
+var world_radius = 1
 
 @export var height_scale: float = 0
 
@@ -94,7 +94,7 @@ func run()->void:
 	
 	resource_noise.seed = Global.game.resource_seed
 	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_noise.frequency = 0.1
+	resource_noise.frequency = 0.015
 	
 		
 	_chunk_bounds = MeshInstance3D.new()
@@ -162,11 +162,11 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		vertex.y = height_value * height_scale
 		vertices[i] = vertex
 		
-		var resource_value = resource_noise.get_noise_2d(pos_x, pos_z)
+		var resource_threshold = resource_noise.get_noise_2d(pos_x, pos_z)
 		var _seed = Global.game.resource_seed + (str(pos_x)+str(pos_z)).hash()
 		seed(_seed)
 		var r = randf()
-		if r <= resource_value:
+		if r >= resource_threshold:
 			#print("[WORLD] Resource at %s" % vertex)
 			seed(_seed)
 			#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
