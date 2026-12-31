@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://8govmbk7udkn"]
 
 [ext_resource type="Texture2D" uid="uid://dbrhq2krphk5g" path="res://assets/noise/ore_generation_noise.tres" id="1_o52bo"]
-[ext_resource type="Material" uid="uid://b7ibvfjax86qu" path="res://assets/materials/structure_break_shader.tres" id="2_n41ok"]
 
 [sub_resource type="Gradient" id="Gradient_jg0tx"]
 interpolation_mode = 2
@@ -28,7 +27,6 @@ in_3d_space = true
 normalize = false
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambiy"]
-next_pass = ExtResource("2_n41ok")
 
 [sub_resource type="BoxMesh" id="BoxMesh_klosm"]
 material = SubResource("StandardMaterial3D_ambiy")

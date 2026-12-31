@@ -60,6 +60,7 @@ var resource_count:=20 # per chunk
 var resource_list = []
 var resource_weights = []
 
+var resource_noise:=FastNoiseLite.new()
 
 var nav_region := NavigationRegion3D.new()
 
@@ -91,6 +92,11 @@ func run()->void:
 	height_noise.seed = Global.game.terrain_seed
 	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
 	
+	resource_noise.seed = Global.game.resource_seed
+	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	resource_noise.frequency = 0.0051
+	
+		
 	_chunk_bounds = MeshInstance3D.new()
 	_chunk_bounds.mesh = BoxMesh.new()
 	_chunk_bounds.mesh.size = Vector3(chunk_side_length, 100,chunk_side_length)
@@ -143,12 +149,33 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	var mesh_data = plane.get_mesh_arrays()
 	var vertices = mesh_data[Mesh.ARRAY_VERTEX]
 	
+	var chunk = Chunk.new()
+	chunk.idx = idx
+	chunk.coordinates = coords
+
 	var vertex_count = vertices.size()
 	for i in range(vertex_count):
 		var vertex = vertices[i]
-		var height_value = height_noise.get_noise_2d(chunk_side_length*coords.x +vertex.x ,chunk_side_length*coords.y+ vertex.z)
+		var pos_x = chunk_side_length*coords.x +vertex.x
+		var pos_z = chunk_side_length*coords.y + vertex.z
+		var height_value = height_noise.get_noise_2d(pos_x ,pos_z)
 		vertex.y = height_value * height_scale
 		vertices[i] = vertex
+		
+		var resource_value = resource_noise.get_noise_2d(pos_x, pos_z)
+		var _seed = Global.game.resource_seed + (str(pos_x)+str(pos_z)).hash()
+		seed(_seed)
+		var r = randf()
+		if r <= resource_value:
+			print("[WORLD] Resource at %s" % vertex)
+			seed(_seed)
+			var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+			chunk.call_deferred("add_child", resource)
+			
+			resource.position = vertex
+			seed(_seed)
+			resource.rotation.y = PI/2 * randi_range(-3,3)
+	
 	
 	mesh_data[Mesh.ARRAY_VERTEX] = vertices
 	
@@ -158,37 +185,36 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	st.generate_normals()
 	var chunk_mesh = st.commit()
 	
-	var chunk = Chunk.new()
-	chunk.idx = idx
-	chunk.coordinates = coords
 	chunk.mesh = chunk_mesh
 	#chunk.call_deferred("create_convex_collision",false)
 	chunk.current_state = Chunk.STATE.LOADED
 	
+	#region old feature gen
 	# generate chunk features
-	for i in range(feature_count):
-		seed(Global.game.terrain_seed + (idx+1) * i)
-		var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
-		chunk.call_deferred("add_child",feature)
-		seed(Global.game.terrain_seed + (idx+1) * i)
-		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.game.terrain_seed - (idx+1) * i)
-		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
-		seed(Global.game.terrain_seed - i**2)
-		feature.rotation.y = PI/2 * randi_range(-3,3)
+	#for i in range(feature_count):
+		#seed(Global.game.terrain_seed + (idx+1) * i)
+		#var feature = feature_list[rng.rand_weighted(feature_weights)].instantiate()
+		#chunk.call_deferred("add_child",feature)
+		#seed(Global.game.terrain_seed + (idx+1) * i)
+		#var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
+		#seed(Global.game.terrain_seed - (idx+1) * i)
+		#var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
+		#feature.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
+		#seed(Global.game.terrain_seed - i**2)
+		#feature.rotation.y = PI/2 * randi_range(-3,3)
 
-	for i in range(resource_count):
-		seed(Global.game.terrain_seed * (idx-1) * i)
-		var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
-		chunk.call_deferred("add_child", resource)
-		seed(Global.game.terrain_seed * (idx-2) * i + feature_count)
-		var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		seed(Global.game.terrain_seed * (idx-i) * i - feature_count)
-		var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
-		resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
-		seed(Global.game.terrain_seed * i**2)
-		resource.rotation.y = PI/2 * randi_range(-3,3)
+	#for i in range(resource_count):
+		#seed(Global.game.terrain_seed * (idx-1) * i)
+		#var resource = resource_list[rng.rand_weighted(resource_weights)].instantiate()
+		#chunk.call_deferred("add_child", resource)
+		#seed(Global.game.terrain_seed * (idx-2) * i + feature_count)
+		#var pos_x = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
+		#seed(Global.game.terrain_seed * (idx-i) * i - feature_count)
+		#var pos_y = int(randi_range(-chunk_side_length,chunk_side_length)/2.0)
+		#resource.position = Vector3i(pos_x, floori(get_height_at_coordinate(chunk_side_length*coords.x+pos_x, chunk_side_length*coords.y+pos_y)), pos_y )
+		#seed(Global.game.terrain_seed * i**2)
+		#resource.rotation.y = PI/2 * randi_range(-3,3)
+	#endregion
 	
 	call_deferred('chunk_generation_finished', chunk)
 

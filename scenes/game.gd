@@ -21,6 +21,7 @@ signal update_attachments
 
 ## World Vars
 var terrain_seed :int = randi()
+var resource_seed: int = randi()
 var structure_seed = 0
 var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
