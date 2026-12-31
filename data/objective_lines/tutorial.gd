@@ -91,7 +91,11 @@ func _process(delta: float) -> void:
 			if Global.game.player.inventory.has_resource('copper', 20) and Global.game.player.inventory.has_resource('iron', 40):
 				Global.game.objectives_director.next_objective()
 				_update_stage("building")
-		"building":
-			if Input.is_action_just_pressed("build_mode"):
-				Global.game.objectives_director.next_objective()
-				_update_stage("nexus")
+				Global.game.built_structure.connect(_check_built)
+		"nexus":
+			Global.game.objectives_director.next_objective()
+			_update_stage("nexus")
+
+func _check_built(id):
+	if id== "turret_basic":
+		_update_stage("nexus")

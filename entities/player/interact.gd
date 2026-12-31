@@ -109,6 +109,7 @@ func _build_left_click():
 				for ra in _selected_structure.material_requirements:
 					Global.game.player.inventory.remove_resource_by_id(ra.resource.id, ra.quantity)
 			_current_structure = structure
+			
 			structure.load_data(_selected_structure)
 
 func _toggle_build_mode(on: bool):

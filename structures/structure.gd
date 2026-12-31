@@ -3,6 +3,8 @@ class_name Structure
 
 signal finished_building
 
+
+@export var structure_id:StringName=&""
 @export_category('Components')
 @export var health_component: HealthComponent
 @export var hitbox_component: HitboxComponent
@@ -11,6 +13,7 @@ signal finished_building
 @export var fog_clear: Node3D
 @export var holo_free: Node3D
 @export var prebuilt:=false
+
 
 var powered : float = 0.0
 
@@ -51,6 +54,7 @@ func load_data(structure_data: StructureData)->void:
 	build_time = structure_data.time_to_build
 	health_component.max_health = structure_data.health
 	health_component.update()
+	structure_id = structure_data.id
 
 func _structure_ready():
 	pass
@@ -97,7 +101,7 @@ func build(delta:float)->bool:
 		_built = true
 		print('-BUILD- Finished building %s' % name)
 		_structure_ready()
-		#Global.game.built_structure.emit(self)
+		Global.game.built_structure.emit(structure_id)
 		return true
 	var build_progress =  _current_build_time/build_time
 	set_all_material_override_sp('dissolve_value',build_progress)
