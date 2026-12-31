@@ -26,6 +26,7 @@ var structure_seed = 0
 var world_director: ThreadedWorldDirector
 var chunk_director: ChunkDirector
 var world_ground_rid:RID
+signal fog_of_war(enabled:bool)
 
 ## Production
 var production_director: ProductionDirector

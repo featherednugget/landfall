@@ -152,6 +152,7 @@ func _fog_of_war(option:String):
 		_:
 			LimboConsole.error("[cheats fog_of_war] %s is not a valid option" % option)
 			return
+	Global.game.fog_of_war.emit(Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled)
 	LimboConsole.print_line("[cheats fog_of_war] set to %s" % Global.game.environment_director.wenvironment.environment.volumetric_fog_enabled)
 
 func _chunk_boundaries():

@@ -94,7 +94,7 @@ func run()->void:
 	
 	resource_noise.seed = Global.game.resource_seed
 	resource_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_noise.frequency = 0.001
+	resource_noise.frequency = 0.1
 	
 		
 	_chunk_bounds = MeshInstance3D.new()
@@ -176,7 +176,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 			
 			resource.position = vertex
 			seed(_seed)
-			resource.rotation.y = PI/2 * randi_range(-3,3)
+			resource.rotation.y = PI/2 * randi_range(0,3)
 	
 	
 	mesh_data[Mesh.ARRAY_VERTEX] = vertices
