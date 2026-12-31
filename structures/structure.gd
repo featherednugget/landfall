@@ -20,13 +20,13 @@ var _built = false
 var _current_build_time:float = 0.0
 
 var build_time:float
-
-# TODO: could iter over every mesh, but could just use a linked shader res?
-var _meshes:Array = []
+var _mesh_group:String=""
 
 func _ready() -> void:
 	_built = prebuilt
-	_meshes = meshes.get_children().filter(func(n): return n is MeshInstance3D)
+	_mesh_group = str(self)+"_mesh"
+	for m in find_children("*","MeshInstance3D"):
+		m.add_to_group(_mesh_group)
 	if hologram:
 		$CollisionShape3D.set_deferred('disabled', true)
 		health_component.free()
@@ -43,8 +43,8 @@ func _ready() -> void:
 			set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
 			_structure_ready()
 		else:
-			set_all_mesh_som(0,load("res://assets/materials/structure_build.tres").duplicate())
-			set_all_som_sp(0,'dissolve_value',0.0)
+			set_all_mesh_mo(load("res://assets/materials/structure_build.tres").duplicate())
+			set_all_mo_sp('dissolve_value',0.0)
 
 func load_data(structure_data: StructureData)->void:
 	build_time = structure_data.time_to_build
@@ -65,49 +65,27 @@ func update_power(_power):
 func _structure_left_clicked():
 	pass
 
-func set_all_som_sp(material_index:int, shader_param:String, value)->void:
-	for mesh in _meshes:
-		mesh.get_surface_override_material(material_index).set_shader_parameter(shader_param, value)
+func set_all_mo_sp(shader_param:String, value)->void:
+	get_tree().call_group(_mesh_group, "set_material_override_shader_parameter", shader_param, value)
 
 func set_all_mesh_mo(material:Material)->void:
-	for mesh in _meshes:
-		mesh.material_overlay = material
-func set_all_mo_sp(shader_param:String, value)->void:
-	for mesh in _meshes:
-		mesh.material_overlay.set_shader_parameter(shader_param, value)
-
-func set_all_mesh_som(material_idx:int,material:Material)->void:
-	for mesh in _meshes:
-		mesh.set_surface_override_material(material_idx, material)
-
-func set_all_mnp_sp(shader_param:String, value)->void:
-	for mesh in _meshes:
-		mesh.mesh.material.next_pass.set_shader_parameter(shader_param, value)
-func set_all_mnp(material:Material)->void:
-	for mesh in _meshes:
-		if mesh.mesh is ArrayMesh:
-			for i in mesh.mesh.get_surface_count():
-				mesh.mesh.surface_get_material(i).next_pass = material
-		else:
-			if !mesh.mesh.material:
-				mesh.mesh.material = StandardMaterial3D.new()
-			mesh.mesh.material.next_pass = material
+	get_tree().set_group(_mesh_group,'material_overlay', material)
 
 
 func can_build_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-green.tres"))
+	set_all_mesh_mo(preload("res://assets/materials/wireframe-green.tres"))
 
 func no_resource_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-orange.tres"))
+	set_all_mesh_mo(preload("res://assets/materials/wireframe-orange.tres"))
 
 func cant_build_material():
-	set_all_mesh_som(0,preload("res://assets/materials/wireframe-red.tres"))
+	set_all_mesh_mo(preload("res://assets/materials/wireframe-red.tres"))
 
 func build(delta:float)->bool:
 	_current_build_time += delta
 	if _current_build_time >= build_time or Settings.instant_build:
 		AudioManager.play_sfx(preload("res://assets/audio/structure_finished_build.wav"))
-		set_all_mesh_som(0, null)
+		set_all_mesh_mo(null)
 		set_all_mesh_mo(load("res://assets/materials/structure_break.tres").duplicate())
 		_built = true
 		print('-BUILD- Finished building %s' % name)
@@ -115,7 +93,7 @@ func build(delta:float)->bool:
 		#Global.game.built_structure.emit(self)
 		return true
 	var build_progress =  _current_build_time/build_time
-	set_all_som_sp(0,'dissolve_value',build_progress)
+	set_all_mo_sp('dissolve_value',build_progress)
 	#print(build_progress)	
 	finished_building.emit()
 	return false

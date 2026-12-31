@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://cme7bt5fxon1v" path="res://assets/shaders/turret_range_outline.gdshader" id="5_k38vh"]
 [ext_resource type="Script" uid="uid://dxo40hq0ti7al" path="res://structures/armaments/attack_origin.gd" id="6_w0swk"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="7_m5mgi"]
+[ext_resource type="Script" uid="uid://dp088w3dci2pk" path="res://structures/structure_mesh.gd" id="8_hixoc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 
@@ -79,9 +80,11 @@ material = ExtResource("4_81s6i")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=652292934]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1146657236]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5, 0.17481434)
 mesh = SubResource("PrismMesh_ambiy")
+script = ExtResource("8_hixoc")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
 [node name="ToFree" type="Node3D" parent="." unique_id=177200349]
 
@@ -92,9 +95,12 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
 shape = SubResource("CylinderShape3D_klosm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1389094308]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=934396242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4041326, 0)
 mesh = SubResource("QuadMesh_klosm")
+script = ExtResource("8_hixoc")
+skip_mesh = true
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
 [node name="Node3D2" type="Node3D" parent="." unique_id=259769190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4877516, 0)
@@ -110,9 +116,13 @@ collision_mask = 21
 origin = NodePath("../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2" unique_id=771132996]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2" unique_id=265009222]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.46666914)
 mesh = SubResource("CylinderMesh_klosm")
+script = ExtResource("8_hixoc")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2" unique_id=836529882]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D2" unique_id=1780994101]
 mesh = SubResource("BoxMesh_klosm")
+script = ExtResource("8_hixoc")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"

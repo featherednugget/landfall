@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="4_rmbbq"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="5_t7k76"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="6_u6iek"]
+[ext_resource type="Script" uid="uid://dp088w3dci2pk" path="res://structures/structure_mesh.gd" id="7_x73ao"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 size = Vector3(2, 2, 2)
@@ -130,10 +131,14 @@ material = ExtResource("6_u6iek")
 [node name="Node3D" type="Node3D" parent="." unique_id=938344242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
 
-[node name="Cube" type="MeshInstance3D" parent="Node3D" unique_id=1041552931]
+[node name="Cube" type="MeshInstance3D" parent="Node3D" unique_id=1223633289]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 1, 0)
 mesh = SubResource("ArrayMesh_uiv1n")
+script = ExtResource("7_x73ao")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
-[node name="Cube_001" type="MeshInstance3D" parent="Node3D" unique_id=18756023]
+[node name="Cube_001" type="MeshInstance3D" parent="Node3D" unique_id=1297816854]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 3, 0)
 mesh = SubResource("ArrayMesh_8p86o")
+script = ExtResource("7_x73ao")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"

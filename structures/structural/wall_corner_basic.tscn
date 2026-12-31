@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://kvjnvidvtyh3" path="res://structures/structure.gd" id="1_jr7do"]
 [ext_resource type="Script" uid="uid://c17h6qqplocbk" path="res://components/health.gd" id="3_0utuf"]
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="4_j8hhg"]
+[ext_resource type="Script" uid="uid://dp088w3dci2pk" path="res://structures/structure_mesh.gd" id="5_0utuf"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="5_04klc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
@@ -52,6 +53,8 @@ material = ExtResource("5_04klc")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=652292934]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1476959398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_j8hhg")
+script = ExtResource("5_0utuf")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"

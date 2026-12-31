@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dxo40hq0ti7al" path="res://structures/armaments/attack_origin.gd" id="5_mo68p"]
 [ext_resource type="PackedScene" uid="uid://cg64vyw20tyju" path="res://entities/armaments/basic_bullet.tscn" id="6_qqrwq"]
 [ext_resource type="Shader" uid="uid://cme7bt5fxon1v" path="res://assets/shaders/turret_range_outline.gdshader" id="7_qqrwq"]
+[ext_resource type="Script" uid="uid://dp088w3dci2pk" path="res://structures/structure_mesh.gd" id="8_x76xg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 
@@ -67,7 +68,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_23mto")
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
+[node name="BasicTurret" type="StaticBody3D" unique_id=859586233 node_paths=PackedStringArray("turret", "attack_range", "attack_origin", "health_component", "hitbox_component", "meshes", "fog_clear", "holo_free")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_yy2m0")
@@ -108,9 +109,11 @@ material = ExtResource("4_qqrwq")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=652292934]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1420073514]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=413556967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("BoxMesh_j8hhg")
+script = ExtResource("8_x76xg")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
 [node name="ToFree" type="Node3D" parent="." unique_id=177200349]
 
@@ -121,9 +124,12 @@ collision_mask = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToFree/Area3D" unique_id=2086618069]
 shape = SubResource("CylinderShape3D_klosm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1389094308]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2143314993]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4041326, 0)
 mesh = SubResource("QuadMesh_klosm")
+script = ExtResource("8_x76xg")
+skip_mesh = true
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
 [node name="Node3D2" type="Node3D" parent="." unique_id=259769190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4877516, 0)
@@ -146,6 +152,8 @@ collision_mask = 21
 origin = NodePath("../..")
 metadata/_custom_type_script = "uid://dxo40hq0ti7al"
 
-[node name="TurretHead" type="MeshInstance3D" parent="Node3D2" unique_id=805810566]
+[node name="TurretHead" type="MeshInstance3D" parent="Node3D2" unique_id=1578806461]
 transform = Transform3D(-4.37114e-06, -100.00001, -4.3711393e-06, 0, -4.3711393e-06, 100.00001, -100.00003, 4.3711393e-06, 1.9106856e-13, 0, -0.24189164, 0)
 mesh = SubResource("ArrayMesh_wh14p")
+script = ExtResource("8_x76xg")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"

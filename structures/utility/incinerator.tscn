@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b7pv018jrri6x" path="res://components/hitbox.gd" id="3_ptc7m"]
 [ext_resource type="Resource" uid="uid://blxglicjq0kbg" path="res://data/recipes/incineration.res" id="3_yv45e"]
 [ext_resource type="Material" uid="uid://c1mi1gpflc0ab" path="res://assets/materials/clear_fog_of_war.tres" id="4_yv45e"]
+[ext_resource type="Script" uid="uid://dp088w3dci2pk" path="res://structures/structure_mesh.gd" id="7_yv45e"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jr7do"]
 
@@ -78,14 +79,20 @@ material = ExtResource("4_yv45e")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=938344242]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1595400379]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=2020404892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("CylinderMesh_ptc7m")
+script = ExtResource("7_yv45e")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=1608627678]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=378239556]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.585, 0)
 mesh = SubResource("CylinderMesh_yv45e")
+script = ExtResource("7_yv45e")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=1709796071]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Node3D" unique_id=1316199035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
 mesh = SubResource("CylinderMesh_b2oem")
+script = ExtResource("7_yv45e")
+metadata/_custom_type_script = "uid://dp088w3dci2pk"
