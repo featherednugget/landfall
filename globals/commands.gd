@@ -49,10 +49,17 @@ func register_game_commands():
 
 
 func _skip_tutorial():
+	if !Global.game.objectives_director.current_objective_line:
+		LimboConsole.unregister_command("skip_tutorial")
+		return
+	if Global.game.objectives_director.current_objective_line.id != 'tutorial':
+		LimboConsole.unregister_command("skip_tutorial")
+		return
 	Global.game.player.attachment_manager.receive_stock_guns()
 	Global.game.player.attachment_manager.receive_stock_radar()
 	Global.game.objectives_director.current_objective_line.objective_script.call("build_nexus")
 	Global.game.objectives_director.objective_updated.emit("UNKNOWN_OBJECTIVE", "[i] Data File Corrupted [/i]")
+	LimboConsole.unregister_command("skip_tutorial")
 
 func _trigger_base_destroy():
 	Global.game.player_base_destroyed.emit()
