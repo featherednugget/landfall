@@ -5,7 +5,6 @@ signal attack
 
 var target : Node3D
 
-@export var turret:Node3D
 @export var attack_range:Area3D
 @export var rotation_speed:float = 8
 @export var rotation_error:float = 5.0
