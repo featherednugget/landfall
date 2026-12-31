@@ -26,6 +26,7 @@ func _ready() -> void:
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint.width = 1024
 
+
 func _auto_advance():
 	await get_tree().create_timer(2).timeout
 	Global.game.objectives_director.next_objective()
@@ -47,8 +48,11 @@ func build_nexus():
 	Global.game.world_root.add_child(b)
 	b.global_position = lp.global_position
 	lp.queue_free()
+	hint.queue_free()
 
 	Global.game.enemy_wave_director._start_waves()
+
+	self.queue_free()
 
 func _update_stage(stage):
 	current_stage = stage
