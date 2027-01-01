@@ -108,7 +108,7 @@ func run()->void:
 	
 	resource_placement_noise.seed = Global.game.resource_seed
 	resource_placement_noise.noise_type = FastNoiseLite.TYPE_PERLIN
-	resource_placement_noise.frequency = 0.09
+	resource_placement_noise.frequency = 0.03
 	
 	resource_type_noise.seed = Global.game.resource_seed
 	resource_type_noise.noise_type = FastNoiseLite.TYPE_CELLULAR

@@ -5,6 +5,8 @@ class_name GameRoot
 @export var directors : Directors
 @export var world_root: Node3D
 @export_flags_3d_physics var ground_collision_mask = 1
+@export_flags_3d_physics var colliders_mask = 30
+
 
 var open_menus = []
 var is_menu_open:
@@ -164,7 +166,7 @@ func get_selected_coords():
 	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	
 	var space_state = player.node.get_world_3d().direct_space_state
-	var query = PhysicsRayQueryParameters3D.create(from, to,1)
+	var query = PhysicsRayQueryParameters3D.create(from, to,ground_collision_mask)
 	var collision = space_state.intersect_ray(query)
 	if collision:
 		var cx = int(collision.position.x-0.25)
@@ -187,7 +189,7 @@ func get_selected_world_coords():
 	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	
 	var space_state = player.node.get_world_3d().direct_space_state
-	var query = PhysicsRayQueryParameters3D.create(from, to,1)
+	var query = PhysicsRayQueryParameters3D.create(from, to,ground_collision_mask)
 	var collision = space_state.intersect_ray(query)
 	if collision:
 		#var cx = snappedi(collision.position.x,1)
@@ -209,8 +211,7 @@ func get_selected_collider(ignore:Array[RID]=[]):
 	var from = player.node._camera.project_ray_origin(mouse_pos)
 	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
 	var space_state = player.node.get_world_3d().direct_space_state
-	ignore.append(world_ground_rid)
-	var query = PhysicsRayQueryParameters3D.create(from, to, ground_collision_mask)
+	var query = PhysicsRayQueryParameters3D.create(from, to, colliders_mask)
 	var collision = space_state.intersect_ray(query)
 	if collision:
 		#var cx = snappedi(collision.position.x,1)
