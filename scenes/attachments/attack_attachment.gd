@@ -16,7 +16,7 @@ func _physics_process(_delta: float) -> void:
 		var _coords = Global.game.get_selected_world_coords()
 		if _coords:
 			var target_coords := Vector3(_coords)
-			target_coords.y = global_position.y - 0.5
+			target_coords.y += 0.5
 			#var pos = global_position
 			#var vertical_angle:float = pos.angle_to(target_coords)
 			#vp.rotation.x = lerp_angle(vp.rotation.x, vertical_angle, _delta*rotation_speed)
