@@ -179,8 +179,8 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		var vertex = vertices[i]
 		var pos_x = chunk_side_length*coords.x +vertex.x
 		var pos_z = chunk_side_length*coords.y + vertex.z
-		var height_value = get_height_at_coordinate(pos_x,pos_z)
-		vertex.y = height_value * height_scale
+		vertex.y = get_height_at_coordinate(pos_x,pos_z)
+		
 		vertices[i] = vertex
 		
 		var resource_threshold = resource_placement_noise.get_noise_2d(pos_x, pos_z)
@@ -262,7 +262,7 @@ func chunk_generation_finished(chunk:Chunk):
 
 func get_height_at_coordinate(x:float, z:float) -> float:
 	var height_value = (height_noise.get_noise_2d(x,z)+1)/2
-	return height_value * height_scale
+	return snappedf(height_value * height_scale,0.1)
 
 func render_chunks(chunk_coord:Vector2i, load_radius:int = 3):
 	var loaded_chunk_count = (2*load_radius + 1)**2

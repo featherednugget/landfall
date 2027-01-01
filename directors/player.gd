@@ -2,6 +2,8 @@ extends Director
 ## Manages the player, such spawns and inventory, etc.
 class_name PlayerDirector
 
+@export_flags_3d_physics var spawn_checking_mask = 1
+
 var ignore_spawn_checks: bool =true
 var starter_base = load("res://structures/landing_pod.tscn")
 
@@ -18,19 +20,21 @@ func run():
 	print('[PLAYER] Finding spawn coordinates')
 	var collision_ray = RayCast3D.new()
 	var spawn_coordinates
-	collision_ray.collision_mask = 1
+	collision_ray.collision_mask = spawn_checking_mask
 	collision_ray.target_position = Vector3(0,-50,0)
 	Global.game.world_director.add_child(collision_ray)
 	while true:
 		spawn_coordinates = Vector3(randi_range(-100,100),0.0,randi_range(-100, 100))
 		spawn_coordinates.y = Global.game.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
-		collision_ray.position = spawn_coordinates
-		collision_ray.position.y += 10.0
-		print('[PLAYER] Attempting spawn ', spawn_coordinates)
+		collision_ray.global_position = spawn_coordinates
+		collision_ray.global_position.y += 10.0
+		print('[PLAYER] Finding spawn coordinates ', spawn_coordinates)
 		collision_ray.force_raycast_update()
 		collision_ray.force_update_transform()
 		if collision_ray.is_colliding() or ignore_spawn_checks:
-			spawn_coordinates.y = collision_ray.get_collision_point().y
+			spawn_coordinates.y = snappedf(collision_ray.get_collision_point().y + 0.5, 0.1)
+			print("[PLAYER] Found spawn coordinates ", spawn_coordinates)
+			break
 		await get_tree().create_timer(0.5).timeout
 	
 	Global.game.player_base_position = spawn_coordinates
