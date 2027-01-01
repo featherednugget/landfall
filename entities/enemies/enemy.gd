@@ -11,7 +11,17 @@ var enemy_data:EnemyData
 
 var _nav_agent:=NavigationAgent3D.new()
 
+var pointer:=Node3D.new()
+
 func _ready() -> void:
+	var p = MeshInstance3D.new()
+	p.mesh = preload("res://assets/misc/enemy_marker_mesh.res")
+	pointer.add_child(p)
+	pointer.top_level = true
+	p.position.z -= 3
+	p.layers = 512
+	add_child(pointer)
+	
 	add_child(_nav_agent)
 	_nav_agent.target_desired_distance = 10
 	actor_setup.call_deferred()
@@ -42,3 +52,8 @@ func _physics_process(_delta: float) -> void:
 	var next_path_pos:Vector3 = _nav_agent.get_next_path_position()
 	velocity = current_pos.direction_to(next_path_pos) * speed + get_gravity()
 	move_and_slide()
+	var pos = Global.game.player.node.global_position
+	pos.y = 20
+	var gpos = global_position
+	gpos.y = 20
+	pointer.look_at_from_position(pos, gpos)
