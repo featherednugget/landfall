@@ -12,13 +12,14 @@ var _spawn_coordinates: Vector3
 func _ready() -> void:
 	priority = 8
 	Global.game.spawn_player.connect(spawn_player)
+	Global.game.respawn_player.connect(respawn_player)
 	Global.game.player = PlayerData.new()
 	Global.game.player.inventory = Inventory.new(6,40)
 
 
 func run():
 	print('[PLAYER] Finding spawn coordinates')
-	var collision_ray = RayCast3D.new()
+	var collision_ray := RayCast3D.new()
 	var spawn_coordinates
 	collision_ray.collision_mask = spawn_checking_mask
 	collision_ray.target_position = Vector3(0,-50,0)
@@ -64,5 +65,19 @@ func spawn_player():
 	
 		Global.game.world_root.add_child(player)
 		player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
-		
+	
 	Global.game.player.node = player
+
+func respawn_player():		
+	var player :Player= load("res://entities/player/player.tscn").instantiate()
+	print('[PLAYER] Spawning player %s' % player.get_instance_id())
+	
+	var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
+	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
+	var p_spawn_y = Global.game.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
+
+	Global.game.world_root.add_child(player)
+	player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
+	
+	Global.game.player.node = player
+	Global.game.player.attachment_manager.receive_stock_guns()

@@ -4,6 +4,7 @@ class_name GameRoot
 @export var loading_screen:PackedScene
 @export var directors : Directors
 @export var world_root: Node3D
+@export_flags_3d_physics var ground_collision_mask = 1
 
 var open_menus = []
 var is_menu_open:
@@ -12,6 +13,7 @@ var is_menu_open:
 ## Player vars
 @warning_ignore("unused_signal")
 signal spawn_player
+signal respawn_player
 @warning_ignore("unused_signal")
 signal player_loaded
 var player:PlayerData
@@ -81,10 +83,10 @@ func _on_player_base_destroyed():
 	await get_tree().create_timer(.8).timeout
 	self.process_mode = Node.PROCESS_MODE_DISABLED
 
-func respawn_player(wait_time:float=1.0):
-	if wait_time>0.0:
-		await get_tree().create_timer(wait_time).timeout
-	spawn_player.emit()
+# func _respawn_player(wait_time:float=1.0):
+# 	if wait_time>0.0:
+# 		await get_tree().create_timer(wait_time).timeout
+# 	respawn_player.emit()
 
 ## Functions
 
@@ -165,9 +167,10 @@ func get_selected_coords():
 	var query = PhysicsRayQueryParameters3D.create(from, to,1)
 	var collision = space_state.intersect_ray(query)
 	if collision:
-		var cx = int(collision.position.x-0.5)
-		var cz = int(collision.position.z-0.5)
-		return Vector3i(cx, 0, cz)
+		var cx = int(collision.position.x-0.25)
+		var cy = snappedf(collision.position.y,0.1)
+		var cz = int(collision.position.z-0.25)
+		return Vector3(cx, cy, cz)
 	else:
 		return null
 	
@@ -205,10 +208,9 @@ func get_selected_collider(ignore:Array[RID]=[]):
 		mouse_pos = get_viewport().get_mouse_position()
 	var from = player.node._camera.project_ray_origin(mouse_pos)
 	var to = from + player.node._camera.project_ray_normal(mouse_pos) * 1000
-	
 	var space_state = player.node.get_world_3d().direct_space_state
 	ignore.append(world_ground_rid)
-	var query = PhysicsRayQueryParameters3D.create(from, to, 0xFFFFFFFF, ignore)
+	var query = PhysicsRayQueryParameters3D.create(from, to, ground_collision_mask)
 	var collision = space_state.intersect_ray(query)
 	if collision:
 		#var cx = snappedi(collision.position.x,1)

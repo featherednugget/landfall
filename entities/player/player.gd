@@ -56,7 +56,7 @@ func _player_killed(attack:Attack):
 	Global.game.stats.deaths += 1
 	
 	await $GPUParticles3D.finished
-	Global.game.spawn_player.emit()
+	Global.game.respawn_player.emit()
 	self.queue_free()
 
 
