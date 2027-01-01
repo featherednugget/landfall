@@ -94,7 +94,6 @@ func _generate_boundary_wall(side):
 		m.rotation = Vector3(randf_range(0.0,2.0),randf_range(0.0,2.0),randf_range(0.0,2.0))
 		m.create_convex_collision()
 	
-	
 func _on_load(coords:Array[Vector2i]):
 	if self.coordinates in coords:
 		call_deferred('show')

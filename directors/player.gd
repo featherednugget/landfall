@@ -19,18 +19,18 @@ func run():
 	var collision_ray = RayCast3D.new()
 	var spawn_coordinates
 	collision_ray.collision_mask = 1
+	collision_ray.target_position = Vector3(0,-50,0)
 	Global.game.world_director.add_child(collision_ray)
 	while true:
-		spawn_coordinates = Vector3(randi_range(-100,-100),0.0,randi_range(-100, 100))
-		#spawn_coordinates.y = Global.game.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
+		spawn_coordinates = Vector3(randi_range(-100,100),0.0,randi_range(-100, 100))
+		spawn_coordinates.y = Global.game.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
 		collision_ray.position = spawn_coordinates
 		collision_ray.position.y += 10.0
-		collision_ray.target_position = Vector3(0,-10,0)
 		print('[PLAYER] Attempting spawn ', spawn_coordinates)
 		collision_ray.force_raycast_update()
 		collision_ray.force_update_transform()
 		if collision_ray.is_colliding() or ignore_spawn_checks:
-			break
+			spawn_coordinates.y = collision_ray.get_collision_point().y
 		await get_tree().create_timer(0.5).timeout
 	
 	Global.game.player_base_position = spawn_coordinates
