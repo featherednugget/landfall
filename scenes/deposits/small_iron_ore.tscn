@@ -95,7 +95,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14088973, 0.2513875, 0.103
 mesh = SubResource("BoxMesh_ol63v")
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
-collision_layer = 16
+collision_layer = 32
 collision_mask = 2
 script = ExtResource("5_vtqqw")
 health_component = NodePath("../HealthComponent")

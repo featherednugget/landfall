@@ -195,7 +195,7 @@ transform = Transform3D(-0.9063089, 0.2775042, -0.31874084, -0.2858724, 0.152921
 mesh = SubResource("PrismMesh_jah3p")
 
 [node name="HitboxComponent" type="Area3D" parent="." unique_id=1688901789 node_paths=PackedStringArray("health_component")]
-collision_layer = 16
+collision_layer = 32
 collision_mask = 2
 script = ExtResource("5_d5uwu")
 health_component = NodePath("../HealthComponent")

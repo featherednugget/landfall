@@ -86,12 +86,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 [node name="PlayerAttackOrigin" type="Marker3D" parent="MeshInstance3D/Node3D" unique_id=1043410054]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 script = ExtResource("1_k8gx6")
-attack_group = "player_attack_origin"
 bullet = ExtResource("2_wibhp")
 volley = 3
 cooldown = 0.8
 audio_stream = ExtResource("4_dfgq7")
-collision_mask = 21
+collision_mask = 53
 metadata/_custom_type_script = "uid://del2pjlymsyqs"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D/Node3D" unique_id=876139039]
