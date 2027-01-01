@@ -180,7 +180,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		var pos_x = chunk_side_length*coords.x +vertex.x
 		var pos_z = chunk_side_length*coords.y + vertex.z
 		var height_value = (height_noise.get_noise_2d(pos_x ,pos_z)+1)/2
-		vertex.y = snappedi(height_value * height_scale,1)
+		vertex.y = height_value * height_scale
 		vertices[i] = vertex
 		
 		var resource_threshold = resource_placement_noise.get_noise_2d(pos_x, pos_z)
