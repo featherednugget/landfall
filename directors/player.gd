@@ -19,32 +19,37 @@ func _ready() -> void:
 
 func run():
 	print('[PLAYER] Finding spawn coordinates')
-	var collision_ray := RayCast3D.new()
 	var spawn_coordinates
-	collision_ray.collision_mask = spawn_checking_mask
-	collision_ray.target_position = Vector3(0,-50,0)
-	Global.game.world_director.add_child(collision_ray)
-	var collision_tester := Area3D.new()
+	var ground_ray := RayCast3D.new()
+	ground_ray.collision_mask = spawn_checking_mask
+	ground_ray.target_position = Vector3(0,-50,0)
+	Global.game.world_director.add_child(ground_ray)
+	var obstruction_tester := Area3D.new()
 	var col_shape = CollisionShape3D.new()
 	col_shape.shape = SphereShape3D.new()
 	col_shape.shape.radius = 10
-	collision_tester.collision_mask = Global.game.colliders_mask
-	collision_tester.add_child(col_shape)
-	add_child(collision_tester)
+	obstruction_tester.collision_mask = Global.game.colliders_mask
+	obstruction_tester.collision_layer = 0
+	obstruction_tester.add_child(col_shape)
+	Global.game.world_root.add_child(obstruction_tester)
 	
 	while true:
-		spawn_coordinates = Vector3(randi_range(-100,100),0.0,randi_range(-100, 100))
+		spawn_coordinates = Vector3(randi_range(100,120)*[-1,1].pick_random(),0.0,randi_range(100, 120)*[-1,1].pick_random())
 		spawn_coordinates.y = Global.game.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
-		collision_ray.global_position = spawn_coordinates
-		collision_ray.global_position.y += 10.0
-		print('[PLAYER] Finding spawn coordinates ', spawn_coordinates)
-		collision_ray.force_raycast_update()
-		collision_ray.force_update_transform()
-		if collision_ray.is_colliding() or ignore_spawn_checks:
-			collision_tester.global_position = spawn_coordinates
-			collision_tester.force_update_transform()
-			if !collision_tester.has_overlapping_bodies() or ignore_spawn_checks:
-				spawn_coordinates.y = snappedf(collision_ray.get_collision_point().y, 0.1)
+		ground_ray.global_position = spawn_coordinates
+		ground_ray.global_position.y += 20.0
+		print('[PLAYER] Checking spawn coordinates ', spawn_coordinates)
+		ground_ray.force_update_transform()
+		ground_ray.force_raycast_update()
+		if ground_ray.is_colliding() or ignore_spawn_checks:
+			obstruction_tester.global_position = spawn_coordinates
+			obstruction_tester.force_update_transform()
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			if !obstruction_tester.has_overlapping_bodies() or ignore_spawn_checks:
+				spawn_coordinates.y = snappedf(ground_ray.get_collision_point().y, 0.1)
 				print("[PLAYER] Found spawn coordinates ", spawn_coordinates)
 				break
 		await get_tree().create_timer(0.5).timeout
@@ -56,7 +61,11 @@ func run():
 	Global.game.world_root.add_child(sb)
 	sb.global_position= _spawn_coordinates
 	#sb.rotate_y(PI/2 * randi_range(0,3))
+	ground_ray.queue_free()
+	obstruction_tester.queue_free()
 
+#func _physics_process(delta: float) -> void:
+	#obstruction_tester.has_overlapping_bodies()
 
 func spawn_player():		
 	var player :Player= load("res://entities/player/player.tscn").instantiate()
