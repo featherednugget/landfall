@@ -90,7 +90,8 @@ func _generate_boundary_wall(side):
 		m.mesh.size = Vector3(ms,ms,ms)
 		add_child(m)
 		m.position = (i*5-csl/2)*dir + (csl/2) * side
-		m.position.y += ms/2
+		var lc = to_global(m.position)
+		m.position.y += ms/2 + Global.game.world_director.get_height_at_coordinate(lc.x, lc.z)
 		m.rotation = Vector3(randf_range(0.0,2.0),randf_range(0.0,2.0),randf_range(0.0,2.0))
 		m.create_convex_collision()
 	
