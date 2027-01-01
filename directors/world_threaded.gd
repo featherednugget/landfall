@@ -21,7 +21,7 @@ var _chunk_bounds:MeshInstance3D
 
 var world_radius = 1
 
-@export var height_scale: float = 0
+@export var height_scale: float = 5
 
 @export var chunk_side_length: int = 100
 var chunk_size: Vector2i
@@ -103,7 +103,8 @@ func _ready() -> void:
 func run()->void:
 	print('[WORLD] Running terrain generator')
 	height_noise.seed = Global.game.terrain_seed
-	height_noise.noise_type = FastNoiseLite.TYPE_VALUE_CUBIC
+	height_noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	height_noise.fractal_type = FastNoiseLite.FRACTAL_NONE
 	
 	resource_placement_noise.seed = Global.game.resource_seed
 	resource_placement_noise.noise_type = FastNoiseLite.TYPE_PERLIN
@@ -178,8 +179,8 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 		var vertex = vertices[i]
 		var pos_x = chunk_side_length*coords.x +vertex.x
 		var pos_z = chunk_side_length*coords.y + vertex.z
-		var height_value = height_noise.get_noise_2d(pos_x ,pos_z)
-		vertex.y = height_value * height_scale
+		var height_value = (height_noise.get_noise_2d(pos_x ,pos_z)+1)/2
+		vertex.y = snappedi(height_value * height_scale,1)
 		vertices[i] = vertex
 		
 		var resource_threshold = resource_placement_noise.get_noise_2d(pos_x, pos_z)
@@ -215,7 +216,7 @@ func _thread_generate_chunk(coords:Vector2i, idx:int):
 	var chunk_mesh = st.commit()
 	
 	chunk.mesh = chunk_mesh
-	#chunk.call_deferred("create_convex_collision",false)
+	chunk.call_deferred("create_trimesh_collision")
 	chunk.current_state = Chunk.STATE.LOADED
 	
 	#region old feature gen
