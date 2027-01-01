@@ -24,6 +24,7 @@ script = ExtResource("1_yqjtg")
 loading_screen = ExtResource("10_vtaks")
 directors = NodePath("Directors")
 world_root = NodePath("World")
+colliders_mask = 62
 
 [node name="World" type="Node3D" parent="." unique_id=1448060347]
 

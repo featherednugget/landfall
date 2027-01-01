@@ -4,7 +4,7 @@ class_name PlayerDirector
 
 @export_flags_3d_physics var spawn_checking_mask = 1
 
-var ignore_spawn_checks: bool =true
+@export var ignore_spawn_checks: bool =false
 var starter_base = load("res://structures/landing_pod.tscn")
 
 var _spawn_coordinates: Vector3
@@ -24,6 +24,14 @@ func run():
 	collision_ray.collision_mask = spawn_checking_mask
 	collision_ray.target_position = Vector3(0,-50,0)
 	Global.game.world_director.add_child(collision_ray)
+	var collision_tester := Area3D.new()
+	var col_shape = CollisionShape3D.new()
+	col_shape.shape = SphereShape3D.new()
+	col_shape.shape.radius = 10
+	collision_tester.collision_mask = Global.game.colliders_mask
+	collision_tester.add_child(col_shape)
+	add_child(collision_tester)
+	
 	while true:
 		spawn_coordinates = Vector3(randi_range(-100,100),0.0,randi_range(-100, 100))
 		spawn_coordinates.y = Global.game.world_director.get_height_at_coordinate(spawn_coordinates.x, spawn_coordinates.z)
@@ -33,9 +41,12 @@ func run():
 		collision_ray.force_raycast_update()
 		collision_ray.force_update_transform()
 		if collision_ray.is_colliding() or ignore_spawn_checks:
-			spawn_coordinates.y = snappedf(collision_ray.get_collision_point().y + 0.5, 0.1)
-			print("[PLAYER] Found spawn coordinates ", spawn_coordinates)
-			break
+			collision_tester.global_position = spawn_coordinates
+			collision_tester.force_update_transform()
+			if !collision_tester.has_overlapping_bodies() or ignore_spawn_checks:
+				spawn_coordinates.y = snappedf(collision_ray.get_collision_point().y, 0.1)
+				print("[PLAYER] Found spawn coordinates ", spawn_coordinates)
+				break
 		await get_tree().create_timer(0.5).timeout
 	
 	Global.game.player_base_position = spawn_coordinates
@@ -61,7 +72,7 @@ func spawn_player():
 	else:
 		var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
 		var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
-		var p_spawn_y = Global.game.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
+		var p_spawn_y = Global.game.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z)+5
 	
 		Global.game.world_root.add_child(player)
 		player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)
@@ -74,7 +85,7 @@ func respawn_player():
 	
 	var p_spawn_x = randi_range(4,6)*[-1,1].pick_random()
 	var p_spawn_z = randi_range(4,6)*[-1,1].pick_random()
-	var p_spawn_y = Global.game.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 10
+	var p_spawn_y = Global.game.world_director.get_height_at_coordinate(p_spawn_x, p_spawn_z) + 5
 
 	Global.game.world_root.add_child(player)
 	player.global_position = _spawn_coordinates + Vector3(p_spawn_x, p_spawn_y ,p_spawn_z)

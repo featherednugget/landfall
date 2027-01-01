@@ -241,6 +241,7 @@ omni_range = 3.0
 
 [node name="HealthComponent" type="Node3D" parent="." unique_id=514136897]
 script = ExtResource("2_sglur")
+max_health = 60.0
 free_on_kill = false
 metadata/_custom_type_script = "uid://c17h6qqplocbk"
 
