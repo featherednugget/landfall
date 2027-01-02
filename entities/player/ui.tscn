@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://fikw80l0q6x5"]
 
 [ext_resource type="Script" uid="uid://dbu4m7ehm7jg7" path="res://entities/player/ui.gd" id="1_o0h8l"]
-[ext_resource type="PackedScene" uid="uid://dere62ga28rle" path="res://menus/settings/settings.tscn" id="2_us5t2"]
 [ext_resource type="Script" uid="uid://v5dfso0jvl15" path="res://entities/player/minimap_camera.gd" id="2_yvxyg"]
-[ext_resource type="PackedScene" uid="uid://c8ya0dp2wvsg5" path="res://menus/database/database_ui.tscn" id="3_yvxyg"]
+[ext_resource type="Script" uid="uid://cu5mo5r32oaxx" path="res://entities/player/normal_ui.gd" id="4_1redy"]
 [ext_resource type="PackedScene" uid="uid://c1paxrhsjt0ex" path="res://menus/build_menu/build_menu.tscn" id="4_v7vch"]
+[ext_resource type="Script" uid="uid://lx0vkenhq6tp" path="res://entities/player/pause_menu.gd" id="7_us5t2"]
 [ext_resource type="Texture2D" uid="uid://dq7fhwwhfquec" path="res://assets/textures/cursors.png" id="8_kqh8x"]
 [ext_resource type="Script" uid="uid://ulmes7chgb3e" path="res://entities/player/world_map_camera.gd" id="8_o0h8l"]
+[ext_resource type="Script" uid="uid://bmskhbmxipkke" path="res://entities/player/attachment_edit_ui.gd" id="10_1redy"]
 [ext_resource type="PackedScene" uid="uid://4q4wathkyft" path="res://menus/production_ui.tscn" id="12_7seos"]
 [ext_resource type="PackedScene" uid="uid://dwi4b4fgpgs60" path="res://menus/inventory/inventory.tscn" id="13_8blfd"]
 
@@ -64,12 +65,10 @@ mouse_filter = 2
 script = ExtResource("1_o0h8l")
 pause_menu = NodePath("PauseMenu")
 cursor = NodePath("Cursor")
-_settings_scene = ExtResource("2_us5t2")
-_database_scene = ExtResource("3_yvxyg")
 _player_inventory_panel = NodePath("PlayerInventory")
 _player_inventory = NodePath("PlayerInventory/InventoryUI")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=54942339]
+[node name="NormalUI" type="MarginContainer" parent="." unique_id=54942339]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -81,8 +80,9 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
+script = ExtResource("4_1redy")
 
-[node name="Coordinates" type="Label" parent="MarginContainer" unique_id=1993074120]
+[node name="Coordinates" type="Label" parent="NormalUI" unique_id=1993074120]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -90,27 +90,27 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 40)
 text = "(100,0,100)"
 
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer" unique_id=2003060716]
+[node name="HealthBar" type="ProgressBar" parent="NormalUI" unique_id=2003060716]
 custom_minimum_size = Vector2(256, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 2
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=929905376]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="NormalUI" unique_id=929905376]
 custom_minimum_size = Vector2(256, 192)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 focus_mode = 0
 
-[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=157775156]
+[node name="SubViewport" type="SubViewport" parent="NormalUI/SubViewportContainer" unique_id=157775156]
 handle_input_locally = false
 size = Vector2i(256, 192)
 size_2d_override = Vector2i(128, 96)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=545996114]
+[node name="Camera3D" type="Camera3D" parent="NormalUI/SubViewportContainer/SubViewport" unique_id=545996114]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 70, 0)
 cull_mask = 1048319
 environment = SubResource("Environment_1redy")
@@ -118,10 +118,10 @@ projection = 1
 size = 50.0
 script = ExtResource("2_yvxyg")
 
-[node name="BuildMenu" parent="MarginContainer" unique_id=1553858207 instance=ExtResource("4_v7vch")]
+[node name="BuildMenu" parent="NormalUI" unique_id=1553858207 instance=ExtResource("4_v7vch")]
 layout_mode = 2
 
-[node name="Objectives" type="VBoxContainer" parent="MarginContainer" unique_id=1231470898]
+[node name="Objectives" type="VBoxContainer" parent="NormalUI" unique_id=1231470898]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -130,13 +130,13 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, 200)
 offset_transform_visual_only = false
 
-[node name="Title" type="Label" parent="MarginContainer/Objectives" unique_id=696109947]
+[node name="Title" type="Label" parent="NormalUI/Objectives" unique_id=696109947]
 layout_mode = 2
 text = "Test Objective"
 label_settings = SubResource("LabelSettings_klosm")
 horizontal_alignment = 2
 
-[node name="Description" type="RichTextLabel" parent="MarginContainer/Objectives" unique_id=407458283]
+[node name="Description" type="RichTextLabel" parent="NormalUI/Objectives" unique_id=407458283]
 custom_minimum_size = Vector2(0, 256)
 custom_maximum_size = Vector2(256, -1)
 layout_mode = 2
@@ -144,25 +144,25 @@ size_flags_vertical = 3
 text = "Random somewhat lengthy description of a test objective"
 horizontal_alignment = 2
 
-[node name="ObjectivesBanner" type="Label" parent="MarginContainer" unique_id=956296921]
+[node name="ObjectivesBanner" type="Label" parent="NormalUI" unique_id=956296921]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "OBJECTIVE UPDATED"
 label_settings = SubResource("LabelSettings_ambiy")
 
-[node name="Inventory" type="GridContainer" parent="MarginContainer" unique_id=255891098]
+[node name="Inventory" type="GridContainer" parent="NormalUI" unique_id=255891098]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 columns = 3
 
-[node name="WaveLabel" type="Label" parent="MarginContainer" unique_id=1452488762]
+[node name="WaveLabel" type="Label" parent="NormalUI" unique_id=1452488762]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Wave Spawning in -"
 
-[node name="EnemyLabel" type="Label" parent="MarginContainer" unique_id=972575077]
+[node name="EnemyLabel" type="Label" parent="NormalUI" unique_id=972575077]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -180,6 +180,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6627451)
+script = ExtResource("7_us5t2")
 
 [node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=172447551]
 layout_mode = 1
@@ -319,3 +320,9 @@ offset_right = 20.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AttachmentEditUI" type="MarginContainer" parent="." unique_id=2004648103]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_1redy")
