@@ -20,7 +20,7 @@ func _structure_ready() -> void:
 	attack_range.body_entered.connect(_on_body_enter)
 	attack_range.body_exited.connect(_on_body_exit)
 	find_closest_target()
-	attack_origin_group = str(self)+"_attack_origin"
+	attack_origin_group = str(get_instance_id)+"_attack_origin"
 	print("t %s" % attack_origin_group)
 	_rotation_error = deg_to_rad(rotation_error)
 

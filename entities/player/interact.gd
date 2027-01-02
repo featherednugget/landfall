@@ -36,7 +36,7 @@ func _ready() -> void:
 	add_child(interact_timer)
 	player = self.get_parent()
 
-	attack_origin_group = str(player)+"_attack_origin"
+	attack_origin_group = str(player.get_instance_id)+"_attack_origin"
 
 	_sp_cd_timer.wait_time = scanner_cooldown
 	_sp_cd_timer.autostart = false

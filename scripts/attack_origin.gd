@@ -37,7 +37,8 @@ func _ready():
 	if !origin:
 		origin = Global.game.player.node
 
-	add_to_group(str(origin)+"_attack_origin")
+	print(str(origin.get_instance_id())+"_attack_origin")
+	add_to_group(str(origin.get_instance_id)+"_attack_origin")
 
 func _attack():
 	if cooldown_timer.is_stopped():
